@@ -29,11 +29,19 @@ export async function GET(request: NextRequest) {
       supabase.from("store_products").select("*").order("updated_at", { ascending: false }),
       supabase.from("store_orders").select("*").order("created_at", { ascending: false }).limit(100),
       supabase.from("support_tickets").select("*").order("created_at", { ascending: false }).limit(100),
-      supabase.from("store_feedback").select("*").order("created_at", { ascending: false }).limit(100),\n      supabase.from("refund_requests").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("store_feedback").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("refund_requests").select("*").order("created_at", { ascending: false }).limit(100),
     ]);
     const error = products.error || orders.error || tickets.error || feedback.error || refunds.error;
     if (error) throw error;
-    const refundRows = await Promise.all((refunds.data || []).map(async (item) => {\n      const [payment, issue] = await Promise.all([\n        item.payment_proof_path ? supabase.storage.from("refund-evidence").createSignedUrl(item.payment_proof_path, 600) : Promise.resolve({ data: null }),\n        item.issue_proof_path ? supabase.storage.from("refund-evidence").createSignedUrl(item.issue_proof_path, 600) : Promise.resolve({ data: null }),\n      ]);\n      return { ...item, payment_proof_url: payment.data?.signedUrl || "", issue_proof_url: issue.data?.signedUrl || "" };\n    }));\n    return NextResponse.json({ products: products.data, orders: orders.data, tickets: tickets.data, feedback: feedback.data, refunds: refundRows });
+    const refundRows = await Promise.all((refunds.data || []).map(async (item) => {
+      const [payment, issue] = await Promise.all([
+        item.payment_proof_path ? supabase.storage.from("refund-evidence").createSignedUrl(item.payment_proof_path, 600) : Promise.resolve({ data: null }),
+        item.issue_proof_path ? supabase.storage.from("refund-evidence").createSignedUrl(item.issue_proof_path, 600) : Promise.resolve({ data: null }),
+      ]);
+      return { ...item, payment_proof_url: payment.data?.signedUrl || "", issue_proof_url: issue.data?.signedUrl || "" };
+    }));
+    return NextResponse.json({ products: products.data, orders: orders.data, tickets: tickets.data, feedback: feedback.data, refunds: refundRows });
   } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Falha ao carregar dados." }, { status: 503 }); }
 }
 export async function POST(request: NextRequest) {
@@ -59,7 +67,10 @@ export async function POST(request: NextRequest) {
     } else if (body.action === "ticket_status") {
       if (!["open","in_progress","resolved"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
       const { error } = await supabase.from("support_tickets").update({ status: body.status, admin_note: String(body.admin_note || "").slice(0,2000), updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
-    } else if (body.action === "refund_status") {\n      if (!["received","under_review","need_more_info","approved","denied","closed"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });\n      const { error } = await supabase.from("refund_requests").update({ status: body.status, admin_note: String(body.admin_note || "").slice(0,3000), updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;\n    } else if (body.action === "feedback_status") {
+    } else if (body.action === "refund_status") {
+      if (!["received","under_review","need_more_info","approved","denied","closed"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
+      const { error } = await supabase.from("refund_requests").update({ status: body.status, admin_note: String(body.admin_note || "").slice(0,3000), updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
+    } else if (body.action === "feedback_status") {
       if (!["new","reviewed","published","hidden"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
       const { error } = await supabase.from("store_feedback").update({ status: body.status }).eq("id", body.id); if (error) throw error;
     } else return NextResponse.json({ error: "Ação desconhecida." }, { status: 400 });
