@@ -41,7 +41,12 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const supabase = db();
-    if (body.action === "save_product") {
+    if (body.action === "create_order") {
+      const o = body.order || {};
+      if (!o.product_name || !Number.isInteger(o.amount_cents) || o.amount_cents < 0) return NextResponse.json({ error: "Informe produto e valor válido." }, { status: 400 });
+      const { error } = await supabase.from("store_orders").insert({ customer_name: String(o.customer_name || "").slice(0,120), customer_email: String(o.customer_email || "").slice(0,200), product_name: String(o.product_name).slice(0,160), amount_cents: o.amount_cents, payment_method: String(o.payment_method || "PIX").slice(0,40), payment_reference: String(o.payment_reference || "").slice(0,160), payment_status: "pending" });
+      if (error) throw error;
+    } else if (body.action === "save_product") {
       const p = body.product || {};
       if (!p.id || !p.name || !Number.isInteger(p.price_cents) || p.price_cents < 0) return NextResponse.json({ error: "Preencha nome, identificador e preço válido." }, { status: 400 });
       const { error } = await supabase.from("store_products").upsert({ id: String(p.id).slice(0,80), name: String(p.name).slice(0,120), description: String(p.description || "").slice(0,2000), price_cents: p.price_cents, image_url: String(p.image_url || "").slice(0,1000), platform: String(p.platform || "PC").slice(0,80), active: Boolean(p.active), updated_at: new Date().toISOString() });
