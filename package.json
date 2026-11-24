@@ -2,7 +2,12 @@
   "name": "ginga-pes",
   "version": "1.0.0",
   "private": true,
-  "scripts": {"dev": "next dev", "build": "next build", "start": "next start", "lint": "next lint"},
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
     "next": "^15.2.0",
