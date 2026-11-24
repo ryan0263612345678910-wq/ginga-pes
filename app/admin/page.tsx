@@ -13,7 +13,8 @@ const date=(v:string)=>new Date(v).toLocaleString("pt-BR");
 export default function AdminPage(){
  const [logged,setLogged]=useState(false),[password,setPassword]=useState(""),[loading,setLoading]=useState(false),[error,setError]=useState(""),[section,setSection]=useState<Section>("overview"),[data,setData]=useState<Data>(empty);
  const [form,setForm]=useState<Product>({id:"",name:"",description:"",price_cents:0,image_url:"",platform:"PC",active:true});
- const [editing,setEditing]=useState(false);\n const [orderForm,setOrderForm]=useState({customer_name:"",customer_email:"",product_name:"",amount_cents:0,payment_method:"PIX",payment_reference:""});
+ const [editing,setEditing]=useState(false);
+ const [orderForm,setOrderForm]=useState({customer_name:"",customer_email:"",product_name:"",amount_cents:0,payment_method:"PIX",payment_reference:""});
  const load=useCallback(async()=>{setLoading(true);setError("");try{const r=await fetch("/api/admin/data",{cache:"no-store"});const j=await r.json();if(!r.ok)throw new Error(j.error||"Não foi possível carregar o painel.");setData(j);setLogged(true);}catch(e){setError(e instanceof Error?e.message:"Falha de conexão.");}finally{setLoading(false);}},[]);
  useEffect(()=>{void load();},[load]);
  async function login(e:React.FormEvent){e.preventDefault();setLoading(true);setError("");try{const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Falha no login.");setPassword("");await load();}catch(e){setError(e instanceof Error?e.message:"Falha no login.");setLoading(false);}}
