@@ -15,6 +15,11 @@ function authorized(request: NextRequest) {
   if (a.length !== b.length || !timingSafeEqual(a, b)) return false;
   try { return JSON.parse(Buffer.from(payload, "base64url").toString()).exp > Date.now(); } catch { return false; }
 }
+function errorMessage(error: unknown, fallback: string) {
+  if (error instanceof Error) return error.message;
+  if (error && typeof error === "object" && "message" in error && typeof (error as { message?: unknown }).message === "string") return (error as { message: string }).message;
+  return fallback;
+}
 function db() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -42,7 +47,7 @@ export async function GET(request: NextRequest) {
       return { ...item, payment_proof_url: payment.data?.signedUrl || "", issue_proof_url: issue.data?.signedUrl || "" };
     }));
     return NextResponse.json({ products: products.data, orders: orders.data, tickets: tickets.data, feedback: feedback.data, refunds: refundRows });
-  } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Falha ao carregar dados." }, { status: 503 }); }
+  } catch (error) { console.error("[admin/data GET]", error); return NextResponse.json({ error: errorMessage(error, "Falha ao carregar dados.") }, { status: 503 }); }
 }
 export async function POST(request: NextRequest) {
   if (!authorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
@@ -75,5 +80,5 @@ export async function POST(request: NextRequest) {
       const { error } = await supabase.from("store_feedback").update({ status: body.status }).eq("id", body.id); if (error) throw error;
     } else return NextResponse.json({ error: "Ação desconhecida." }, { status: 400 });
     return NextResponse.json({ ok: true });
-  } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Falha ao salvar." }, { status: 503 }); }
+  } catch (error) { console.error("[admin/data POST]", error); return NextResponse.json({ error: errorMessage(error, "Falha ao salvar.") }, { status: 503 }); }
 }
