@@ -38,3 +38,14 @@ Nunca coloque `SUPABASE_SERVICE_ROLE_KEY` em variáveis `NEXT_PUBLIC_*`, no nave
 
 ## Direitos e marcas
 Ginga PES é um projeto independente. Use somente arquivos e marcas que você tenha autorização para distribuir.
+
+
+## Painel administrativo da loja
+- Acesse `/admin` no domínio publicado.
+- Execute `supabase/admin-schema.sql` no SQL Editor do projeto Supabase para criar as tabelas do catálogo, pedidos, suporte e feedbacks.
+- Configure na Vercel as variáveis `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.
+- `ADMIN_PASSWORD` deve ser uma senha forte e exclusiva. Gere `ADMIN_SESSION_SECRET` com `openssl rand -base64 48` (ou outro segredo aleatório com pelo menos 32 caracteres).
+- Nunca exponha a chave `SUPABASE_SERVICE_ROLE_KEY` em variáveis públicas ou no navegador.
+- A sessão administrativa é protegida por cookie HttpOnly e expira em 8 horas.
+
+O painel oferece edição de catálogo (incluindo URL da imagem), visualização e atualização manual de status de pedidos, gestão de chamados e moderação de feedbacks. A confirmação automática de pagamentos exige integração com um gateway e webhook; o checkout público e os formulários de abertura de chamados/feedback ainda precisam ser conectados antes de receberem dados reais. As alterações no catálogo são salvas no Supabase; a sincronização automática com a vitrine pública ainda é uma etapa separada.
