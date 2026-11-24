@@ -58,3 +58,26 @@ values
  ('remote','Instalação remota','Ajuda individual mediante agendamento e disponibilidade.',3000,'','PC',true),
  ('option-file','Option File','Produto planejado para PC, PS4 e PS5. Ainda indisponível.',3000,'','PC · PS4 · PS5',false)
 on conflict (id) do nothing;
+
+
+-- Private evidence storage and refund-request workflow.
+create table if not exists public.refund_requests (
+  id uuid primary key default gen_random_uuid(),
+  customer_name text not null,
+  customer_email text not null,
+  order_reference text not null,
+  product_name text not null,
+  reason text not null,
+  description text not null,
+  payment_proof_path text not null default '',
+  issue_proof_path text not null default '',
+  status text not null default 'received' check (status in ('received','under_review','need_more_info','approved','denied','closed')),
+  admin_note text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.refund_requests enable row level security;
+-- Evidence is private: only the server-side service role can read/write it.
+insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
+values ('refund-evidence','refund-evidence',false,8388608,array['application/pdf','image/jpeg','image/png','video/mp4','video/webm'])
+on conflict (id) do update set public=false,file_size_limit=8388608,allowed_mime_types=excluded.allowed_mime_types;
