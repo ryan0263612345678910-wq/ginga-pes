@@ -3,7 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 
 type Tab = "inicio" | "loja" | "sacola" | "login" | "downloads" | "pagamento" | "suporte" | "requisitos" | "termos";
-type Specs = { cpu:string; gpu:string; ram:string; windows:string; disk:string };\ntype StoreProduct = {id:string;name:string;description:string;price_cents:number;image_url:string;platform:string;active:boolean};\nconst fallbackProducts:StoreProduct[]=[{id:"bundle",name:"PES 2021 + Ginga PES Patch",description:"Pacote para PC com PES 2021 + Ginga PES Patch. O fornecimento do jogo base depende de autorização legal válida para distribuição.",price_cents:5000,image_url:"",platform:"PC",active:true},{id:"remote",name:"Instalação remota",description:"Ajuda individual para instalar o jogo e o patch no computador, mediante agendamento e disponibilidade.",price_cents:3000,image_url:"",platform:"PC",active:true},{id:"option-file",name:"Option File · PC, PS4 e PS5",description:"Produto separado, planejado para PC, PlayStation 4 e PlayStation 5. Ainda indisponível.",price_cents:3000,image_url:"",platform:"PC · PS4 · PS5",active:false}];\nconst price=(c:number)=>"R$ "+(c/100).toFixed(2).replace(".",",");
+type Specs = { cpu:string; gpu:string; ram:string; windows:string; disk:string };
+type StoreProduct = {id:string;name:string;description:string;price_cents:number;image_url:string;platform:string;active:boolean};
+const fallbackProducts:StoreProduct[]=[{id:"bundle",name:"PES 2021 + Ginga PES Patch",description:"Pacote para PC com PES 2021 + Ginga PES Patch. O fornecimento do jogo base depende de autorização legal válida para distribuição.",price_cents:5000,image_url:"",platform:"PC",active:true},{id:"remote",name:"Instalação remota",description:"Ajuda individual para instalar o jogo e o patch no computador, mediante agendamento e disponibilidade.",price_cents:3000,image_url:"",platform:"PC",active:true},{id:"option-file",name:"Option File · PC, PS4 e PS5",description:"Produto separado, planejado para PC, PlayStation 4 e PlayStation 5. Ainda indisponível.",price_cents:3000,image_url:"",platform:"PC · PS4 · PS5",active:false}];
+const price=(c:number)=>"R$ "+(c/100).toFixed(2).replace(".",",");
 const initial:Specs={cpu:"",gpu:"",ram:"",windows:"",disk:""};
 const tabs:{id:Tab;label:string;icon:string}[]=[
  {id:"inicio",label:"Início",icon:"⌂"},{id:"loja",label:"Loja",icon:"▣"},{id:"sacola",label:"Sacola",icon:"🛍"},{id:"login",label:"Login",icon:"♙"},{id:"downloads",label:"Downloads",icon:"↓"},{id:"pagamento",label:"Como pagar",icon:"◇"},{id:"suporte",label:"Suporte",icon:"?"},{id:"requisitos",label:"Requisitos",icon:"⚙"},{id:"termos",label:"Termos",icon:"≡"}
@@ -11,7 +14,9 @@ const tabs:{id:Tab;label:string;icon:string}[]=[
 function getGraphics(){try{const canvas=document.createElement("canvas");const gl=canvas.getContext("webgl") as WebGLRenderingContext|null;const ext=gl?.getExtension("WEBGL_debug_renderer_info");return ext&&gl?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"";}catch{return "";}}
 export default function Home(){
  const [tab,setTab]=useState<Tab>("inicio");
- const [cart,setCart]=useState<string[]>([]);\n const [storeProducts,setStoreProducts]=useState<StoreProduct[]>(fallbackProducts);\n useEffect(()=>{fetch("/api/products",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(Array.isArray(d.products)&&d.products.length)setStoreProducts(d.products);}).catch(()=>{});},[]);
+ const [cart,setCart]=useState<string[]>([]);
+ const [storeProducts,setStoreProducts]=useState<StoreProduct[]>(fallbackProducts);
+ useEffect(()=>{fetch("/api/products",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(Array.isArray(d.products)&&d.products.length)setStoreProducts(d.products);}).catch(()=>{});},[]);
  const [specs,setSpecs]=useState<Specs>(initial);
  const [detected,setDetected]=useState(false);
  const [result,setResult]=useState("");
@@ -19,7 +24,8 @@ export default function Home(){
  const [chatInput,setChatInput]=useState("");
  const [chatBusy,setChatBusy]=useState(false);
  const [loginEmail,setLoginEmail]=useState("");
- const total=useMemo(()=>cart.reduce((n,id)=>n+(storeProducts.find(p=>p.id===id)?.price_cents||0)/100,0),[cart,storeProducts]);\n const productById=(id:string)=>storeProducts.find(p=>p.id===id)||fallbackProducts.find(p=>p.id===id);
+ const total=useMemo(()=>cart.reduce((n,id)=>n+(storeProducts.find(p=>p.id===id)?.price_cents||0)/100,0),[cart,storeProducts]);
+ const productById=(id:string)=>storeProducts.find(p=>p.id===id)||fallbackProducts.find(p=>p.id===id);
  const add=(id:string)=>setCart(v=>v.includes(id)?v:[...v,id]);
  function detect(){const nav=navigator as Navigator&{deviceMemory?:number};setSpecs(v=>({...v,ram:v.ram||(nav.deviceMemory?String(nav.deviceMemory)+" GB (estimado pelo navegador)":"Não detectável automaticamente"),gpu:v.gpu||getGraphics()||"Não detectada automaticamente",cpu:v.cpu||(navigator.hardwareConcurrency?String(navigator.hardwareConcurrency)+" threads lógicas (não é o modelo do processador)":"Não detectável automaticamente"),windows:v.windows||navigator.userAgent}));setDetected(true);}
  function check(){const ram=parseFloat(specs.ram.replace(",", "."));const gpu=specs.gpu.toLowerCase();const os=specs.windows.toLowerCase();if([!specs.cpu,!specs.gpu,!specs.ram,!specs.windows,!specs.disk].some(Boolean)){setResult("Preencha os campos que faltam. A leitura automática do navegador é limitada e não identifica todos os componentes.");return;}if((ram>0&&ram<8)||/intel hd|uhd graphics|radeon vega 3|microsoft basic display/.test(gpu)||/windows 32|32-bit|x86/.test(os)){setResult("Atenção: há sinais de que o computador pode ficar abaixo dos requisitos mínimos. Confirme CPU, GPU e sistema antes de comprar.");return;}setResult("Análise preliminar: os dados informados não mostram incompatibilidade óbvia, mas isso não garante desempenho. Compare CPU e GPU com os requisitos e peça orientação ao suporte se tiver dúvidas.");}
