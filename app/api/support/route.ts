@@ -21,7 +21,7 @@ export async function POST(request: Request) {
         typeof (m as ChatMessage).content === "string"
       )
       .slice(-10)
-      .map((m) => ({ role: m.role, content: m.content.slice(0, 1000) }));
+      .map((m: ChatMessage) => ({ role: m.role, content: m.content.slice(0, 1000) }));
 
     if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== "user") {
       return Response.json({ reply: "Envie uma pergunta para começar." }, { status: 400 });
