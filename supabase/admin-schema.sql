@@ -1,0 +1,60 @@
+-- Execute this file in the Supabase SQL Editor.
+create extension if not exists pgcrypto;
+
+create table if not exists public.store_products (
+  id text primary key,
+  name text not null,
+  description text not null default '',
+  price_cents integer not null default 0 check (price_cents >= 0),
+  image_url text not null default '',
+  platform text not null default 'PC',
+  active boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.store_orders (
+  id uuid primary key default gen_random_uuid(),
+  customer_name text not null default '',
+  customer_email text not null default '',
+  product_name text not null,
+  amount_cents integer not null default 0 check (amount_cents >= 0),
+  payment_method text not null default 'PIX',
+  payment_status text not null default 'pending' check (payment_status in ('pending','confirmed','refunded','cancelled')),
+  payment_reference text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.support_tickets (
+  id uuid primary key default gen_random_uuid(),
+  customer_name text not null default '',
+  customer_email text not null default '',
+  subject text not null,
+  message text not null,
+  status text not null default 'open' check (status in ('open','in_progress','resolved')),
+  admin_note text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.store_feedback (
+  id uuid primary key default gen_random_uuid(),
+  customer_name text not null default 'Cliente',
+  rating integer not null check (rating between 1 and 5),
+  message text not null,
+  status text not null default 'new' check (status in ('new','reviewed','published','hidden')),
+  created_at timestamptz not null default now()
+);
+
+alter table public.store_products enable row level security;
+alter table public.store_orders enable row level security;
+alter table public.support_tickets enable row level security;
+alter table public.store_feedback enable row level security;
+-- No anon/authenticated policies are created. All admin access is server-side via service role.
+
+insert into public.store_products (id,name,description,price_cents,image_url,platform,active)
+values
+ ('bundle','PES 2021 + Ginga PES Patch','Pacote principal para PC. O fornecimento do jogo base depende de autorização legal válida.',5000,'','PC',true),
+ ('remote','Instalação remota','Ajuda individual mediante agendamento e disponibilidade.',3000,'','PC',true),
+ ('option-file','Option File','Produto planejado para PC, PS4 e PS5. Ainda indisponível.',3000,'','PC · PS4 · PS5',false)
+on conflict (id) do nothing;
