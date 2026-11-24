@@ -1,0 +1,63 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+
+export const runtime = "nodejs";
+const COOKIE = "ginga_admin_session";
+function authorized(request: NextRequest) {
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  const token = request.cookies.get(COOKIE)?.value || "";
+  if (!secret || secret.length < 32) return false;
+  const [payload, signature] = token.split(".");
+  if (!payload || !signature) return false;
+  const expected = createHmac("sha256", secret).update(payload).digest("base64url");
+  const a = Buffer.from(signature); const b = Buffer.from(expected);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return false;
+  try { return JSON.parse(Buffer.from(payload, "base64url").toString()).exp > Date.now(); } catch { return false; }
+}
+function db() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error("Configure NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY na Vercel.");
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+export async function GET(request: NextRequest) {
+  if (!authorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
+  try {
+    const supabase = db();
+    const [products, orders, tickets, feedback] = await Promise.all([
+      supabase.from("store_products").select("*").order("updated_at", { ascending: false }),
+      supabase.from("store_orders").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("support_tickets").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("store_feedback").select("*").order("created_at", { ascending: false }).limit(100),
+    ]);
+    const error = products.error || orders.error || tickets.error || feedback.error;
+    if (error) throw error;
+    return NextResponse.json({ products: products.data, orders: orders.data, tickets: tickets.data, feedback: feedback.data });
+  } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Falha ao carregar dados." }, { status: 503 }); }
+}
+export async function POST(request: NextRequest) {
+  if (!authorized(request)) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
+  try {
+    const body = await request.json();
+    const supabase = db();
+    if (body.action === "save_product") {
+      const p = body.product || {};
+      if (!p.id || !p.name || !Number.isInteger(p.price_cents) || p.price_cents < 0) return NextResponse.json({ error: "Preencha nome, identificador e preço válido." }, { status: 400 });
+      const { error } = await supabase.from("store_products").upsert({ id: String(p.id).slice(0,80), name: String(p.name).slice(0,120), description: String(p.description || "").slice(0,2000), price_cents: p.price_cents, image_url: String(p.image_url || "").slice(0,1000), platform: String(p.platform || "PC").slice(0,80), active: Boolean(p.active), updated_at: new Date().toISOString() });
+      if (error) throw error;
+    } else if (body.action === "delete_product") {
+      const { error } = await supabase.from("store_products").delete().eq("id", String(body.id || "")); if (error) throw error;
+    } else if (body.action === "order_status") {
+      if (!["pending","confirmed","refunded","cancelled"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
+      const { error } = await supabase.from("store_orders").update({ payment_status: body.status, updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
+    } else if (body.action === "ticket_status") {
+      if (!["open","in_progress","resolved"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
+      const { error } = await supabase.from("support_tickets").update({ status: body.status, admin_note: String(body.admin_note || "").slice(0,2000), updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
+    } else if (body.action === "feedback_status") {
+      if (!["new","reviewed","published","hidden"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
+      const { error } = await supabase.from("store_feedback").update({ status: body.status }).eq("id", body.id); if (error) throw error;
+    } else return NextResponse.json({ error: "Ação desconhecida." }, { status: 400 });
+    return NextResponse.json({ ok: true });
+  } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Falha ao salvar." }, { status: 503 }); }
+}
