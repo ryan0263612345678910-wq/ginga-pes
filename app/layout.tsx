@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
- title: "Ginga PES Store | PES 2021 + Patch para PC",
- description: "PES 2021 e Ginga PES Patch para PC. Consulte preços, requisitos, compatibilidade, instalação e formas de pagamento.",
+ title: "Ginga PES Store | Projeto independente",
+ description: "Consulte informações, requisitos, disponibilidade, suporte e políticas da Ginga PES Store.",
+ robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
