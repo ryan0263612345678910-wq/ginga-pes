@@ -81,3 +81,23 @@ alter table public.refund_requests enable row level security;
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('refund-evidence','refund-evidence',false,8388608,array['application/pdf','image/jpeg','image/png','video/mp4','video/webm'])
 on conflict (id) do update set public=false,file_size_limit=8388608,allowed_mime_types=excluded.allowed_mime_types;
+
+
+-- Customer feedback is accepted only against a confirmed purchase.
+alter table public.store_feedback add column if not exists customer_email text not null default '';
+alter table public.store_feedback add column if not exists order_id uuid references public.store_orders(id) on delete set null;
+alter table public.store_feedback add column if not exists product_name text not null default '';
+create unique index if not exists store_feedback_order_id_unique on public.store_feedback(order_id) where order_id is not null;
+
+-- Publicly readable image objects; writes are performed only by the authenticated server API.
+insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
+values ('site-images','site-images',true,8388608,array['image/png','image/jpeg','image/webp','image/svg+xml'])
+on conflict (id) do update set public=true,file_size_limit=8388608,allowed_mime_types=excluded.allowed_mime_types;
+
+create table if not exists public.site_images (
+ slot text primary key check (slot in ('logo','home_hero','product_bundle','product_remote','product_option_file')),
+ url text not null,
+ storage_path text not null,
+ updated_at timestamptz not null default now()
+);
+alter table public.site_images enable row level security;
