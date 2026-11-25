@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
     if (name.length > 120 || email.length > 200 || reference.length > 160 || product.length > 160 || description.length > 4000) {
       return NextResponse.json({ error: "Um ou mais campos excedem o limite permitido." }, { status: 400 });
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Informe um e-mail válido." }, { status: 400 });
     }
 
