@@ -5,6 +5,7 @@ type ChatMessage = { role: "user" | "assistant"; content: string };
 export async function POST(request: Request) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
+    console.error("[Ginga IA] OPENAI_API_KEY ausente no ambiente.");
     return Response.json(
       { reply: "O atendimento inteligente está em fase de ativação. Enquanto isso, consulte as perguntas frequentes desta página. A loja ainda precisa configurar a conexão segura do serviço de IA." },
       { status: 503 }
@@ -49,12 +50,26 @@ export async function POST(request: Request) {
     });
 
     if (!upstream.ok) {
+      let diagnostic: { error?: { type?: string; code?: string; message?: string } } = {};
+      try {
+        diagnostic = await upstream.json();
+      } catch {
+        // Não registrar corpo bruto da resposta.
+      }
+      console.error("[Ginga IA] OpenAI recusou a solicitação:", {
+        status: upstream.status,
+        type: diagnostic.error?.type || null,
+        code: diagnostic.error?.code || null,
+        message: diagnostic.error?.message?.slice(0, 300) || null,
+      });
       return Response.json({ reply: "Tive uma dificuldade ao consultar a IA. Tente novamente em alguns instantes." }, { status: 502 });
     }
+
     const data = await upstream.json();
     const reply = data.choices?.[0]?.message?.content;
     return Response.json({ reply: typeof reply === "string" ? reply : "Não consegui formular uma resposta. Pode tentar de outra maneira?" });
-  } catch {
+  } catch (error) {
+    console.error("[Ginga IA] Falha interna:", error instanceof Error ? error.message : "erro desconhecido");
     return Response.json({ reply: "Não consegui processar sua mensagem agora. Tente novamente." }, { status: 500 });
   }
 }
