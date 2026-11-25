@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 type Result = { id:string; status:string; customer_update:string|null; created_at:string; updated_at:string|null; product_name?:string; reason?:string; description?:string };
-const reasonLabels:Record<string,string>={compatibility:"Requisitos publicados incorretos ou incompatibilidade apesar de atender aos requisitos",wrong_platform:"Plataforma diferente",not_delivered:"Pagamento confirmado, mas não recebi",defective:"Arquivo corrompido ou defeito",different_offer:"Produto diferente do anunciado",withdrawal:"Direito de arrependimento",service:"Problema na instalação / serviço",other:"Outro motivo"};\nconst labels:Record<string,string>={received:"Solicitação recebida",under_review:"Em análise",need_more_info:"Aguardando suas informações",approved:"Solicitação aprovada",denied:"Solicitação não aprovada",closed:"Solicitação encerrada"};
+const reasonLabels:Record<string,string>={compatibility:"Requisitos publicados incorretos ou incompatibilidade apesar de atender aos requisitos",wrong_platform:"Plataforma diferente",not_delivered:"Pagamento confirmado, mas não recebi",defective:"Arquivo corrompido ou defeito",different_offer:"Produto diferente do anunciado",withdrawal:"Direito de arrependimento",service:"Problema na instalação / serviço",other:"Outro motivo"};
+const labels:Record<string,string>={received:"Solicitação recebida",under_review:"Em análise",need_more_info:"Aguardando suas informações",approved:"Solicitação aprovada",denied:"Solicitação não aprovada",closed:"Solicitação encerrada"};
 const STORAGE_KEY="ginga_pes_refund_ids";
 export default function RefundTracking(){
  const [results,setResults]=useState<Result[]>([]);
