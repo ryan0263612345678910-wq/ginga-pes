@@ -54,8 +54,8 @@ alter table public.store_feedback enable row level security;
 
 insert into public.store_products (id,name,description,price_cents,image_url,platform,active)
 values
- ('bundle','PES 2021 + Ginga PES Patch','Pacote principal para PC. O fornecimento do jogo base depende de autorização legal válida.',5000,'','PC',true),
- ('remote','Instalação remota','Ajuda individual mediante agendamento e disponibilidade.',3000,'','PC',true),
+ ('bundle','Ginga PES Patch para PES 2021 (PC)','Patch independente para PES 2021 no PC. Não inclui cópia do jogo base; utilize uma cópia legítima. Venda e entrega dependem da confirmação de disponibilidade e dos direitos necessários.',5000,'','PC',true),
+ ('remote','Instalação remota','Serviço ainda indisponível para contratação. Escopo, agenda e preço serão publicados somente quando confirmados.',0,'','PC',false),
  ('option-file','Option File','Produto planejado para PC, PS4 e PS5. Ainda indisponível.',3000,'','PC · PS4 · PS5',false)
 on conflict (id) do nothing;
 

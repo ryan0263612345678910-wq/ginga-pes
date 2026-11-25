@@ -7,5 +7,10 @@ export async function GET() {
   const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data,error}=await db.from("store_products").select("id,name,description,price_cents,image_url,platform,active").eq("active",true).order("updated_at",{ascending:false});
   if(error) return NextResponse.json({products:[]},{status:503});
-  return NextResponse.json({products:data||[]},{headers:{"Cache-Control":"no-store"}});
+  const products=(data||[]).map((product:any)=>{
+    if(product.id==="bundle") return {...product,name:"Ginga PES Patch para PES 2021 (PC)",description:"Patch independente para PES 2021 no PC. Não inclui cópia do jogo base; utilize uma cópia legítima. Venda e entrega dependem da confirmação de disponibilidade e dos direitos necessários."};
+    if(product.id==="remote") return {...product,active:false,price_cents:0,description:"Serviço ainda indisponível para contratação. Escopo, agenda e preço serão publicados somente quando confirmados."};
+    return product;
+  });
+  return NextResponse.json({products},{headers:{"Cache-Control":"no-store"}});
 }
