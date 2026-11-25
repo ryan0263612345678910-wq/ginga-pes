@@ -466,3 +466,37 @@ body{background:#090b0f}
 button,a{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 @media(max-width:850px){.section{padding:54px 5vw}.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-grid button:nth-child(2){border-right:0}.hub-grid button:nth-child(-n+2){border-bottom:1px solid #ffffff24}.hero{padding:64px 5vw}}
 @media(max-width:600px){.hero{padding:48px 6vw 42px}.hero h1{font-size:clamp(43px,12vw,62px)}.trust-row{grid-template-columns:1fr}.trust-row>div{padding:14px 6vw}.section{padding:48px 6vw}.hub-grid{grid-template-columns:1fr 1fr}.hub-grid button{padding:17px 12px;min-height:132px}.hub-grid button:nth-child(odd){border-right:1px solid #ffffff24}.hub-grid button:nth-child(even){border-right:0}.product-art{height:165px}.product-body{padding:18px}}
+
+
+/* Ginga PES — motion system: suave, responsivo e acessível */
+@keyframes ginga-page-in{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ginga-hero-in{0%{opacity:0;transform:translate3d(0,22px,0);filter:blur(5px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes ginga-soft-pulse{0%,100%{box-shadow:0 8px 26px #075bd822}50%{box-shadow:0 12px 34px #2f8cff35}}
+.motion-enter,.hero-copy{animation:ginga-hero-in .9s cubic-bezier(.2,.75,.25,1) both}
+.tab-page{animation:ginga-page-in .55s cubic-bezier(.2,.75,.25,1) both}
+.hero-copy .eyebrow{animation:ginga-page-in .65s .08s both}
+.hero-copy h1{animation:ginga-page-in .8s .14s both}
+.hero-copy p{animation:ginga-page-in .8s .22s both}
+.hero-copy .cta{animation:ginga-page-in .8s .3s both}
+.pulse-cta{animation:ginga-soft-pulse 4.5s ease-in-out 1s infinite}
+button,.product-card,.hub-grid>button,.home-summary>div,.steps-grid>article{ -webkit-tap-highlight-color:transparent}
+button{transition:transform .28s cubic-bezier(.2,.75,.25,1),background-color .28s ease,border-color .28s ease,box-shadow .28s ease,color .28s ease}
+button:active{transform:scale(.975);transition-duration:.12s}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #70b4ff;outline-offset:4px}
+.product-card,.hub-grid>button,.home-summary>div,.steps-grid>article{transition:transform .45s cubic-bezier(.2,.75,.25,1),border-color .35s ease,box-shadow .4s ease}
+@media(hover:hover) and (pointer:fine){
+ .product-card:hover,.home-summary>div:hover{transform:translateY(-5px);border-color:#60a5fa66;box-shadow:0 18px 48px #0005}
+ .hub-grid>button:hover,.steps-grid>article:hover{transform:translateY(-6px);box-shadow:0 16px 36px #0004}
+ .cta:hover,.login-shortcut:hover,.tab:hover{transform:translateY(-2px)}
+}
+@supports(animation-timeline:view()){
+ .trust-row,.notice-strip,.section-title,.hub-grid>button,.home-summary>div,.steps-grid>article,.product-card,.status-panel,.info-cards>article,.refund-center,.cart-panel{
+  animation:ginga-page-in linear both;
+  animation-timeline:view();
+  animation-range:entry 0% entry 32%;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
