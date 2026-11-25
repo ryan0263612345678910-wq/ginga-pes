@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
-:root{color-scheme:dark;--bg:#070b12;--panel:#101827;--panel-2:#0c1421;--line:#ffffff18;--blue:#3b82f6;--blue-2:#60a5fa;--muted:#9aa9bd;--white:#f8fbff}
+:root{color-scheme:dark;--bg:#05080d;--panel:#0d1420;--panel-2:#080e17;--line:#ffffff1c;--blue:#075bd8;--blue-2:#2f8cff;--muted:#a8b5c7;--white:#f7faff;--ginga-display:'Ginga Display',Impact,'Arial Narrow',sans-serif;--ginga-text:'Ginga Text',Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--white);font-family:var(--ginga-text)}
 a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
 .top{height:76px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#080e18ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}
 .brand{font-size:14px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;gap:9px}
 .brand b{color:var(--blue-2)}
-.brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:linear-gradient(145deg,#60a5fa,#1d4ed8);color:white;font:900 25px 'Barlow Condensed';box-shadow:0 6px 22px #2563eb40}
+.brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:linear-gradient(145deg,#60a5fa,#1d4ed8);color:white;font:900 25px var(--ginga-display);box-shadow:0 6px 22px #2563eb40}
 .top nav{display:flex;gap:27px;color:#b8c5d8;font-size:11px;font-weight:600}
 .top nav a{transition:color .2s}.top nav a:hover{color:var(--blue-2)}
 .bag{border:1px solid #ffffff26;padding:11px 15px;font-size:10px;border-radius:5px;background:#ffffff06}
@@ -403,3 +403,18 @@ button:not(.brand-button),.footer-legal a,.footer-legal button{min-height:42px}
 .legal-updated{font-size:12px;color:#9db0c8;margin:28px 0}
 @media(max-width:720px){.cookie-consent{grid-template-columns:1fr;gap:12px;left:10px;right:10px;bottom:10px;padding:16px;max-height:82dvh;overflow:auto}.cookie-actions{min-width:0}.legal-page{padding:28px 18px}.legal-page h1{font-size:34px}.legal-section p,.legal-section li{font-size:13px}.site-footer{padding-bottom:95px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* GINGA PES — identidade tipográfica e visual proprietária */
+@font-face{font-family:'Ginga Display';src:local('Impact');font-style:normal;font-weight:700 900;font-display:swap}
+@font-face{font-family:'Ginga Text';src:local('Arial');font-style:normal;font-weight:400 800;font-display:swap}
+:root{--blue:#0866e8;--blue-2:#48a0ff;--white:#f8fbff;--bg:#05080d}
+body{background:var(--bg);font-family:var(--ginga-text);letter-spacing:.005em}
+.brand{font-family:var(--ginga-display);font-size:16px;letter-spacing:2.6px;font-style:italic}
+.brand b{color:#fff;background:var(--blue);padding:2px 5px;margin-left:1px;letter-spacing:1.5px}
+.brand-icon{background:#0866e8;border:2px solid #f8fbff;border-radius:4px;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);font-family:var(--ginga-display);font-style:italic;box-shadow:0 0 0 3px #0866e833}
+.hero{background:radial-gradient(ellipse at 78% 43%,#103b78 0%,#0b1c35 33%,#05080d 72%)}
+.hero h1,.section-title h2,.section h2,.platform h2,.product-body h3,.spec-grid h3,.checker h3,.install-info h3,.useful-grid h3,.terms-list h3,.hub-grid b,.steps-grid h3{font-family:var(--ginga-display);font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+.cta,.price-row button,.cart-panel button,.pix-panel button,.analyze,.tab{font-family:var(--ginga-text);letter-spacing:.08em}
+:focus-visible{outline:3px solid #70b7ff!important;outline-offset:3px}
+::selection{background:#0866e8;color:#fff}
