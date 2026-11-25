@@ -10,9 +10,9 @@ export async function POST(request: NextRequest) {
   if(!url||!key) return NextResponse.json({error:"Consulta temporariamente indisponível."},{status:503});
   const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
   // A coluna existente no banco foi criada com o nome legado "constomer_update".
-  const {data,error}=await db.from("refund_requests").select("id,status,constomer_update,created_at,updated_at,product_name").in("id",ids).order("created_at",{ascending:false});
+  const {data,error}=await db.from("refund_requests").select("id,status,constomer_update,created_at,updated_at,product_name,reason,description").in("id",ids).order("created_at",{ascending:false});
   if(error) throw error;
-  const requests=(data||[]).map(row=>({id:row.id,status:row.status||"received",customer_update:row.constomer_update||"",created_at:row.created_at,updated_at:row.updated_at||null,product_name:row.product_name||""}));
+  const requests=(data||[]).map(row=>({id:row.id,status:row.status||"received",customer_update:row.constomer_update||"",created_at:row.created_at,updated_at:row.updated_at||null,product_name:row.product_name||"",reason:row.reason||"",description:row.description||""}));
   return NextResponse.json({requests});
  } catch(error) {
   console.error("[refund-status]",error);
