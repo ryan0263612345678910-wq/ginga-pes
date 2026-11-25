@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import CustomerAuth from "@/components/customer-auth";
 import RefundTracking from "@/components/refund-tracking";
-import FloatingAISupport from "@/components/floating-ai-support";
+import FloatingSupport from "@/components/floating-ai-support";
 
 type Tab = "inicio" | "loja" | "sacola" | "login" | "downloads" | "pagamento" | "suporte" | "reembolso" | "requisitos" | "termos" | "acompanhar";
 type Specs = { cpu:string; gpu:string; ram:string; windows:string; disk:string };
@@ -23,10 +23,6 @@ export default function Home(){
  const [specs,setSpecs]=useState<Specs>(initial);
  const [detected,setDetected]=useState(false);
  const [result,setResult]=useState("");
- const [chatMessages,setChatMessages]=useState<{role:"user"|"assistant";content:string}[]>([{role:"assistant",content:"Olá! 👋 Sou o assistente virtual da Ginga PES. Posso ajudar com compatibilidade, instalação, pagamentos e produtos."}]);
- const [chatInput,setChatInput]=useState("");
- const [chatBusy,setChatBusy]=useState(false);
- const [loginEmail,setLoginEmail]=useState("");
  const [refundBusy,setRefundBusy]=useState(false);
  const [refundResult,setRefundResult]=useState("");
  const total=useMemo(()=>cart.reduce((n,id)=>n+(storeProducts.find(p=>p.id===id)?.price_cents||0)/100,0),[cart,storeProducts]);
@@ -39,7 +35,7 @@ export default function Home(){
  return <main id="conteudo-principal" className="store-shell"><a className="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <header className="top"><button className="brand brand-button" onClick={()=>go("inicio")}><span className="brand-icon"><img src="/ginga-pes-icon.svg" alt="" /></span> GINGA <b>PES</b></button><div className="header-status"><span className="status-dot"/> SITE INDEPENDENTE GINGA PES</div><button className="login-shortcut" onClick={()=>go("login")}>♙ Entrar</button></header>
   <nav className="tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><span>{t.icon}</span>{t.label}{t.id==="loja"&&cart.length>0?<i>{cart.length}</i>:null}</button>)}</nav>
-  {tab==="inicio"&&<><section className="hero hero-no-image motion-enter"><div className="hero-copy"><small className="eyebrow">GINGA PES STORE · FUTEBOL DIGITAL</small><h1>SUA EXPERIÊNCIA.<br/><em>SEU FUTEBOL.</em></h1><p>Encontre produtos e serviços para personalizar sua experiência com PES 2021. Consulte as plataformas compatíveis, confira os requisitos e saiba como funciona a compra antes de escolher.</p><button className="cta pulse-cta" onClick={()=>go("loja")}>VER OFERTAS <span>↗</span></button><div className="hero-tags"><span>▣ PRODUTOS DIGITAIS</span><span>◈ CHECKOUT NÃO ATIVO</span><span>⌖ SUPORTE</span></div></div><div className="hero-graphic hero-graphic-clean"><div className="field"><i/><i/><i/></div><div className="hero-emblem"><small>GINGA</small><strong>PES</strong><small>FOOTBALL STORE</small></div><span className="hero-year">2021</span><div className="hero-stamp">PAIXÃO<br/>PELO JOGO</div></div></section>
+  {tab==="inicio"&&<><section className="hero hero-no-image motion-enter"><div className="hero-copy"><small className="eyebrow">GINGA PES STORE · FUTEBOL DIGITAL</small><h1>SUA EXPERIÊNCIA.<br/><em>SEU FUTEBOL.</em></h1><p>Encontre produtos e serviços para personalizar sua experiência com PES 2021. Consulte as plataformas compatíveis, confira os requisitos e saiba como funciona a compra antes de escolher.</p><button className="cta pulse-cta" onClick={()=>go("loja")}>VER OFERTAS <span>↗</span></button><div className="hero-tags"><span>▣ PRODUTOS DIGITAIS</span><span>◈ CHECKOUT NÃO ATIVO</span><span>⌖ SUPORTE</span></div></div></section>
    <div className="trust-row"><div><span className="trust-icon">ⓘ</span><b>INFORMAÇÕES DO PRODUTO</b><small>Plataforma, requisitos e disponibilidade descritos na página.</small></div><div><span className="trust-icon">◷</span><b>ENTREGA NÃO LIBERADA</b><small>Downloads e checkout ainda não estão ativos.</small></div><div><span className="trust-icon">✉</span><b>CONTATO</b><small>Canal de atendimento: suporte.gingapes@gmail.com</small></div></div><div className="notice-strip"><span className="notice-icon">!</span><b>ATENÇÃO À PLATAFORMA</b><span>Patch Ginga PES: somente PC. Option File: planejada para PC, PS4 e PS5.</span></div>
    <section className="section home-overview"><div className="section-title"><small className="eyebrow">NAVEGUE PELA GINGA PES STORE</small><h2>TUDO EM UM <em>SÓ LUGAR</em></h2><p>Escolha uma área para conhecer os produtos, entender o pagamento e encontrar orientações.</p></div><div className="hub-grid motion-stagger">
     <button onClick={()=>go("loja")}><span>▣</span><b>Loja</b><small>Produtos, preços e disponibilidade</small><em>ACESSAR ↗</em></button>
@@ -74,7 +70,7 @@ export default function Home(){
    <article><h3>12. Privacidade e segurança</h3><p>Os dados e anexos enviados pelo formulário serão utilizados para localizar a compra, analisar a solicitação, prevenir fraude e responder ao atendimento. O acesso aos comprovantes deve ficar restrito à administração. O cliente deve ocultar informações que não sejam necessárias. Não use o formulário para enviar dados bancários completos, senhas ou informações de terceiros.</p></article>
    <article><h3>13. Direitos legais preservados</h3><p>Esta política não elimina o direito de arrependimento quando aplicável às contratações à distância, nem as medidas legais relacionadas a vício, defeito, não entrega, falha de serviço, publicidade incorreta ou descumprimento da oferta. As regras legais prevalecem sobre qualquer disposição desta página que seja incompatível com elas.</p></article>
   </div><p className="legal-foot">Nenhuma cláusula desta página limita direitos obrigatórios do consumidor previstos na legislação brasileira.</p></section>}
-  <FloatingAISupport/>
+  <FloatingSupport/>
   <footer className="site-footer"><button className="brand brand-button" onClick={()=>go("inicio")}>GINGA <b>PES</b></button><span>PROJETO INDEPENDENTE · SEM VÍNCULO DECLARADO COM A KONAMI</span><span>© 2026 GINGA PES</span><nav className="footer-legal" aria-label="Informações legais"><a href="/legal#privacidade">Privacidade</a><a href="/legal#termos">Termos de uso</a><a href="/legal#cookies">Cookies</a><a href="/legal#reembolso">Reembolsos</a><a href="/legal#lgpd">Solicitações LGPD</a><button type="button" onClick={()=>window.dispatchEvent(new Event("ginga:open-cookie-settings"))}>Preferências de cookies</button></nav></footer>
   
  </main>;
