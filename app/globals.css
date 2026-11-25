@@ -328,3 +328,27 @@ button{font-family:inherit}
 .customer-account-info small{font-size:9px;color:#8298b4;letter-spacing:.1em;margin-top:6px}
 .customer-account-info b{font-size:12px;color:#edf5ff;overflow-wrap:anywhere}
 .customer-account-info .customer-auth-status{color:#72d6a0}
+
+/* Floating Ginga IA support */
+.support-chat-callout{margin:22px 0;padding:20px;background:#10203a;border:1px solid #3b82f655;border-radius:6px}
+.support-chat-callout b{color:#c9e1ff;font-size:12px}
+.support-chat-callout p{color:#9fb2cc;font-size:11px;line-height:1.7;margin:8px 0 0}
+.floating-ai{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:'DM Sans',Arial,sans-serif}
+.floating-ai-launcher{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 19px;border:1px solid #8fc0ff88;border-radius:999px;background:linear-gradient(120deg,#2563eb,#1746a2);color:#fff;box-shadow:0 12px 35px #0009,0 0 24px #2563eb44;font-size:11px;font-weight:800;letter-spacing:.2px}
+.floating-ai-launcher span{font-size:18px}.floating-ai-launcher.is-open{width:48px;min-height:48px;padding:0;font-size:25px}
+.floating-ai-panel{width:min(365px,calc(100vw - 28px));height:min(530px,calc(100dvh - 110px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #5b91d866;border-radius:13px;background:#0b1422;box-shadow:0 22px 70px #000b}
+.floating-ai-header{display:flex;align-items:center;gap:11px;padding:15px 16px;background:linear-gradient(110deg,#142b4b,#0d1a2e);border-bottom:1px solid #ffffff18}
+.floating-ai-avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#2563eb;color:#fff;font-size:20px}
+.floating-ai-header div{display:flex;flex:1;flex-direction:column;gap:4px}.floating-ai-header b{font-size:11px;letter-spacing:1px}.floating-ai-header small{font-size:8px;color:#9dbce5;letter-spacing:1.2px}
+.floating-ai-close{border:0;background:transparent;color:#dceaff;font-size:25px;line-height:1;padding:4px 7px}
+.floating-ai-messages{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.floating-ai-message{max-width:88%;padding:10px 12px;border:1px solid #ffffff12;border-radius:10px;background:#142238}
+.floating-ai-message.user{align-self:flex-end;background:#173c70;border-color:#478ef455}
+.floating-ai-message small{font-size:7px;letter-spacing:1.2px;color:#9dc5fa;font-weight:800}
+.floating-ai-message p{margin:5px 0 0;color:#e5eefb;font-size:11px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.floating-ai-form{display:flex;gap:8px;padding:11px;border-top:1px solid #ffffff18;background:#0e1929}
+.floating-ai-form input{min-width:0;flex:1;border:1px solid #ffffff22;border-radius:7px;background:#080f1b;color:#fff;padding:12px;font-size:11px;outline:none}
+.floating-ai-form input:focus{border-color:#60a5fa}
+.floating-ai-form button{width:42px;border:0;border-radius:7px;background:#2563eb;color:white;font-size:17px}.floating-ai-form button:disabled{opacity:.45;cursor:not-allowed}
+.floating-ai-disclaimer{margin:0;padding:0 13px 12px;background:#0e1929;color:#8195b1;font-size:8px;line-height:1.5}
+@media(max-width:600px){.floating-ai{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}.floating-ai-launcher{min-height:50px;padding:0 16px}.floating-ai-panel{width:min(365px,calc(100vw - 28px));height:min(500px,calc(100dvh - 90px))}}
