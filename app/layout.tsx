@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import CookieConsent from "@/components/cookie-consent";
 
 export const metadata: Metadata = {
  title: "Ginga PES Store | Projeto independente",
@@ -9,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
- return <html lang="pt-BR"><body>{children}<CookieConsent/></body></html>;
+ return <html lang="pt-BR"><body>{children}</body></html>;
 }
