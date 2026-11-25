@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
         item.payment_proof_path ? supabase.storage.from("refund-evidence").createSignedUrl(item.payment_proof_path, 600) : Promise.resolve({ data: null }),
         item.issue_proof_path ? supabase.storage.from("refund-evidence").createSignedUrl(item.issue_proof_path, 600) : Promise.resolve({ data: null }),
       ]);
-      return { ...item, payment_proof_url: payment.data?.signedUrl || "", issue_proof_url: issue.data?.signedUrl || "" };
+      return { ...item, customer_update: item.constomer_update || "", payment_proof_url: payment.data?.signedUrl || "", issue_proof_url: issue.data?.signedUrl || "" };
     }));
     return NextResponse.json({ products: products.data, orders: orders.data, tickets: tickets.data, feedback: feedback.data, refunds: refundRows });
   } catch (error) { console.error("[admin/data GET]", error); return NextResponse.json({ error: errorMessage(error, "Falha ao carregar dados.") }, { status: 503 }); }
@@ -76,7 +76,7 @@ export async function POST(request: NextRequest) {
       if (!["received","under_review","need_more_info","approved","denied","closed"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
       const publicUpdate = String(body.customer_update || "").trim().slice(0,3000);
       if (body.status === "denied" && !publicUpdate) return NextResponse.json({ error: "Informe a justificativa pública antes de marcar a solicitação como não aprovada." }, { status: 400 });
-      const { error } = await supabase.from("refund_requests").update({ status: body.status, admin_note: String(body.admin_note || "").slice(0,3000), customer_update: publicUpdate, updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
+      const { error } = await supabase.from("refund_requests").update({ status: body.status, admin_note: String(body.admin_note || "").slice(0,3000), constomer_update: publicUpdate, updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
     } else if (body.action === "feedback_status") {
       if (!["new","reviewed","published","hidden"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
       const { error } = await supabase.from("store_feedback").update({ status: body.status }).eq("id", body.id); if (error) throw error;
