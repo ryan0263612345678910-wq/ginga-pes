@@ -10,7 +10,8 @@ type Data={products:Product[];orders:Order[];tickets:Ticket[];feedback:Feedback[
 type Section="overview"|"products"|"payments"|"support"|"feedback"|"refunds";
 const empty:Data={products:[],orders:[],tickets:[],feedback:[],refunds:[]};
 const money=(c:number)=>"R$ "+(c/100).toFixed(2).replace(".",",");
-const date=(v:string)=>new Date(v).toLocaleString("pt-BR");\nconst reasonLabels:Record<string,string>={compatibility:"Requisitos publicados incorretos ou incompatibilidade apesar de atender aos requisitos",wrong_platform:"Plataforma diferente",not_delivered:"Pagamento confirmado, mas não recebi",defective:"Arquivo corrompido ou defeito",different_offer:"Produto diferente do anunciado",withdrawal:"Direito de arrependimento",service:"Problema na instalação / serviço",other:"Outro motivo"};
+const date=(v:string)=>new Date(v).toLocaleString("pt-BR");
+const reasonLabels:Record<string,string>={compatibility:"Requisitos publicados incorretos ou incompatibilidade apesar de atender aos requisitos",wrong_platform:"Plataforma diferente",not_delivered:"Pagamento confirmado, mas não recebi",defective:"Arquivo corrompido ou defeito",different_offer:"Produto diferente do anunciado",withdrawal:"Direito de arrependimento",service:"Problema na instalação / serviço",other:"Outro motivo"};
 export default function AdminPage(){
  const [logged,setLogged]=useState(false),[password,setPassword]=useState(""),[loading,setLoading]=useState(false),[error,setError]=useState(""),[section,setSection]=useState<Section>("overview"),[data,setData]=useState<Data>(empty);
  const [form,setForm]=useState<Product>({id:"",name:"",description:"",price_cents:0,image_url:"",platform:"PC",active:true});
