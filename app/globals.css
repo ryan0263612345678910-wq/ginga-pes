@@ -1115,3 +1115,27 @@ html[data-theme="light"] .customer-account-info{background:#fafafa;border-color:
 .feedback-admin-response{margin:14px 0;padding:14px 16px;border-left:3px solid #e32636;border-radius:0 8px 8px 0;background:#e3263610}
 .feedback-admin-response>b{font-size:9px;letter-spacing:1.2px;color:#e32636}
 .feedback-admin-response>p{margin:7px 0 0!important;font-size:12px;line-height:1.7}
+
+
+/* HOME HERO — renders reais e escudos de clubes */
+.hero{position:relative;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);background:radial-gradient(ellipse at 78% 45%,#7b101d 0%,#3b0b13 22%,#17080c 52%,#050505 82%),linear-gradient(135deg,#050505 0%,#21060b 56%,#080808 100%)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#05050535 0%,transparent 50%,#05050555 100%);z-index:0}
+.hero-copy,.hero-player-stage{position:relative;z-index:1}
+.hero-player-stage{height:470px;min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.hero-player-stage:before{content:"";position:absolute;inset:12% 5% 0;border-radius:50%;background:radial-gradient(ellipse,#d7192d44 0%,#8e102333 34%,transparent 72%);filter:blur(18px);z-index:-1}
+.hero-render{position:absolute;bottom:0;display:block;height:100%;width:49%;text-decoration:none;transition:transform .25s ease,filter .25s ease;filter:drop-shadow(0 20px 22px #000b)}
+.hero-render img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.hero-render:hover{transform:translateY(-8px);filter:drop-shadow(0 24px 28px #d7192d55)}
+.hero-render-yuri{left:0;z-index:1;width:52%;height:89%}
+.hero-render-garro{left:26%;z-index:3;width:49%;height:100%}
+.hero-render-memphis{right:0;z-index:2;width:50%;height:92%}
+.home-club-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 7vw;background:linear-gradient(90deg,#090909,#21090d 50%,#090909);border-block:1px solid #d7192d44}
+.home-club-strip>div:first-child{display:grid;gap:6px}
+.home-club-strip>div:first-child>b{font:800 18px var(--ginga-display);letter-spacing:1px;color:#fff}
+.home-club-logos{display:flex;align-items:center;gap:18px}
+.home-club-logos a{width:54px;height:54px;display:grid;place-items:center;border:1px solid #ffffff1c;border-radius:50%;background:#ffffff0a;transition:transform .2s,border-color .2s}
+.home-club-logos a:hover{transform:translateY(-3px);border-color:#e32636}
+.home-club-logos img{width:40px;height:40px;object-fit:contain}
+.home-club-source{color:#ff9aa4;font-size:8px;font-weight:900;letter-spacing:1px;text-decoration:none;white-space:nowrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:0;padding:54px 6vw 22px}.hero-player-stage{height:330px;margin:4px -4vw 0}.hero-tags{flex-wrap:wrap;gap:12px}.home-club-strip{padding:18px 6vw;flex-wrap:wrap}.home-club-logos{gap:10px}.home-club-logos a{width:46px;height:46px}.home-club-logos img{width:34px;height:34px}.home-club-source{width:100%;text-align:right}}
+@media(max-width:390px){.hero-player-stage{height:280px}.hero-render-yuri{width:55%}.hero-render-garro{width:53%;left:23%}.hero-render-memphis{width:53%}.home-club-strip>div:first-child>b{font-size:15px}}
