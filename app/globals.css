@@ -628,3 +628,11 @@ button.cta,.cta,.product-card button,.price-row button,.admin-primary{border-rad
 .admin-theme-note{font-size:12px;color:var(--muted);line-height:1.6}
 @media(max-width:850px){.admin-appearance{grid-template-columns:1fr}.admin-theme-preview{position:static}}
 @media(max-width:600px){.brand-uploaded-logo{max-width:145px;max-height:42px}.admin-theme-grid{grid-template-columns:1fr}}
+
+/* Os controles de largura e paleta do editor também afetam a vitrine */
+.brand-uploaded-logo{max-width:min(var(--site-logo-width,250px),26vw)}
+.section-title,.product-grid,.cart-layout,.home-summary,.steps-grid,.hub-grid{max-width:min(100%,var(--site-content-width,1280px));margin-left:auto;margin-right:auto}
+.cta,.admin-primary,.price-row button,.checkout-btn{background:var(--blue);color:#fff}
+.eyebrow,.tab>span,.text-link{color:var(--blue-2)}
+.tab.active{border-color:var(--blue-2);background:color-mix(in srgb,var(--blue) 18%,transparent)}
+.top{height:var(--site-header-height,76px)}
