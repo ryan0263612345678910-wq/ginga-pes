@@ -44,6 +44,7 @@ export default function CustomerAuth() {
     setEmail(user.email || "");
     setUsername(String(user.user_metadata?.username || ""));
     setPhone(String(user.user_metadata?.phone_number || ""));
+    if (!user.user_metadata?.username) setEditing(true);
   }, [user]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
