@@ -1055,3 +1055,52 @@ html[data-theme="light"] footer{background:#fff!important;color:#666!important;b
  .social-links img{width:18px;height:18px;flex-basis:18px}
  .social-links small{font-size:6px;letter-spacing:.03em}
 }
+
+
+/* Área do cliente — identidade Ginga PES */
+.login-page{padding-top:64px!important;padding-bottom:76px!important;background:var(--bg,#080808)!important}
+.customer-auth-wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(340px,470px);gap:clamp(32px,7vw,90px);align-items:center}
+.customer-auth-intro h2{font:900 clamp(48px,6vw,76px)/.9 var(--ginga-display);letter-spacing:-1px;margin:22px 0}
+.customer-auth-intro h2 em{font-style:normal;color:#e32636}
+.customer-auth-intro>p{max-width:430px;color:var(--muted,#aaa);font-size:13px;line-height:1.9}
+.customer-auth-points{display:grid;gap:12px;margin-top:30px;color:var(--muted,#aaa);font-size:11px}
+.customer-auth-points span: first-letter{color:#e32636}
+.customer-auth-card{width:100%;max-width:none;margin:0;padding:34px;background:var(--panel,#111)!important;border:1px solid #e3263633!important;border-radius:12px!important;box-shadow:0 24px 80px #0007!important}
+.customer-auth-card .login-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #e32636;border-radius:12px;background:#e3263614;color:#fff;font:900 24px var(--ginga-display);margin-bottom:24px}
+.customer-auth-card .login-mark span{color:#e32636}
+.customer-auth-card h2{font:900 31px/.98 var(--ginga-display);margin:12px 0;color:var(--white,#fff)}
+.customer-auth-card h2 em{font-style:normal;color:#e32636}
+.customer-auth-card>p{color:var(--muted,#aaa);font-size:12px;line-height:1.7}
+.customer-oauth{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 18px}
+.customer-oauth button{min-height:48px;border:1px solid var(--line,#333);border-radius:6px;background:transparent;color:var(--white,#fff);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;transition:border-color .2s,background .2s,transform .2s}
+.customer-oauth button:hover{border-color:#e32636;background:#e3263610;transform:translateY(-1px)}
+.google-g{font:900 18px Arial;color:#4285f4}.apple-mark{font-size:18px;color:inherit}
+.customer-auth-divider{display:flex;align-items:center;gap:12px;margin:19px 0;color:var(--muted,#888);font-size:8px;letter-spacing:1.5px;font-weight:800}
+.customer-auth-divider:before,.customer-auth-divider:after{content:"";height:1px;background:var(--line,#333);flex:1}
+.customer-auth-form{display:grid;gap:14px;margin:20px 0}
+.customer-auth-form label{display:grid;gap:7px;color:var(--muted,#bbb);font-size:9px;font-weight:800;letter-spacing:1px}
+.customer-auth-form input{width:100%;min-height:47px;padding:0 13px;background:var(--panel-2,#090909)!important;border:1px solid var(--line,#333)!important;border-radius:5px;color:var(--white,#fff)!important;font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s}
+.customer-auth-form input:focus{border-color:#e32636!important;box-shadow:0 0 0 3px #e326361a}
+.customer-auth-card .checkout-btn{width:100%;min-height:49px;border:1px solid #e32636;border-radius:5px;background:#e32636;color:#fff;font-size:10px;font-weight:900;letter-spacing:1.2px;transition:filter .2s,transform .2s}
+.customer-auth-card .checkout-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.customer-auth-card button:disabled{opacity:.6;cursor:wait}
+.customer-auth-card .continue-shopping{display:block;width:100%;border:0;background:transparent;color:#e32636;font-size:9px;font-weight:800;letter-spacing:.8px;padding:12px 4px}
+.customer-auth-privacy{display:block;margin-top:22px;color:var(--muted,#888);font-size:9px;line-height:1.7;text-align:center}
+.customer-auth-message{padding:12px 14px;border:1px solid #e3263655;border-left:3px solid #e32636;border-radius:4px;background:#e3263610;color:var(--white,#fff)!important;font-size:11px!important;line-height:1.6}
+.customer-profile-head{display:flex;align-items:center;gap:16px;margin-bottom:25px}
+.customer-profile-head h2{font-size:27px!important;margin:7px 0!important}
+.customer-profile-head p{margin:0;color:var(--muted,#aaa);font-size:11px}
+.customer-avatar{width:72px;height:72px;flex:0 0 72px;border-radius:50%;object-fit:cover;border:2px solid #e32636;background:#222}
+.customer-avatar-fallback{display:grid;place-items:center;color:#fff;font:900 30px var(--ginga-display);background:linear-gradient(145deg,#e32636,#5b1019)}
+.customer-account-info{display:grid;gap:7px;padding:18px;margin:18px 0 20px;border:1px solid var(--line,#333);border-radius:6px;background:var(--panel-2,#090909)}
+.customer-account-info small{margin-top:7px;color:var(--muted,#888);font-size:8px;font-weight:800;letter-spacing:1.3px}
+.customer-account-info b{overflow-wrap:anywhere;color:var(--white,#fff);font-size:12px}
+.customer-account-info .customer-auth-status{color:#36bd78}
+.customer-profile-title{margin:20px 0 8px;font:900 22px var(--ginga-display);color:var(--white,#fff)}
+html[data-theme="light"] .customer-auth-card{background:#fff!important;border-color:#f0cbd0!important;box-shadow:0 24px 80px #7c152014!important}
+html[data-theme="light"] .customer-auth-card h2,html[data-theme="light"] .customer-profile-title,html[data-theme="light"] .customer-account-info b{color:#171717!important}
+html[data-theme="light"] .customer-auth-form input{background:#fafafa!important;color:#171717!important;border-color:#ddd!important}
+html[data-theme="light"] .customer-oauth button{color:#171717;border-color:#ddd}
+html[data-theme="light"] .customer-account-info{background:#fafafa;border-color:#e7e7e7}
+@media(max-width:760px){.customer-auth-wrap{grid-template-columns:1fr;gap:28px}.customer-auth-intro{text-align:center}.customer-auth-intro>p{margin-inline:auto}.customer-auth-points{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 16px}.customer-auth-card{padding:25px}.login-page{padding-top:42px!important}}
+@media(max-width:420px){.customer-oauth{grid-template-columns:1fr}.customer-auth-card{padding:21px}.customer-profile-head{align-items:flex-start}.customer-avatar{width:60px;height:60px;flex-basis:60px}}
