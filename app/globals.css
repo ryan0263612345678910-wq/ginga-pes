@@ -1104,3 +1104,14 @@ html[data-theme="light"] .customer-oauth button{color:#171717;border-color:#ddd}
 html[data-theme="light"] .customer-account-info{background:#fafafa;border-color:#e7e7e7}
 @media(max-width:760px){.customer-auth-wrap{grid-template-columns:1fr;gap:28px}.customer-auth-intro{text-align:center}.customer-auth-intro>p{margin-inline:auto}.customer-auth-points{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 16px}.customer-auth-card{padding:25px}.login-page{padding-top:42px!important}}
 @media(max-width:420px){.customer-oauth{grid-template-columns:1fr}.customer-auth-card{padding:21px}.customer-profile-head{align-items:flex-start}.customer-avatar{width:60px;height:60px;flex-basis:60px}}
+
+
+/* Public replies to critical customer feedback */
+.admin-feedback-reply{display:grid;gap:10px;margin:14px 0;padding:16px;border:1px solid #e3263655;border-radius:10px;background:#e326360a}
+.admin-feedback-reply label{display:grid;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px}
+.admin-feedback-reply textarea{width:100%;min-height:96px;padding:12px;border:1px solid var(--theme-border,#444);border-radius:8px;background:var(--theme-surface,#111);color:var(--theme-text,#fff);font:inherit;font-size:12px;resize:vertical}
+.admin-feedback-reply button{justify-self:start}
+.admin-feedback-reply>small{color:#36bd78;font-size:10px}
+.feedback-admin-response{margin:14px 0;padding:14px 16px;border-left:3px solid #e32636;border-radius:0 8px 8px 0;background:#e3263610}
+.feedback-admin-response>b{font-size:9px;letter-spacing:1.2px;color:#e32636}
+.feedback-admin-response>p{margin:7px 0 0!important;font-size:12px;line-height:1.7}
