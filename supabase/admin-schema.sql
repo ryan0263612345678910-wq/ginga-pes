@@ -87,6 +87,7 @@ on conflict (id) do update set public=false,file_size_limit=8388608,allowed_mime
 alter table public.store_feedback add column if not exists customer_email text not null default '';
 alter table public.store_feedback add column if not exists order_id uuid references public.store_orders(id) on delete set null;
 alter table public.store_feedback add column if not exists product_name text not null default '';
+alter table public.store_feedback add column if not exists admin_response text not null default '';
 create unique index if not exists store_feedback_order_id_unique on public.store_feedback(order_id) where order_id is not null;
 
 -- Publicly readable image objects; writes are performed only by the authenticated server API.
