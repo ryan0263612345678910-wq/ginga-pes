@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 type Theme={background:string;panel:string;text:string;muted:string;primary:string;accent:string;displayFont:string;bodyFont:string;radius:number;sectionSpace:number;headerHeight:number;contentWidth:number;logoMaxWidth:number};
-const defaults:Theme={"background":"#090b0f","panel":"#11151b","text":"#f3f5f7","muted":"#a5abb4","primary":"#1769d2","accent":"#4b91e8","displayFont":"Impact","bodyFont":"Arial","radius":8,"sectionSpace":72,"headerHeight":76,"contentWidth":1280,"logoMaxWidth":250};
+const defaults:Theme={"background":"#070d12","panel":"#101b22","text":"#f4fbfc","muted":"#a9bec4","primary":"#087f9b","accent":"#00c7d9","displayFont":"Arial Black","bodyFont":"Arial","radius":10,"sectionSpace":76,"headerHeight":82,"contentWidth":1320,"logoMaxWidth":320};
 const colorFields:[keyof Theme,string][]=[["background","Fundo do site"],["panel","Cards e painéis"],["text","Texto principal"],["muted","Texto secundário"],["primary","Cor principal / botões"],["accent","Cor de destaque"]];
 const fonts=["Impact","Arial","Arial Black","Trebuchet MS","Georgia","Verdana"];
 export default function AdminAppearanceEditor(){
