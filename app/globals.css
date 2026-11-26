@@ -1038,3 +1038,19 @@ html[data-theme="light"] .cta,html[data-theme="light"] .price-row button,html[da
 html[data-theme="light"] .theme-toggle{background:#fff!important;color:#171717!important;border-color:#e5e5e5!important}
 html[data-theme="light"] .tab.active{background:#fff0f1!important;color:#d7192d!important;border-color:#f4cbd0!important}
 html[data-theme="light"] footer{background:#fff!important;color:#666!important;border-color:#eee!important}
+
+
+/* Redes sociais no lugar da marca */
+.social-links{display:flex;align-items:center;gap:9px;min-width:0}
+.social-links a,.social-pending{min-height:40px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;border:1px solid var(--line,#333);border-radius:999px;text-decoration:none;color:inherit;background:var(--panel,#151515);font-size:11px;white-space:nowrap}
+.social-links a{border-color:#d7192d;background:#d7192d;color:#fff}
+.social-links a span{font-size:13px}
+.social-links small{font-size:8px;letter-spacing:.08em;font-weight:800;opacity:.75}
+.social-pending{flex-direction:column;gap:2px;line-height:1.05;opacity:.82}
+.site-footer .social-links{margin-right:auto}
+@media(max-width:600px){
+ .social-links{gap:5px}
+ .social-links a,.social-pending{min-height:36px;padding:0 8px;gap:3px;font-size:9px}
+ .social-links small{font-size:6px;letter-spacing:.04em}
+ .social-links a span{font-size:10px}
+}
