@@ -1,0 +1,4 @@
+import {NextResponse} from "next/server";import {createClient} from "@supabase/supabase-js";
+export const runtime="nodejs";
+const defaults={"background":"#090b0f","panel":"#11151b","text":"#f3f5f7","muted":"#a5abb4","primary":"#1769d2","accent":"#4b91e8","displayFont":"Impact","bodyFont":"Arial","radius":8,"sectionSpace":72,"headerHeight":76,"contentWidth":1280,"logoMaxWidth":250};
+export async function GET(){const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY;if(!url||!key)return NextResponse.json({theme:defaults},{headers:{"Cache-Control":"no-store"}});const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});const {data,error}=await db.from("site_theme").select("settings").eq("id",1).maybeSingle();if(error)return NextResponse.json({theme:defaults},{headers:{"Cache-Control":"no-store"}});return NextResponse.json({theme:{...defaults,...(data?.settings||{})}},{headers:{"Cache-Control":"no-store"}})}
