@@ -92,27 +92,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // The production store_feedback table does not have order_id. Use the
-    // existing customer_email field to allow one feedback per verified buyer.
-    const { data: existing, error: existingError } = await db
-      .from("store_feedback")
-      .select("id")
-      .eq("customer_email", email)
-      .limit(1);
-    if (existingError) throw existingError;
-    if (existing?.length) {
-      return NextResponse.json(
-        { error: "Esta conta já enviou um feedback. Obrigado pela avaliação!" },
-        { status: 409 }
-      );
-    }
-
-    const matchingOrder = orders[0];
+    // The live production table currently contains only the base feedback
+    // columns. Buyer eligibility is verified above against a confirmed order,
+    // so write only columns guaranteed by that base schema.
     const displayName = String(user.user_metadata?.username || user.user_metadata?.full_name || "Cliente").trim().slice(0, 80) || "Cliente";
     const { error } = await db.from("store_feedback").insert({
       customer_name: displayName,
-      customer_email: email,
-      product_name: matchingOrder.product_name,
       rating,
       message,
       status: "new",
