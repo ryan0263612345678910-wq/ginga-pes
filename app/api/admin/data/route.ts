@@ -83,7 +83,6 @@ export async function POST(request: NextRequest) {
       const { data: target, error: targetError } = await supabase.from("store_feedback").select("id,rating").eq("id", body.id).maybeSingle();
       if (targetError) throw targetError;
       if (!target) return NextResponse.json({ error: "Feedback não encontrado." }, { status: 404 });
-      if (target.rating > 3) return NextResponse.json({ error: "A resposta administrativa está disponível para avaliações críticas (até 3 estrelas)." }, { status: 400 });
       const { error } = await supabase.from("store_feedback").update({ admin_response: response }).eq("id", body.id);
       if (error) throw error;
     } else if (body.action === "feedback_status") {
