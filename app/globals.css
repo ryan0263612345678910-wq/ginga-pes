@@ -1040,17 +1040,18 @@ html[data-theme="light"] .tab.active{background:#fff0f1!important;color:#d7192d!
 html[data-theme="light"] footer{background:#fff!important;color:#666!important;border-color:#eee!important}
 
 
-/* Redes sociais no lugar da marca */
+/* Logos SVG das redes sociais: vermelho e fundo transparente */
 .social-links{display:flex;align-items:center;gap:9px;min-width:0}
-.social-links a,.social-pending{min-height:40px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;border:1px solid var(--line,#333);border-radius:999px;text-decoration:none;color:inherit;background:var(--panel,#151515);font-size:11px;white-space:nowrap}
-.social-links a{border-color:#d7192d;background:#d7192d;color:#fff}
-.social-links a span{font-size:13px}
+.social-links a,.social-pending{min-height:44px;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 13px;border:1px solid var(--line,#333);border-radius:999px;text-decoration:none;color:inherit;background:var(--panel,#151515);font-size:11px;white-space:nowrap}
+.social-links a{border-color:#d7192d;background:transparent;color:inherit}
+.social-links img{display:block;width:23px;height:23px;object-fit:contain;flex:0 0 23px}
+.social-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.05}
 .social-links small{font-size:8px;letter-spacing:.08em;font-weight:800;opacity:.75}
-.social-pending{flex-direction:column;gap:2px;line-height:1.05;opacity:.82}
+.social-pending{opacity:.9}
 .site-footer .social-links{margin-right:auto}
 @media(max-width:600px){
  .social-links{gap:5px}
- .social-links a,.social-pending{min-height:36px;padding:0 8px;gap:3px;font-size:9px}
- .social-links small{font-size:6px;letter-spacing:.04em}
- .social-links a span{font-size:10px}
+ .social-links a,.social-pending{min-height:38px;padding:0 7px;gap:5px;font-size:9px}
+ .social-links img{width:18px;height:18px;flex-basis:18px}
+ .social-links small{font-size:6px;letter-spacing:.03em}
 }
