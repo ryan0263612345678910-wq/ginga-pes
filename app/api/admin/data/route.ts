@@ -77,6 +77,15 @@ export async function POST(request: NextRequest) {
       const publicUpdate = String(body.customer_update || "").trim().slice(0,3000);
       if (body.status === "denied" && !publicUpdate) return NextResponse.json({ error: "Informe a justificativa pública antes de marcar a solicitação como não aprovada." }, { status: 400 });
       const { error } = await supabase.from("refund_requests").update({ status: body.status, admin_note: String(body.admin_note || "").slice(0,3000), constomer_update: publicUpdate, updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
+    } else if (body.action === "feedback_reply") {
+      const response = String(body.admin_response || "").trim();
+      if (!body.id || response.length < 3 || response.length > 1500) return NextResponse.json({ error: "A resposta deve ter entre 3 e 1.500 caracteres." }, { status: 400 });
+      const { data: target, error: targetError } = await supabase.from("store_feedback").select("id,rating").eq("id", body.id).maybeSingle();
+      if (targetError) throw targetError;
+      if (!target) return NextResponse.json({ error: "Feedback não encontrado." }, { status: 404 });
+      if (target.rating > 3) return NextResponse.json({ error: "A resposta administrativa está disponível para avaliações críticas (até 3 estrelas)." }, { status: 400 });
+      const { error } = await supabase.from("store_feedback").update({ admin_response: response }).eq("id", body.id);
+      if (error) throw error;
     } else if (body.action === "feedback_status") {
       if (!["new","reviewed","published","hidden"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
       const { error } = await supabase.from("store_feedback").update({ status: body.status }).eq("id", body.id); if (error) throw error;
