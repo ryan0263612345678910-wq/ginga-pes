@@ -6,5 +6,5 @@ create table if not exists public.site_theme (
 );
 alter table public.site_theme enable row level security;
 insert into public.site_theme (id,settings)
-values (1,'{"background":"#090b0f","panel":"#11151b","text":"#f3f5f7","muted":"#a5abb4","primary":"#1769d2","accent":"#4b91e8","displayFont":"Impact","bodyFont":"Arial","radius":8,"sectionSpace":72,"headerHeight":76,"contentWidth":1280,"logoMaxWidth":250}'::jsonb)
+values (1,'{"background":"#070d12","panel":"#101b22","text":"#f4fbfc","muted":"#a9bec4","primary":"#087f9b","accent":"#00c7d9","displayFont":"Arial Black","bodyFont":"Arial","radius":10,"sectionSpace":76,"headerHeight":82,"contentWidth":1320,"logoMaxWidth":320}'::jsonb)
 on conflict (id) do nothing;
