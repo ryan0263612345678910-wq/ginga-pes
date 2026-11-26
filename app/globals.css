@@ -581,3 +581,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .admin-image-pick input{display:block;width:100%;margin-top:8px;font-size:11px}
 .admin-image-message{padding:12px;background:#10243a;color:#d8eaff;border-left:3px solid #6ca7ee}
 @media(max-width:700px){.admin-image-grid{grid-template-columns:1fr}.feedback-public article>div{flex-direction:column}}
+
+
+/* Wordmark Ginga PES — tipografia vetorial, sem escudo ou emblema */
+.brand-button{gap:0;min-height:48px;}
+.brand-wordmark{display:inline-flex;align-items:center;gap:clamp(7px,1vw,12px);white-space:nowrap;line-height:1;}
+.brand-wordmark-main,.brand-wordmark-accent{font-family:var(--ginga-display);font-size:clamp(25px,2.35vw,34px);font-weight:950;font-style:italic;letter-spacing:-.055em;}
+.brand-wordmark-main{color:#f7f9fc;text-shadow:0 2px 0 #0008;}
+.brand-wordmark-accent{color:#55a4ff;letter-spacing:-.045em;}
+.brand-button:hover .brand-wordmark-main{color:#fff;}
+.brand-button:hover .brand-wordmark-accent{color:#82bdff;}
+@media(max-width:600px){.brand-wordmark-main,.brand-wordmark-accent{font-size:clamp(22px,6vw,28px);}}
