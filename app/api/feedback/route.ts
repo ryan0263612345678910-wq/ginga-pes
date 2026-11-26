@@ -92,33 +92,27 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    let order: { id: string; product_name: string } | null = null;
-    for (const candidate of orders) {
-      const { data: existing, error: existingError } = await db
-        .from("store_feedback")
-        .select("id")
-        .eq("order_id", candidate.id)
-        .maybeSingle();
-      if (existingError) throw existingError;
-      if (!existing) {
-        order = candidate;
-        break;
-      }
-    }
-
-    if (!order) {
+    // The production store_feedback table does not have order_id. Use the
+    // existing customer_email field to allow one feedback per verified buyer.
+    const { data: existing, error: existingError } = await db
+      .from("store_feedback")
+      .select("id")
+      .eq("customer_email", email)
+      .limit(1);
+    if (existingError) throw existingError;
+    if (existing?.length) {
       return NextResponse.json(
-        { error: "Todas as compras confirmadas desta conta já receberam feedback." },
+        { error: "Esta conta já enviou um feedback. Obrigado pela avaliação!" },
         { status: 409 }
       );
     }
 
-    const displayName = String(user.user_metadata?.full_name || "Cliente").trim().slice(0, 80) || "Cliente";
+    const matchingOrder = orders[0];
+    const displayName = String(user.user_metadata?.username || user.user_metadata?.full_name || "Cliente").trim().slice(0, 80) || "Cliente";
     const { error } = await db.from("store_feedback").insert({
       customer_name: displayName,
       customer_email: email,
-      order_id: order.id,
-      product_name: order.product_name,
+      product_name: matchingOrder.product_name,
       rating,
       message,
       status: "new",
