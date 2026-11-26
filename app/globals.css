@@ -1139,3 +1139,11 @@ html[data-theme="light"] .customer-account-info{background:#fafafa;border-color:
 .home-club-source{color:#ff9aa4;font-size:8px;font-weight:900;letter-spacing:1px;text-decoration:none;white-space:nowrap}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:0;padding:54px 6vw 22px}.hero-player-stage{height:330px;margin:4px -4vw 0}.hero-tags{flex-wrap:wrap;gap:12px}.home-club-strip{padding:18px 6vw;flex-wrap:wrap}.home-club-logos{gap:10px}.home-club-logos a{width:46px;height:46px}.home-club-logos img{width:34px;height:34px}.home-club-source{width:100%;text-align:right}}
 @media(max-width:390px){.hero-player-stage{height:280px}.hero-render-yuri{width:55%}.hero-render-garro{width:53%;left:23%}.hero-render-memphis{width:53%}.home-club-strip>div:first-child>b{font-size:15px}}
+
+/* Hardware compatibility selector refresh */
+.spec-form select{width:100%;min-height:44px;background:#1b0808;border:1px solid #ffffff25;border-radius:4px;padding:12px;color:#fff;font-size:11px;outline:none;color-scheme:dark}
+.spec-form select:focus{border-color:#e32636;box-shadow:0 0 0 3px #e3263622}
+.spec-form select option,.spec-form select optgroup{background:#16090b;color:#fff}
+.spec-form label{font-weight:700;letter-spacing:.2px}
+.result{white-space:normal;border-left-color:#e32636;background:linear-gradient(110deg,#d7192d20,#d7192d08);border-radius:0 5px 5px 0}
+@media(max-width:600px){.spec-form{grid-template-columns:1fr}.spec-form select{min-height:48px;font-size:12px}}
