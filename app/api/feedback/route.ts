@@ -20,7 +20,7 @@ export async function GET() {
   try {
     const { data, error } = await service()
       .from("store_feedback")
-      .select("id,customer_name,rating,message,created_at")
+      .select("id,customer_name,rating,message,admin_response,created_at")
       .eq("status", "published")
       .order("created_at", { ascending: false })
       .limit(30);
