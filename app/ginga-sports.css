@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
 /* Ginga PES — direção esportiva editorial, compacta e minimalista */
 :root{--sports-red:#d7192d;--sports-ink:#090a0c;--sports-panel:#111317;--sports-line:#292c32;--sports-muted:#a1a5ad}
 html,body{background:var(--sports-ink);color:#f4f4f5}
@@ -347,7 +348,6 @@ input:focus,select:focus,textarea:focus{border-color:#f4d52e!important}
    KINETIC ORANGE — GINGA PATCH 2K27
    Design system: brutalismo editorial, alto contraste, motion
    ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
 
 :root{
  --ko-orange:#FF4D00;
