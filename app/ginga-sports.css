@@ -144,3 +144,146 @@ html[data-theme="light"] .section.tab-page .lead,html[data-theme="light"] .secti
 html[data-theme="light"] .product-card,html[data-theme="light"] .product-body{background:#fff!important;color:#17181c!important;border-color:#e3e3e3!important}
 html[data-theme="light"] .product-body h3{color:#17181c!important}
 html[data-theme="light"] .product-body p{color:#666!important}
+
+/* FINAL OVERRIDE — Ginga PES Brasil / este arquivo é carregado por último */
+:root{
+ --sports-red:#f4d52e;
+ --sports-ink:#071b2d;
+ --sports-panel:#0d3046;
+ --sports-line:#24485a;
+ --sports-muted:#b7cbd4;
+ --sports-green:#078a48;
+ --sports-blue:#07529a;
+}
+html,body,.store-shell{background:#071b2d!important;color:#f3f7f8!important}
+body{background:radial-gradient(ellipse at 84% 0%,#0b5147 0,transparent 36%),#071b2d!important}
+body:before{background:linear-gradient(90deg,#078a48 0 33.333%,#f4d52e 33.333% 66.666%,#07529a 66.666%)!important}
+.br-header{height:62px!important;padding:0 clamp(14px,4vw,58px)!important;background:#071b2df5!important;border-color:#ffffff20!important}
+.br-brand-mark{background:#f4d52e!important;color:#07529a!important;border-radius:5px!important}
+.br-brand-name b{color:#f4d52e!important}
+.br-header-center{display:none!important}
+.br-social{color:#c7d8e0!important}
+.theme-toggle{background:#0d3046!important;color:#f4f7f8!important;border-color:#ffffff25!important}
+.login-shortcut{background:#078a48!important;color:#fff!important;border-color:#078a48!important}
+.br-tabbar{top:62px!important;padding:6px clamp(8px,3vw,40px)!important;justify-content:center!important;gap:3px!important;background:#0b2940f5!important;border-color:#ffffff1c!important}
+.br-tabbar .tab{padding:9px 13px!important;border-radius:4px!important;color:#c3d4dd!important;font-size:9px!important}
+.br-tabbar .tab>span{color:#f4d52e!important}
+.br-tabbar .tab.active{background:#078a48!important;border-color:#078a48!important;color:#fff!important}
+.br-tabbar .tab.active>span{color:#f4d52e!important}
+.br-tabbar .tab.active:after{background:#f4d52e!important}
+.sports-hero{padding:18px clamp(14px,5vw,70px) 0!important;background:linear-gradient(120deg,#09263d,#0b3b46 65%,#092b40)!important;border-color:#ffffff20!important}
+.sports-hero-meta{color:#afc5d1!important;border-color:#ffffff25!important}
+.sports-eyebrow{color:#f4d52e!important}
+.sports-eyebrow i{background:#078a48!important}
+.sports-hero h1{color:#fff!important}
+.sports-hero h1 span{color:#f4d52e!important}
+.sports-hero h1 small{color:#a8c3d0!important}
+.sports-hero-copy>p:not(.sports-eyebrow){color:#c1d3dc!important}
+.sports-button{background:#f4d52e!important;border-color:#f4d52e!important;color:#07529a!important}
+.sports-text-button{color:#e4edf1!important}
+.sports-cover{min-height:220px!important;max-width:340px!important;background:linear-gradient(145deg,#078a48 0 40%,#f4d52e 40% 68%,#07529a 68%)!important;border:4px solid #ffffff18!important;border-radius:5px!important;box-shadow:0 16px 40px #00101c66!important}
+.sports-cover:before,.sports-cover:after{display:none!important}
+.sports-cover-title{color:#fff!important;text-shadow:0 3px 15px #001b2c66}
+.sports-cover-title small{color:#07529a!important}
+.sports-cover-rule{background:#fff!important}
+.sports-cover-top,.sports-cover-bottom{color:#fff!important}
+.sports-cover-bottom b{color:#07529a!important}
+.sports-cover-bottom span{color:#fff!important}
+.sports-hero-facts{border-color:#ffffff25!important}
+.sports-hero-facts span{color:#a9c2cf!important}
+.sports-hero-facts b{color:#fff!important}
+.sports-catalog{padding:24px clamp(14px,5vw,70px) 28px!important;background:#f1f5ef!important;color:#092b40!important}
+.sports-section-head{margin-bottom:8px!important}
+.sports-section-head>div>span{color:#078a48!important}
+.sports-section-head h2{font-size:clamp(24px,3vw,34px)!important;color:#092b40!important}
+.sports-section-head>button{color:#07529a!important;border-color:#b9c9c7!important}
+.sports-section-head>button b{color:#078a48!important}
+.sports-product-list,.sports-product-row{border-color:#d5dfd9!important}
+.sports-product-row{grid-template-columns:30px minmax(0,1fr) minmax(130px,190px) 32px!important;gap:12px!important;padding:12px 0!important}
+.sports-product-number{color:#078a48!important}
+.sports-product-info small{color:#078a48!important}
+.sports-product-info h3{font-size:14px!important;color:#092b40!important}
+.sports-product-info p{font-size:9px!important;color:#526975!important;line-height:1.45!important}
+.sports-product-status b{color:#078a48!important}
+.sports-product-status span{color:#07529a!important}
+.sports-product-row>button{width:30px!important;height:30px!important;border-color:#b8c9c6!important;color:#078a48!important}
+.sports-links{padding:0 clamp(14px,5vw,70px)!important;background:#0b2940!important;border-color:#ffffff20!important}
+.sports-links button,.sports-links button:first-child{padding:13px 12px!important;border-color:#ffffff20!important;color:#fff!important}
+.sports-links button>span,.sports-links button>i{color:#f4d52e!important}
+.sports-links button>small{color:#b5c9d3!important}
+.section.tab-page{max-width:1200px!important;padding:22px clamp(14px,4vw,48px) 28px!important;background:#0a263c!important;color:#f3f7f8!important}
+.section.tab-page h2,.section.tab-page .section-title h2{font-size:clamp(24px,3vw,34px)!important;color:#fff!important;letter-spacing:-.8px!important}
+.section.tab-page .eyebrow,.section.tab-page .section-title .eyebrow{color:#f4d52e!important}
+.section.tab-page .lead,.section.tab-page>p{font-size:10px!important;line-height:1.5!important;color:#bed0d9!important;margin-bottom:10px!important}
+.section.tab-page .product-card,.section.tab-page .cart-panel,.section.tab-page .status-panel,.section.tab-page .info-cards article,.section.tab-page .empty-cart,.section.tab-page .cart-summary,.section.tab-page .cart-item,.section.tab-page .spec-grid article,.section.tab-page .checker,.section.tab-page .install-info,.section.tab-page .terms-list article,.section.tab-page .refund-intro,.section.tab-page .refund-details article,.section.tab-page .refund-evidence,.section.tab-page .refund-form,.section.tab-page .support-note,.section.tab-page .info-card{background:#10364b!important;border-color:#ffffff24!important;color:#f3f7f8!important;box-shadow:none!important}
+.section.tab-page .product-body{background:#10364b!important}
+.section.tab-page .product-body h3,.section.tab-page .status-panel b,.section.tab-page .info-cards article>b{color:#fff!important}
+.section.tab-page .product-body p,.section.tab-page .status-panel p,.section.tab-page .info-cards p,.section.tab-page .support-note p{color:#c1d2db!important}
+.section.tab-page .product-art{height:95px!important;background:linear-gradient(135deg,#078a48,#07529a)!important}
+.section.tab-page .product-body{padding:11px!important}
+.section.tab-page .product-body h3{font-size:14px!important}
+.section.tab-page .product-body p,.section.tab-page .product-body li{font-size:9px!important;line-height:1.45!important}
+.section.tab-page .price-row strong{color:#f4d52e!important}
+.section.tab-page .price-row button,.section.tab-page .cta,.section.tab-page .checkout-btn,.section.tab-page .analyze{background:#078a48!important;border-color:#078a48!important;color:#fff!important;border-radius:4px!important}
+.section.tab-page input,.section.tab-page select,.section.tab-page textarea{background:#071b2d!important;color:#fff!important;border-color:#ffffff35!important}
+.section.tab-page .spec-grid,.section.tab-page .info-cards,.section.tab-page .terms-list,.section.tab-page .useful-grid{gap:8px!important}
+.section.tab-page .spec-grid article,.section.tab-page .checker,.section.tab-page .install-info,.section.tab-page .terms-list article,.section.tab-page .info-cards article,.section.tab-page .support-note{padding:12px!important}
+.site-footer,footer{background:#061522!important;color:#b2c5ce!important;border-color:#ffffff1c!important}
+@media(max-width:760px){
+ .br-header{height:54px!important;padding:0 10px!important}
+ .br-brand-mark{width:30px!important;height:30px!important}
+ .br-brand-name{font-size:13px!important}
+ .br-header-actions{gap:5px!important}
+ .br-social{display:none!important}
+ .br-tabbar{top:54px!important;justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:none;padding:5px 7px!important}
+ .br-tabbar::-webkit-scrollbar{display:none}
+ .br-tabbar .tab{flex:0 0 auto!important;padding:8px 9px!important;font-size:8px!important}
+ .sports-hero{padding:12px 12px 0!important}
+ .sports-hero-main{grid-template-columns:minmax(0,1fr) 104px!important;gap:9px!important;padding:15px 0 12px!important;min-height:0!important}
+ .sports-hero h1{font-size:clamp(33px,9.5vw,47px)!important;letter-spacing:-.06em!important}
+ .sports-hero-copy>p:not(.sports-eyebrow){font-size:9px!important;line-height:1.4!important;margin-top:9px!important}
+ .sports-eyebrow{font-size:7px!important;margin-bottom:8px!important}
+ .sports-actions{gap:7px!important;margin-top:10px!important}
+ .sports-button{min-height:31px!important;padding:0 9px!important;font-size:8px!important}
+ .sports-button span{margin-left:8px!important}
+ .sports-text-button{font-size:8px!important}
+ .sports-cover{min-height:0!important;aspect-ratio:1/1.15!important;padding:8px!important;border-width:2px!important}
+ .sports-cover-title{font-size:35px!important;letter-spacing:-.08em!important}
+ .sports-cover-title small{margin-top:5px!important}
+ .sports-cover-top,.sports-cover-bottom{font-size:6px!important}
+ .sports-hero-facts{justify-content:space-between!important;flex-wrap:nowrap!important}
+ .sports-hero-facts span{display:block!important;padding:8px 4px!important;margin:0!important;font-size:6px!important;line-height:1.2!important}
+ .sports-hero-facts b{display:block!important;margin-top:3px!important;font-size:7px!important}
+ .sports-catalog{padding:12px!important}
+ .sports-section-head{margin-bottom:4px!important}
+ .sports-section-head h2{font-size:21px!important}
+ .sports-section-head>button{font-size:7px!important}
+ .sports-product-row{grid-template-columns:18px minmax(0,1fr) auto!important;gap:6px!important;padding:8px 0!important}
+ .sports-product-number{font-size:10px!important}
+ .sports-product-info small{font-size:6px!important}
+ .sports-product-info h3{font-size:9px!important;margin:3px 0!important}
+ .sports-product-info p{font-size:7px!important;line-height:1.25!important}
+ .sports-product-status{grid-column:3!important;grid-row:1/3!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:3px!important}
+ .sports-product-status b{font-size:6px!important}
+ .sports-product-status span{font-size:8px!important}
+ .sports-product-row>button{display:none!important}
+ .sports-links{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:0 6px!important}
+ .sports-links button,.sports-links button:first-child{grid-template-columns:1fr 10px!important;padding:8px 5px!important;border:0!important}
+ .sports-links button>span{display:none!important}
+ .sports-links button>b{font-size:8px!important}
+ .sports-links button>small{font-size:6px!important;line-height:1.2!important}
+ .sports-links button>i{grid-column:2!important;font-size:9px!important}
+ .section.tab-page{padding:13px 10px 18px!important}
+ .section.tab-page h2,.section.tab-page .section-title h2{font-size:23px!important}
+ .section.tab-page .lead,.section.tab-page>p{font-size:9px!important}
+ .section.tab-page .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .section.tab-page .product-art{height:70px!important}
+ .section.tab-page .product-body{padding:8px!important}
+ .section.tab-page .product-body h3{font-size:10px!important}
+ .section.tab-page .product-body p,.section.tab-page .product-body li{font-size:7px!important}
+ .section.tab-page .price-row{gap:4px!important}
+ .section.tab-page .price-row strong{font-size:11px!important}
+ .section.tab-page .price-row button{padding:6px!important;font-size:7px!important}
+ .section.tab-page .spec-grid,.section.tab-page .terms-list,.section.tab-page .useful-grid,.section.tab-page .info-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){.sports-product-row,.sports-links button,.product-card{transition:none!important}}
