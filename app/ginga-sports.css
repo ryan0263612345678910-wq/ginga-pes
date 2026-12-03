@@ -136,7 +136,6 @@ body:before{background:linear-gradient(90deg,#078a48 0 33.333%,#f4d52e 33.333% 6
 .br-brand-name b{color:#f4d52e!important}
 .br-header-center{display:none!important}
 .br-social{color:#c7d8e0!important}
-.theme-toggle{background:#0d3046!important;color:#f4f7f8!important;border-color:#ffffff25!important}
 .login-shortcut{background:#078a48!important;color:#fff!important;border-color:#078a48!important}
 .br-tabbar{top:62px!important;padding:6px clamp(8px,3vw,40px)!important;justify-content:center!important;gap:3px!important;background:#0b2940f5!important;border-color:#ffffff1c!important}
 .br-tabbar .tab{padding:9px 13px!important;border-radius:4px!important;color:#c3d4dd!important;font-size:9px!important}
