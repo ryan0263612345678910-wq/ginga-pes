@@ -6,8 +6,8 @@ import CookieConsent from "@/components/cookie-consent";
 import SiteTheme from "@/components/site-theme";
 
 export const metadata: Metadata = {
- title: "Ginga PES 2027 | Futebol em outra dimensão",
- description: "Ginga PES — loja, atualizações, compatibilidade, suporte e novidades do projeto.",
+ title: "Ginga Patch 2K27",
+ description: "Ginga Patch 2K27 — loja, downloads, compatibilidade e suporte.",
  robots: { index: true, follow: true },
  icons: { icon: "/site-icon", shortcut: "/site-icon", apple: "/site-icon" },
 };
