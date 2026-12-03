@@ -136,7 +136,7 @@ export default function Home(){
  return <main id="conteudo-principal" className="store-shell"><a className="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <header className="br-header">
    <button className="br-brand" onClick={()=>go("inicio")} aria-label="Ginga PES — início">
-    <span className="br-brand-mark">GP</span><span className="br-brand-name">GINGA <b>PES</b></span>
+    <span className="br-brand-mark">GP</span><span className="br-brand-name">GINGA <b>PATCH</b></span>
    </button>
    <div className="br-header-center">PRODUTOS E SERVIÇOS</div>
    <div className="br-header-actions">
@@ -147,17 +147,17 @@ export default function Home(){
   <nav className="tabbar br-tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><span>{t.icon}</span>{t.label}{t.id==="loja"&&cart.length>0?<i>{cart.length}</i>:null}</button>)}</nav>
   {tab==="inicio"&&<>
    <section className="sports-hero">
-    <div className="sports-hero-meta"><span>GINGA PES</span><span>CATÁLOGO 2027</span></div>
+    <div className="sports-hero-meta"><span>GINGA PATCH</span><span>CATÁLOGO 2K27</span></div>
     <div className="sports-hero-main">
      <div className="sports-hero-copy">
       <p className="sports-eyebrow">PATCH PARA PES 2021 <i/> PC</p>
-      <h1>GINGA <span>PES</span><small>2027</small></h1>
+      <h1>GINGA <span>PATCH</span><small>2K27</small></h1>
       <p>Patch de personalização para PES 2021 no computador. Consulte os requisitos e a disponibilidade antes da compra.</p>
       <div className="sports-actions"><button className="sports-button" onClick={()=>go("loja")}>Ver produtos <span>↗</span></button><button className="sports-text-button" onClick={()=>go("requisitos")}>Requisitos do PC</button></div>
      </div>
      <div className="sports-cover" aria-label="Identificação visual do Ginga PES Patch para PES 2021">
       <div className="sports-cover-top"><span>GINGA PES</span><span>2027</span></div>
-      <div className="sports-cover-title">PES<small>2021</small></div>
+      <div className="sports-cover-title">PATCH<small>2K27</small></div>
       <div className="sports-cover-rule"/>
       <div className="sports-cover-bottom"><b>PATCH</b><span>PC EDITION</span></div>
      </div>
@@ -210,7 +210,7 @@ export default function Home(){
    <article><h3>13. Direitos legais preservados</h3><p>Esta política não elimina o direito de arrependimento quando aplicável às contratações à distância, nem as medidas legais relacionadas a vício, defeito, não entrega, falha de serviço, publicidade incorreta ou descumprimento da oferta. As regras legais prevalecem sobre qualquer disposição desta página que seja incompatível com elas.</p></article>
   </div><p className="legal-foot">Nenhuma cláusula desta página limita direitos obrigatórios do consumidor previstos na legislação brasileira.</p></section>}
   <FloatingSupport/>
-  <footer className="site-footer"><nav className="social-links" aria-label="Redes sociais oficiais"><a className="social-youtube" href="https://www.youtube.com/@Ginga_PES" target="_blank" rel="noopener noreferrer"><img src="/social/youtube.svg" alt="" aria-hidden="true"/><span className="social-copy"><b>YouTube</b><small>OFICIAL</small></span></a><span className="social-pending"><img src="/social/discord.svg" alt="" aria-hidden="true"/><span className="social-copy"><b>Discord</b><small>EM DESENVOLVIMENTO</small></span></span><span className="social-pending"><img src="/social/tiktok.svg" alt="" aria-hidden="true"/><span className="social-copy"><b>TikTok</b><small>EM DESENVOLVIMENTO</small></span></span></nav><span>© 2026 GINGA PES</span><nav className="footer-legal" aria-label="Informações legais"><a href="/legal#privacidade">Privacidade</a><a href="/legal#termos">Termos de uso</a><a href="/legal#cookies">Cookies</a><a href="/legal#reembolso">Reembolsos</a><a href="/legal#lgpd">Solicitações LGPD</a><button type="button" onClick={()=>window.dispatchEvent(new Event("ginga:open-cookie-settings"))}>Preferências de cookies</button></nav></footer>
+  <footer className="site-footer"><nav className="social-links" aria-label="Redes sociais oficiais"><a className="social-youtube" href="https://www.youtube.com/@Ginga_PES" target="_blank" rel="noopener noreferrer"><img src="/social/youtube.svg" alt="" aria-hidden="true"/><span className="social-copy"><b>YouTube</b><small>OFICIAL</small></span></a><span className="social-pending"><img src="/social/discord.svg" alt="" aria-hidden="true"/><span className="social-copy"><b>Discord</b><small>EM DESENVOLVIMENTO</small></span></span><span className="social-pending"><img src="/social/tiktok.svg" alt="" aria-hidden="true"/><span className="social-copy"><b>TikTok</b><small>EM DESENVOLVIMENTO</small></span></span></nav><span>© 2026 GINGA PATCH 2K27</span><nav className="footer-legal" aria-label="Informações legais"><a href="/legal#privacidade">Privacidade</a><a href="/legal#termos">Termos de uso</a><a href="/legal#cookies">Cookies</a><a href="/legal#reembolso">Reembolsos</a><a href="/legal#lgpd">Solicitações LGPD</a><button type="button" onClick={()=>window.dispatchEvent(new Event("ginga:open-cookie-settings"))}>Preferências de cookies</button></nav></footer>
   
  </main>;
 }
