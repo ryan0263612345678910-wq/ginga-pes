@@ -84,8 +84,6 @@ const tabs:{id:Tab;label:string;icon:string}[]=[
 function getGraphics(){try{const canvas=document.createElement("canvas");const gl=canvas.getContext("webgl") as WebGLRenderingContext|null;const ext=gl?.getExtension("WEBGL_debug_renderer_info");return ext&&gl?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"";}catch{return "";}}
 export default function Home(){
  const [tab,setTab]=useState<Tab>("inicio");
- const [themeMode,setThemeMode]=useState<"dark"|"light">("dark");
- useEffect(()=>{const saved=localStorage.getItem("ginga-pes-theme");const mode=saved==="light"?"light":"dark";setThemeMode(mode);document.documentElement.dataset.theme=mode;},[]);
  useEffect(()=>{
   const targets=document.querySelectorAll<HTMLElement>(
    "h1, h2, .lead, .br-hero-copy > p, .br-section-heading > p, .br-project-intro > p, .hero-copy > p"
@@ -106,7 +104,6 @@ export default function Home(){
   return ()=>observer.disconnect();
  },[tab]);
 
- const toggleTheme=()=>{const next=themeMode==="dark"?"light":"dark";setThemeMode(next);document.documentElement.dataset.theme=next;localStorage.setItem("ginga-pes-theme",next);};
  const [cart,setCart]=useState<string[]>([]);
  const [storeProducts,setStoreProducts]=useState<StoreProduct[]>(fallbackProducts);
  const [siteImages,setSiteImages]=useState<Record<string,string>>({});
@@ -144,7 +141,6 @@ export default function Home(){
    <div className="br-header-center">PRODUTOS E SERVIÇOS</div>
    <div className="br-header-actions">
     <a className="br-social" href="https://www.youtube.com/@Ginga_PES" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
-    <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={themeMode==="dark"?"Ativar modo claro":"Ativar modo escuro"} title={themeMode==="dark"?"Ativar modo claro":"Ativar modo escuro"}><span aria-hidden="true">{themeMode==="dark"?"☀":"☾"}</span><small>{themeMode==="dark"?"CLARO":"ESCURO"}</small></button>
     <button className="login-shortcut" onClick={()=>go("login")}>ENTRAR ↗</button>
    </div>
   </header>
