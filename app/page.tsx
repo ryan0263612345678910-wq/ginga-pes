@@ -139,9 +139,9 @@ export default function Home(){
  return <main id="conteudo-principal" className="store-shell"><a className="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <header className="br-header">
    <button className="br-brand" onClick={()=>go("inicio")} aria-label="Ginga PES — início">
-    <span className="br-brand-mark">GP</span><span className="br-brand-name">GINGA <b>PES</b><small>FUTEBOL DIGITAL · 2027</small></span>
+    <span className="br-brand-mark">GP</span><span className="br-brand-name">GINGA <b>PES</b><small>LOJA DE PRODUTOS DIGITAIS</small></span>
    </button>
-   <div className="br-header-center"><span className="br-live-dot"/> PLATAFORMA INDEPENDENTE</div>
+   <div className="br-header-center">PRODUTOS E SERVIÇOS</div>
    <div className="br-header-actions">
     <a className="br-social" href="https://www.youtube.com/@Ginga_PES" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
     <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={themeMode==="dark"?"Ativar modo claro":"Ativar modo escuro"} title={themeMode==="dark"?"Ativar modo claro":"Ativar modo escuro"}><span aria-hidden="true">{themeMode==="dark"?"☀":"☾"}</span><small>{themeMode==="dark"?"CLARO":"ESCURO"}</small></button>
@@ -152,9 +152,9 @@ export default function Home(){
   {tab==="inicio"&&<>
    <section className="br-hero motion-enter">
     <div className="br-hero-copy">
-     <div className="br-kicker"><span>01</span> GINGA PES STORE <i/> FUTEBOL DIGITAL</div>
-     <h1>O FUTEBOL<br/>DO SEU <em>JEITO.</em></h1>
-     <p>Seu espaço para conhecer projetos, personalizar o PES e acompanhar as novidades da Ginga PES. Explore com informação clara, sem promessas escondidas.</p>
+     <div className="br-kicker"><span>01</span> LOJA GINGA PES</div>
+     <h1>PRODUTOS<br/><em>GINGA PES.</em></h1>
+     <p>Confira os produtos da Ginga PES, veja as plataformas compatíveis e consulte a disponibilidade antes de comprar.</p>
      <div className="br-hero-actions"><button className="br-primary" onClick={()=>go("loja")}>EXPLORAR A LOJA <span>↗</span></button><button className="br-secondary" onClick={()=>go("requisitos")}>VER REQUISITOS</button></div>
      <div className="br-hero-foot"><span><b>PC</b> PATCH PES 2021</span><span><b>PC · PS4 · PS5</b> OPTION FILE PLANEJADA</span></div>
     </div>
@@ -162,7 +162,7 @@ export default function Home(){
      <div className="br-art-grid"/>
      <div className="br-flag-shape"><div className="br-flag-diamond"><div className="br-flag-orb"><span>GP</span></div></div></div>
      <div className="br-orbit br-orbit-one"/><div className="br-orbit br-orbit-two"/>
-     <div className="br-art-label br-art-top">GINGA / 2027</div><div className="br-art-label br-art-bottom">PAIXÃO QUE VIRA PROJETO</div>
+     <div className="br-art-label br-art-top">GINGA PES</div><div className="br-art-label br-art-bottom">PATCHES · OPTION FILES</div>
      <div className="br-art-number">27</div>
     </div>
    </section>
@@ -172,7 +172,7 @@ export default function Home(){
     <div><span className="br-ribbon-icon">03</span><p><b>SUPORTE OFICIAL</b><small>suporte.gingapes@gmail.com</small></p></div>
    </section>
    <section className="br-explore section">
-    <div className="br-section-heading"><div><div className="br-kicker"><span>02</span> CENTRAL GINGA PES</div><h2>ESCOLHA SEU <em>CAMINHO.</em></h2></div><p>Entre direto na área que você precisa. Todas as funções continuam disponíveis nas abas.</p></div>
+    <div className="br-section-heading"><div><div className="br-kicker"><span>02</span> ÁREAS DA LOJA</div><h2>ACESSO <em>RÁPIDO.</em></h2></div><p>Acesse o catálogo, os downloads, o suporte e a verificação de requisitos.</p></div>
     <div className="br-feature-grid">
      <button className="br-feature br-feature-store" onClick={()=>go("loja")}><span className="br-feature-index">01 / CATÁLOGO</span><i>▣</i><b>Loja</b><small>Produtos, preços e disponibilidade</small><em>ABRIR LOJA ↗</em></button>
      <button className="br-feature" onClick={()=>go("downloads")}><span className="br-feature-index">02 / ARQUIVOS</span><i>↓</i><b>Downloads</b><small>Arquivos e instruções após liberação</small><em>ACESSAR ↗</em></button>
@@ -181,13 +181,13 @@ export default function Home(){
     </div>
    </section>
    <section className="br-projects">
-    <div className="br-project-intro"><div className="br-kicker"><span>03</span> NOSSOS PROJETOS</div><h2>FEITO PARA<br/><em>QUEM VIVE</em><br/>FUTEBOL.</h2><p>Conheça o que está em desenvolvimento na Ginga PES.</p></div>
-    <article className="br-project-card"><span>PROJETO 01 · COMPUTADOR</span><div className="br-project-mark">PES<span>21</span></div><h3>Ginga PES Patch</h3><p>Projeto de personalização para PES 2021 no PC. A lista final de competições e conteúdos será divulgada quando estiver concluída e testada.</p><button onClick={()=>go("requisitos")}>CONSULTAR REQUISITOS ↗</button></article>
-    <article className="br-project-card br-project-option"><span>PROJETO 02 · MULTIPLATAFORMA</span><div className="br-platforms">PC <i/> PS4 <i/> PS5</div><h3>Option File</h3><p>Produto separado do patch, planejado para PC, PlayStation 4 e PlayStation 5. Ainda em desenvolvimento e indisponível para compra.</p><button onClick={()=>go("loja")}>VER CATÁLOGO ↗</button></article>
+    <div className="br-project-intro"><div className="br-kicker"><span>03</span> PRODUTOS</div><h2>PATCHES E<br/><em>OPTION FILES.</em></h2><p>Consulte os produtos e suas plataformas compatíveis.</p></div>
+    <article className="br-project-card"><span>PRODUTO 01 · COMPUTADOR</span><div className="br-project-mark">PES<span>21</span></div><h3>Ginga PES Patch</h3><p>Projeto de personalização para PES 2021 no PC. A lista final de competições e conteúdos será divulgada quando estiver concluída e testada.</p><button onClick={()=>go("requisitos")}>CONSULTAR REQUISITOS ↗</button></article>
+    <article className="br-project-card br-project-option"><span>PRODUTO 02 · MULTIPLATAFORMA</span><div className="br-platforms">PC <i/> PS4 <i/> PS5</div><h3>Option File</h3><p>Produto separado do patch, planejado para PC, PlayStation 4 e PlayStation 5. Ainda em desenvolvimento e indisponível para compra.</p><button onClick={()=>go("loja")}>VER CATÁLOGO ↗</button></article>
    </section>
    <section className="br-how section">
-    <div className="br-kicker"><span>04</span> SIMPLES E TRANSPARENTE</div><h2>COMO <em>FUNCIONA.</em></h2>
-    <div className="br-how-grid"><article><b>01</b><h3>Conheça</h3><p>Leia a descrição, confira a plataforma e os requisitos do produto.</p></article><article><b>02</b><h3>Confira</h3><p>Veja a disponibilidade e aguarde a ativação do checkout oficial.</p></article><article><b>03</b><h3>Acompanhe</h3><p>Quando a entrega estiver ativa, os arquivos e instruções serão liberados após confirmação.</p></article></div>
+    <div className="br-kicker"><span>04</span> INFORMAÇÕES DA COMPRA</div><h2>COMO <em>COMPRAR.</em></h2>
+    <div className="br-how-grid"><article><b>01</b><h3>Escolha o produto</h3><p>Confira a descrição e a plataforma compatível.</p></article><article><b>02</b><h3>Verifique a disponibilidade</h3><p>Consulte se o produto está liberado para compra.</p></article><article><b>03</b><h3>Acompanhe o pedido</h3><p>As informações de entrega serão exibidas quando o produto estiver disponível.</p></article></div>
    </section>
    <div className="br-notice"><b>ATENÇÃO</b><span>O Ginga PES Patch é exclusivo para PC. O Option File é um produto separado e ainda não está disponível.</span><button onClick={()=>go("suporte")}>SAIBA MAIS ↗</button></div>
   </>}
