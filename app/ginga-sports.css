@@ -1,0 +1,146 @@
+/* Ginga PES — direção esportiva editorial, compacta e minimalista */
+:root{--sports-red:#d7192d;--sports-ink:#090a0c;--sports-panel:#111317;--sports-line:#292c32;--sports-muted:#a1a5ad}
+html,body{background:var(--sports-ink);color:#f4f4f5}
+.store-shell{min-height:100vh;background:var(--sports-ink)!important;color:#f4f4f5!important;font-family:Arial,Helvetica,sans-serif}
+.br-header{height:68px;padding:0 clamp(16px,5vw,72px);background:#090a0cf2!important;border-bottom:1px solid var(--sports-line)!important;gap:18px}
+.br-brand{gap:9px;color:#fff!important}
+.br-brand-mark{width:34px;height:34px;clip-path:none;border-radius:4px;background:var(--sports-red)!important;color:#fff!important;font-size:13px}
+.br-brand-name{font-size:14px;letter-spacing:.4px}
+.br-brand-name b{color:var(--sports-red)!important}
+.br-brand-name small{display:none}
+.br-header-center{display:none!important}
+.br-header-actions{gap:8px}
+.br-social{padding:9px 11px;border:0!important;color:#c7c9ce!important;font-size:9px}
+.br-social:hover{color:#fff!important}
+.theme-toggle{min-height:36px;border:1px solid var(--sports-line)!important;border-radius:4px!important;background:transparent!important;color:#ddd!important}
+.login-shortcut{min-height:36px;padding:0 13px!important;border:1px solid var(--sports-red)!important;border-radius:4px!important;background:var(--sports-red)!important;color:#fff!important;font-size:9px!important}
+.br-tabbar{top:68px!important;justify-content:flex-start!important;gap:4px;padding:8px clamp(12px,5vw,72px)!important;background:#0d0e11f5!important;border-bottom:1px solid var(--sports-line)!important}
+.br-tabbar .tab{min-height:36px;padding:9px 13px!important;border:1px solid transparent!important;border-radius:4px!important;color:#aeb1b8!important;font-size:10px!important;font-weight:700;letter-spacing:.1px}
+.br-tabbar .tab>span{margin-right:6px;color:#777!important}
+.br-tabbar .tab:hover{color:#fff!important;background:#ffffff08!important}
+.br-tabbar .tab.active{background:#211014!important;border-color:#4d1a22!important;color:#fff!important}
+.br-tabbar .tab.active>span{color:#f04a59!important}
+.sports-hero{padding:24px clamp(18px,7vw,104px) 0;background:#0b0c0f;border-bottom:1px solid var(--sports-line)}
+.sports-hero-meta{display:flex;justify-content:space-between;padding:3px 0 14px;border-bottom:1px solid var(--sports-line);color:#858992;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.sports-hero-main{min-height:355px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);align-items:center;gap:6vw;padding:38px 0}
+.sports-hero-copy{max-width:650px}
+.sports-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 17px;color:#f05a67;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.sports-eyebrow i{width:20px;height:1px;background:var(--sports-red)}
+.sports-hero h1{margin:0;color:#f6f6f7;font-size:clamp(54px,8vw,100px);font-weight:1000;line-height:.86;letter-spacing:-.075em}
+.sports-hero h1 span{color:var(--sports-red)}
+.sports-hero h1 small{display:inline-block;margin-left:12px;color:#777b83;font-size:.28em;letter-spacing:-.02em;vertical-align:top}
+.sports-hero-copy>p:not(.sports-eyebrow){max-width:440px;margin:22px 0 0;color:#aeb1b8;font-size:13px;line-height:1.75}
+.sports-actions{display:flex;align-items:center;gap:19px;margin-top:25px}
+.sports-button{min-height:42px;padding:0 16px;border:1px solid var(--sports-red);border-radius:4px;background:var(--sports-red);color:#fff;font-size:10px;font-weight:800}
+.sports-button span{margin-left:20px}
+.sports-text-button{border:0;background:none;color:#c5c7cc;font-size:10px;font-weight:700}
+.sports-cover{position:relative;min-height:250px;max-width:430px;width:100%;justify-self:end;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;background:linear-gradient(145deg,#24262b 0%,#111216 53%,#17191d 100%);border:1px solid #34373e;border-radius:5px;box-shadow:0 22px 60px #0008}
+.sports-cover:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 28px,#ffffff06 29px 30px);pointer-events:none}
+.sports-cover:after{content:"";position:absolute;width:220px;height:220px;right:-70px;bottom:-100px;border:1px solid #d7192d66;border-radius:50%;box-shadow:0 0 0 22px #d7192d0c,0 0 0 44px #d7192d09}
+.sports-cover-top,.sports-cover-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;color:#b9bbc1;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.sports-cover-title{position:relative;z-index:1;color:#fff;font-size:clamp(68px,9vw,112px);font-weight:1000;line-height:.78;letter-spacing:-.09em}
+.sports-cover-title small{display:block;margin-top:13px;color:var(--sports-red);font-size:.38em;letter-spacing:.02em}
+.sports-cover-rule{position:relative;z-index:1;width:46px;height:4px;background:var(--sports-red)}
+.sports-cover-bottom b{color:#fff}.sports-cover-bottom span{color:#f05a67}
+.sports-hero-facts{display:flex;gap:0;border-top:1px solid var(--sports-line)}
+.sports-hero-facts span{display:flex;align-items:center;gap:9px;padding:15px 24px 15px 0;margin-right:24px;color:#777c85;font-size:8px;font-weight:800;letter-spacing:.7px}
+.sports-hero-facts b{color:#e5e6e8;font-size:9px}
+.sports-catalog{padding:48px clamp(18px,7vw,104px) 55px;background:#f2f2f1;color:#111216}
+.sports-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:19px}
+.sports-section-head>div>span{color:var(--sports-red);font-size:9px;font-weight:900;letter-spacing:1.4px}
+.sports-section-head h2{margin:7px 0 0;font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-1.8px}
+.sports-section-head>button{padding:10px 0;border:0;border-bottom:1px solid #b8b8b8;background:none;color:#303137;font-size:10px;font-weight:800}
+.sports-section-head>button b{margin-left:13px;color:var(--sports-red)}
+.sports-product-list{border-top:1px solid #d6d6d4}
+.sports-product-row{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(150px,220px) 38px;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid #d6d6d4}
+.sports-product-number{color:#a2a2a2;font-size:10px;font-weight:800}
+.sports-product-info small{color:var(--sports-red);font-size:8px;font-weight:900;letter-spacing:.8px}
+.sports-product-info h3{margin:5px 0;color:#15161a;font-size:16px;font-weight:900}
+.sports-product-info p{max-width:620px;margin:0;color:#686a70;font-size:10px;line-height:1.55}
+.sports-product-status{display:grid;gap:6px;text-align:right}
+.sports-product-status b{color:#555860;font-size:9px}
+.sports-product-status span{color:#141519;font-size:12px;font-weight:900}
+.sports-product-row>button{width:34px;height:34px;border:1px solid #c8c8c6;border-radius:4px;background:transparent;color:var(--sports-red);font-size:17px}
+.sports-product-row>button:hover{border-color:var(--sports-red);background:#d7192d0a}
+.sports-links{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0 clamp(18px,7vw,104px);background:#101115;border-top:1px solid #292c32}
+.sports-links button{position:relative;display:grid;grid-template-columns:32px 1fr 20px;grid-template-rows:auto auto;align-items:center;column-gap:10px;padding:22px 18px;border:0;border-right:1px solid #292c32;background:transparent;color:#fff;text-align:left}
+.sports-links button:first-child{border-left:1px solid #292c32}
+.sports-links button>span{grid-row:1/3;color:#ed4655;font-size:9px;font-weight:900}
+.sports-links button>b{font-size:12px}
+.sports-links button>small{margin-top:4px;color:#92959c;font-size:9px}
+.sports-links button>i{grid-column:3;grid-row:1/3;color:#ed4655;font-style:normal}
+.sports-links button:hover{background:#ffffff06}
+.site-footer,footer{background:#08090b!important;border-color:#292c32!important;color:#9699a1!important}
+.site-footer a,.footer-legal button{color:#b8bbc2!important}
+.section.tab-page{max-width:1200px;margin:0 auto;padding:48px clamp(18px,5vw,64px)!important;background:#0b0c0f!important;color:#f2f2f3!important}
+.section.tab-page h2,.section.tab-page .section-title h2{font-size:clamp(30px,4vw,46px)!important;letter-spacing:-1.8px!important}
+.section.tab-page .eyebrow,.section.tab-page .section-title .eyebrow{color:#ef5360!important}
+.section.tab-page .lead,.section.tab-page>p{max-width:760px;color:#aeb1b8!important;font-size:12px!important;line-height:1.8}
+.product-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;gap:14px!important}
+.product-card{border:1px solid #303239!important;border-radius:5px!important;background:#121419!important;box-shadow:none!important}
+.product-art{height:145px!important;background:linear-gradient(145deg,#24262b,#111216)!important}
+.product-body{padding:18px!important;background:#121419!important}
+.product-body h3{font-size:17px!important}
+.product-body p{font-size:11px!important;line-height:1.65}
+.price-row button,.cta,.checkout-btn{border-radius:4px!important;background:var(--sports-red)!important;border-color:var(--sports-red)!important}
+.cart-panel,.status-panel,.info-cards article,.empty-cart,.cart-summary,.cart-item,.spec-grid article,.checker,.install-info,.terms-list,.refund-intro,.refund-details article,.refund-evidence,.refund-form,.support-note,.info-card{border-radius:5px!important;box-shadow:none!important}
+@media(max-width:760px){
+ .br-header{height:62px;padding:0 13px}
+ .br-brand-mark{width:31px;height:31px}
+ .br-brand-name{font-size:13px}
+ .br-header-actions{gap:5px}
+ .br-social{display:none}
+ .theme-toggle{min-height:33px;padding:0 8px!important}
+ .login-shortcut{min-height:33px;padding:0 10px!important}
+ .br-tabbar{top:62px!important;padding:7px 9px!important;overflow-x:auto;scrollbar-width:none}
+ .br-tabbar::-webkit-scrollbar{display:none}
+ .br-tabbar .tab{flex:0 0 auto;padding:9px 10px!important;font-size:9px!important}
+ .sports-hero{padding:19px 17px 0}
+ .sports-hero-main{grid-template-columns:1fr;gap:25px;padding:30px 0 24px}
+ .sports-hero h1{font-size:clamp(52px,14vw,78px)}
+ .sports-hero-copy>p:not(.sports-eyebrow){font-size:12px}
+ .sports-cover{min-height:190px;max-width:none;padding:16px}
+ .sports-cover-title{font-size:74px}
+ .sports-hero-facts{flex-wrap:wrap;gap:0}
+ .sports-hero-facts span{padding:12px 12px 12px 0;margin-right:12px;font-size:7px}
+ .sports-catalog{padding:35px 17px 38px}
+ .sports-section-head{align-items:center}
+ .sports-section-head h2{font-size:30px}
+ .sports-section-head>button{font-size:9px}
+ .sports-product-row{grid-template-columns:25px minmax(0,1fr) 32px;gap:9px;padding:15px 0}
+ .sports-product-info h3{font-size:14px}
+ .sports-product-info p{font-size:9px}
+ .sports-product-status{grid-column:2;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .sports-product-status b{font-size:8px}
+ .sports-product-status span{font-size:10px}
+ .sports-product-row>button{grid-column:3;grid-row:1/3}
+ .sports-links{grid-template-columns:1fr;padding:0 17px}
+ .sports-links button,.sports-links button:first-child{border-left:0;border-right:0;border-bottom:1px solid #292c32;padding:17px 5px}
+ .section.tab-page{padding:36px 17px!important}
+}
+@media(max-width:380px){.br-tabbar .tab{padding:8px!important}.br-tabbar .tab>span{margin-right:3px}.sports-actions{gap:12px}.sports-text-button{font-size:9px}.sports-hero-facts span{margin-right:7px}}
+html[data-theme="light"] body,html[data-theme="light"] .store-shell{background:#f2f2f1!important;color:#17181c!important}
+html[data-theme="light"] .br-header{background:#fff!important;border-color:#dedede!important}
+html[data-theme="light"] .br-brand{color:#17181c!important}
+html[data-theme="light"] .br-tabbar{background:#fff!important;border-color:#dedede!important}
+html[data-theme="light"] .br-tabbar .tab{color:#555!important}
+html[data-theme="light"] .br-tabbar .tab.active{background:#fff0f1!important;border-color:#f2c6cb!important;color:#17181c!important}
+html[data-theme="light"] .sports-hero{background:#f7f7f6;border-color:#dedede}
+html[data-theme="light"] .sports-hero h1{color:#17181c}
+html[data-theme="light"] .sports-hero-copy>p:not(.sports-eyebrow){color:#5f6269}
+html[data-theme="light"] .sports-hero-facts{border-color:#dedede}
+html[data-theme="light"] .sports-hero-facts span{color:#777}
+html[data-theme="light"] .sports-hero-facts b{color:#17181c}
+html[data-theme="light"] .sports-catalog{background:#fff;color:#17181c}
+html[data-theme="light"] .sports-product-list,html[data-theme="light"] .sports-product-row{border-color:#e5e5e5}
+html[data-theme="light"] .sports-product-info h3,html[data-theme="light"] .sports-product-status span{color:#17181c}
+html[data-theme="light"] .sports-product-info p{color:#666}
+html[data-theme="light"] .sports-links{background:#f8f8f8;border-color:#e1e1e1}
+html[data-theme="light"] .sports-links button{color:#17181c;border-color:#e1e1e1}
+html[data-theme="light"] .sports-links button>small{color:#666}
+html[data-theme="light"] .site-footer,html[data-theme="light"] footer{background:#fff!important;color:#666!important;border-color:#e1e1e1!important}
+html[data-theme="light"] .section.tab-page{background:#f7f7f6!important;color:#17181c!important}
+html[data-theme="light"] .section.tab-page .lead,html[data-theme="light"] .section.tab-page>p{color:#666!important}
+html[data-theme="light"] .product-card,html[data-theme="light"] .product-body{background:#fff!important;color:#17181c!important;border-color:#e3e3e3!important}
+html[data-theme="light"] .product-body h3{color:#17181c!important}
+html[data-theme="light"] .product-body p{color:#666!important}
