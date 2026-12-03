@@ -12,7 +12,6 @@ html,body{background:var(--sports-ink);color:#f4f4f5}
 .br-header-actions{gap:8px}
 .br-social{padding:9px 11px;border:0!important;color:#c7c9ce!important;font-size:9px}
 .br-social:hover{color:#fff!important}
-.theme-toggle{min-height:36px;border:1px solid var(--sports-line)!important;border-radius:4px!important;background:transparent!important;color:#ddd!important}
 .login-shortcut{min-height:36px;padding:0 13px!important;border:1px solid var(--sports-red)!important;border-radius:4px!important;background:var(--sports-red)!important;color:#fff!important;font-size:9px!important}
 .br-tabbar{top:68px!important;justify-content:flex-start!important;gap:4px;padding:8px clamp(12px,5vw,72px)!important;background:#0d0e11f5!important;border-bottom:1px solid var(--sports-line)!important}
 .br-tabbar .tab{min-height:36px;padding:9px 13px!important;border:1px solid transparent!important;border-radius:4px!important;color:#aeb1b8!important;font-size:10px!important;font-weight:700;letter-spacing:.1px}
@@ -90,7 +89,6 @@ html,body{background:var(--sports-ink);color:#f4f4f5}
  .br-brand-name{font-size:13px}
  .br-header-actions{gap:5px}
  .br-social{display:none}
- .theme-toggle{min-height:33px;padding:0 8px!important}
  .login-shortcut{min-height:33px;padding:0 10px!important}
  .br-tabbar{top:62px!important;padding:7px 9px!important;overflow-x:auto;scrollbar-width:none}
  .br-tabbar::-webkit-scrollbar{display:none}
@@ -119,31 +117,6 @@ html,body{background:var(--sports-ink);color:#f4f4f5}
  .section.tab-page{padding:36px 17px!important}
 }
 @media(max-width:380px){.br-tabbar .tab{padding:8px!important}.br-tabbar .tab>span{margin-right:3px}.sports-actions{gap:12px}.sports-text-button{font-size:9px}.sports-hero-facts span{margin-right:7px}}
-html[data-theme="light"] body,html[data-theme="light"] .store-shell{background:#f2f2f1!important;color:#17181c!important}
-html[data-theme="light"] .br-header{background:#fff!important;border-color:#dedede!important}
-html[data-theme="light"] .br-brand{color:#17181c!important}
-html[data-theme="light"] .br-tabbar{background:#fff!important;border-color:#dedede!important}
-html[data-theme="light"] .br-tabbar .tab{color:#555!important}
-html[data-theme="light"] .br-tabbar .tab.active{background:#fff0f1!important;border-color:#f2c6cb!important;color:#17181c!important}
-html[data-theme="light"] .sports-hero{background:#f7f7f6;border-color:#dedede}
-html[data-theme="light"] .sports-hero h1{color:#17181c}
-html[data-theme="light"] .sports-hero-copy>p:not(.sports-eyebrow){color:#5f6269}
-html[data-theme="light"] .sports-hero-facts{border-color:#dedede}
-html[data-theme="light"] .sports-hero-facts span{color:#777}
-html[data-theme="light"] .sports-hero-facts b{color:#17181c}
-html[data-theme="light"] .sports-catalog{background:#fff;color:#17181c}
-html[data-theme="light"] .sports-product-list,html[data-theme="light"] .sports-product-row{border-color:#e5e5e5}
-html[data-theme="light"] .sports-product-info h3,html[data-theme="light"] .sports-product-status span{color:#17181c}
-html[data-theme="light"] .sports-product-info p{color:#666}
-html[data-theme="light"] .sports-links{background:#f8f8f8;border-color:#e1e1e1}
-html[data-theme="light"] .sports-links button{color:#17181c;border-color:#e1e1e1}
-html[data-theme="light"] .sports-links button>small{color:#666}
-html[data-theme="light"] .site-footer,html[data-theme="light"] footer{background:#fff!important;color:#666!important;border-color:#e1e1e1!important}
-html[data-theme="light"] .section.tab-page{background:#f7f7f6!important;color:#17181c!important}
-html[data-theme="light"] .section.tab-page .lead,html[data-theme="light"] .section.tab-page>p{color:#666!important}
-html[data-theme="light"] .product-card,html[data-theme="light"] .product-body{background:#fff!important;color:#17181c!important;border-color:#e3e3e3!important}
-html[data-theme="light"] .product-body h3{color:#17181c!important}
-html[data-theme="light"] .product-body p{color:#666!important}
 
 /* FINAL OVERRIDE — Ginga PES Brasil / este arquivo é carregado por último */
 :root{
