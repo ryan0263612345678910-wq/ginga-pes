@@ -86,6 +86,26 @@ export default function Home(){
  const [tab,setTab]=useState<Tab>("inicio");
  const [themeMode,setThemeMode]=useState<"dark"|"light">("dark");
  useEffect(()=>{const saved=localStorage.getItem("ginga-pes-theme");const mode=saved==="light"?"light":"dark";setThemeMode(mode);document.documentElement.dataset.theme=mode;},[]);
+ useEffect(()=>{
+  const targets=document.querySelectorAll<HTMLElement>(
+   "h1, h2, .lead, .br-hero-copy > p, .br-section-heading > p, .br-project-intro > p, .hero-copy > p"
+  );
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reducedMotion){targets.forEach(el=>el.classList.add("scroll-reveal","is-visible"));return;}
+  if(!("IntersectionObserver" in window)){targets.forEach(el=>el.classList.add("is-visible"));return;}
+  const observer=new IntersectionObserver((entries)=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     const el=entry.target as HTMLElement;
+     el.classList.add("is-visible");
+     observer.unobserve(el);
+    }
+   });
+  },{threshold:0.12});
+  targets.forEach(el=>{el.classList.add("scroll-reveal");observer.observe(el);});
+  return ()=>observer.disconnect();
+ },[tab]);
+
  const toggleTheme=()=>{const next=themeMode==="dark"?"light":"dark";setThemeMode(next);document.documentElement.dataset.theme=next;localStorage.setItem("ginga-pes-theme",next);};
  const [cart,setCart]=useState<string[]>([]);
  const [storeProducts,setStoreProducts]=useState<StoreProduct[]>(fallbackProducts);
