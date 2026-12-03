@@ -192,3 +192,120 @@ html[data-theme="light"] .theme-toggle,html[data-theme="light"] .login-shortcut{
  .site-footer .social-links{flex-wrap:wrap}
  .footer-legal{gap:12px}
 }
+
+
+/* COMPACT PASS — mais conteúdo visível sem perder hierarquia */
+:root{--gp-radius:14px}
+html{scroll-padding-top:104px}
+.top{height:64px;padding-inline:clamp(14px,3vw,42px)}
+.tabbar{top:64px!important;padding:7px 12px!important;gap:4px}
+.tab{padding:9px 14px!important;font-size:9px!important}
+.header-status{font-size:8px}
+.theme-toggle,.login-shortcut{min-height:36px;padding-inline:12px!important}
+.hero{width:min(1240px,calc(100% - 32px));min-height:410px!important;margin-top:16px;padding:48px clamp(24px,4vw,58px)!important;gap:20px;border-radius:20px!important}
+.hero h1{font-size:clamp(44px,5.2vw,70px)!important;margin:16px 0!important}
+.hero-copy>p,.lead{font-size:12px!important;line-height:1.65!important}
+.hero-player-stage{height:310px!important}
+.hero-tags{margin-top:22px!important;gap:7px}
+.hero-tags span{padding:7px 10px;font-size:7px!important}
+.eyebrow{font-size:8px!important;letter-spacing:1.6px!important}
+.cta,.analyze{min-height:42px;padding-inline:18px!important;font-size:9px!important}
+.home-club-strip{padding:14px clamp(18px,4vw,58px)!important}
+.home-club-logos a{width:46px!important;height:46px!important;border-radius:12px!important}
+.home-club-logos img{width:31px!important;height:31px!important}
+.trust-row,.notice-strip{width:min(1240px,calc(100% - 32px));margin-top:12px}
+.trust-row{gap:8px}
+.trust-row>div{padding:13px!important;border-radius:12px}
+.trust-icon{width:34px!important;height:34px!important}
+.trust-row b{font-size:8px!important}
+.trust-row small{font-size:9px!important;line-height:1.45}
+.notice-strip{padding:12px 16px!important;font-size:10px}
+.section{padding:54px clamp(20px,4vw,58px)!important}
+.section-title{margin-bottom:24px!important}
+.section-title h2,.section h2{font-size:clamp(31px,3.8vw,48px)!important;margin:9px 0!important}
+.section-title p{font-size:11px!important}
+.home-overview{padding-top:58px!important}
+.hub-grid{gap:10px!important}
+.hub-grid button{min-height:150px!important;padding:18px!important;border-radius:14px!important}
+.hub-grid button>span{width:36px!important;height:36px!important;border-radius:10px!important}
+.hub-grid b{font-size:19px!important}
+.hub-grid small{font-size:9px!important;line-height:1.5}
+.home-summary>div{padding:24px!important;border-radius:16px!important}
+.home-summary h2{font-size:clamp(27px,3vw,38px)!important}
+.home-summary p,.home-steps p{font-size:10px!important;line-height:1.65!important}
+.steps-grid{gap:10px!important}
+.steps-grid article{padding:19px!important;border-radius:14px!important}
+.steps-grid h3{font-size:19px!important}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.product-card{border-radius:15px!important}
+.product-art{height:155px!important}
+.product-body{padding:18px!important}
+.product-body h3{font-size:20px!important}
+.product-body p,.product-body li{font-size:10px!important;line-height:1.6!important}
+.price-row{padding-top:13px!important}
+.price-row strong{font-size:21px!important}
+.price-row button,.cart-panel button,.pix-panel button{min-height:38px;padding-inline:13px!important;font-size:8px!important}
+.tab-page{min-height:0;padding-top:48px!important}
+.status-panel{padding:19px!important;border-radius:15px!important}
+.status-panel b{font-size:21px!important}
+.status-panel p{font-size:10px!important;line-height:1.65}
+.info-cards article,.support-note,.terms-list article,.spec-grid article,.install-info,.checker,.faq-list details{padding:17px!important;border-radius:13px!important}
+.info-cards p,.support-note p,.terms-list p,.spec-grid li,.install-info li{font-size:10px!important;line-height:1.65!important}
+.faq-list{gap:7px!important}
+.faq-list details{padding:13px 16px!important}
+.faq-list summary,.faq-list details p{font-size:10px!important}
+.spec-form select,.spec-form input,.customer-auth-form input,.admin-feedback-reply textarea{min-height:40px!important;padding:9px 11px!important;border-radius:9px!important}
+.spec-form label,.customer-auth-form label{font-size:9px!important}
+.spec-grid h3,.checker h3,.install-info h3,.terms-list h3{font-size:19px!important}
+.cart-layout{gap:14px!important}
+.cart-summary{padding:19px!important}
+.checkout-btn{min-height:40px!important}
+.site-footer{padding:24px clamp(18px,4vw,58px)!important;gap:14px!important;font-size:10px}
+@media(max-width:950px){
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .hero{grid-template-columns:1fr!important;min-height:0!important;padding:42px 6vw 18px!important}
+ .hero-player-stage{height:270px!important}
+}
+@media(max-width:600px){
+ .top{height:56px!important;padding:0 10px!important}
+ .tabbar{top:56px!important;padding:6px 8px!important;gap:3px}
+ .tab{padding:8px 11px!important;font-size:8px!important}
+ .login-shortcut{min-height:34px;padding-inline:10px!important;font-size:8px!important}
+ .hero{width:calc(100% - 16px)!important;margin-top:8px!important;padding:34px 17px 14px!important;border-radius:15px!important}
+ .hero h1{font-size:clamp(42px,11.5vw,58px)!important;margin:13px 0!important}
+ .hero-copy>p{font-size:11px!important}
+ .hero-player-stage{height:225px!important;margin:8px auto 0!important}
+ .hero-tags{margin-top:16px!important}
+ .hero-tags span{padding:6px 8px;font-size:7px!important}
+ .home-club-strip{padding:11px 14px!important}
+ .home-club-logos{gap:6px}
+ .home-club-logos a{width:37px!important;height:37px!important}
+ .home-club-logos img{width:26px!important;height:26px!important}
+ .trust-row,.notice-strip{width:calc(100% - 16px)!important}
+ .trust-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .trust-row>div{padding:11px!important}
+ .section{padding:42px 15px!important}
+ .section-title{margin-bottom:18px!important}
+ .section-title h2,.section h2{font-size:clamp(29px,8.5vw,39px)!important}
+ .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .hub-grid button{min-height:132px!important;padding:13px!important}
+ .hub-grid b{font-size:17px!important}
+ .hub-grid small{font-size:8px!important}
+ .home-summary>div{padding:18px!important}
+ .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .steps-grid article{padding:14px!important}
+ .steps-grid h3{font-size:16px!important}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .product-art{height:115px!important}
+ .product-body{padding:12px!important}
+ .product-body h3{font-size:16px!important}
+ .product-body p,.product-body li{font-size:9px!important}
+ .price-row{gap:8px!important}
+ .price-row strong{font-size:18px!important}
+ .price-row button{min-height:35px!important;padding-inline:10px!important;font-size:7px!important}
+ .tab-page{padding-top:35px!important}
+ .status-panel{padding:15px!important}
+ .status-panel b{font-size:18px!important}
+ .info-cards article,.support-note,.terms-list article,.spec-grid article,.install-info,.checker{padding:14px!important}
+ .site-footer{padding:20px 15px!important}
+}
