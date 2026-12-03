@@ -287,3 +287,84 @@ body:before{background:linear-gradient(90deg,#078a48 0 33.333%,#f4d52e 33.333% 6
  .section.tab-page .spec-grid,.section.tab-page .terms-list,.section.tab-page .useful-grid,.section.tab-page .info-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(prefers-reduced-motion:reduce){.sports-product-row,.sports-links button,.product-card{transition:none!important}}
+
+
+/* PALETA GLOBAL BRASIL — remove restos do tema preto/vermelho em todos os módulos */
+:root{
+  --bg:#071b2d;--panel:#10364b;--panel-2:#0b2940;--line:#ffffff24;
+  --blue:#07529a;--blue-2:#f4d52e;--muted:#b9cbd4;--white:#f3f7f8;
+  --gp-bg:#071b2d;--gp-surface:#0b2940;--gp-card:#10364b;--gp-card-2:#12445a;
+  --gp-text:#f3f7f8;--gp-muted:#b9cbd4;--gp-line:#ffffff24;--gp-red:#078a48;--gp-red-soft:#f4d52e;
+}
+html,body{background-color:#071b2d!important;color:#f3f7f8}
+a:hover,.green,.gold,.eyebrow,.header-status,.status-dot{color:#f4d52e}
+.status-dot{background:#078a48!important;box-shadow:0 0 0 4px #078a4830!important}
+.top,.tabbar,.home-overview,.home-steps,.home-summary,.patch-section,.platform,.requirements,.useful,.terms,
+.hero,.hero-graphic,.hero-emblem,.field,.trust-row>div,.hub-grid button,.home-summary>div,.steps-grid article,
+.product-card,.product-art,.cart-panel,.pix-panel,.spec-grid article,.install-info,.useful-grid article,
+.terms-list article,.checker,.faq-list details,.status-panel,.info-cards article,.support-note{
+ background-color:#0b2940!important;color:#f3f7f8!important;border-color:#ffffff24!important;
+}
+.hero{background:linear-gradient(115deg,#071b2d,#0b3b46 65%,#07529a)!important}
+.hero-graphic,.hero-emblem,.field,.product-art,.hero-graphic-clean,.no-image-art{
+ background:linear-gradient(135deg,#078a48 0%,#0b3b46 48%,#07529a 100%)!important;
+ border-color:#f4d52e66!important;
+}
+.hero-emblem{background:#0b2940eF!important}
+.hero h1 em,.hero h1 span,h2 em,.brand b,.brand-icon,.hero-emblem small,.hero-stamp,
+.product-art>i,.product-body>small,.product-body .green,.product-body .gold,
+.price-row strong,.status-panel small,.status-icon,.spec-grid article>small,
+.install-info h3,.coming>span,.coming>small,.division-highlight b,.text-link,
+.tab>span,.tab.active>span,.faq-list summary:after,.legal-foot{
+ color:#f4d52e!important;
+}
+.brand-icon,.notice-icon,.cta,.price-row button,.cart-panel button,.pix-panel button,.analyze,
+.login-shortcut,.sports-button,.floating-support-launcher,.cookie-actions button,.legal-action,
+.admin-primary,.admin-logo,.admin-login-card button{
+ background:#078a48!important;border-color:#078a48!important;color:#fff!important;
+}
+.tab.active,.detect,.result,.notice-strip,.division-highlight{
+ background:#0d3b4b!important;border-color:#078a4866!important;color:#e8f2f4!important;
+}
+.tab.active{border-color:#f4d52e!important}
+.notice-strip b,.notice-strip .notice-icon{color:#f4d52e!important}
+.product-card.featured,.product-card:hover,.checker,.support-note{border-color:#078a4866!important}
+.product-art .art-shade,.hero-photo-shade{background:linear-gradient(90deg,#071b2de8,#07529a55,#071b2de0)!important}
+.art-chip,.hero-stamp{background:#07529a!important;border-color:#f4d52e!important;color:#f4d52e!important}
+.cart-panel,.pix-panel,.status-panel,.support-note,.refund-intro,.refund-evidence,.refund-form,
+.cookie-consent,.customer-auth-message,.support-chat-callout,.login-card,.admin-login-card,
+.admin-panel,.admin-stats article,.admin-product-form,.admin-product-row,.admin-notice,
+.admin-error,.admin-refund,.customer-account-info{
+ background:#10364b!important;border-color:#ffffff2a!important;color:#f3f7f8!important;
+}
+.cookie-consent{box-shadow:0 18px 60px #00101c66!important}
+.cookie-copy small,.cookie-copy a,.cookie-note,.customer-auth-privacy,.customer-account-info small,
+.support-chat-callout b,.support-chat-callout p,.login-card>p,.login-card label,
+.admin-login-card>small,.admin-login-card p,.admin-login-card label,.admin-panel-head small,
+.admin-stats small,.admin-stats span,.admin-product-row small,.admin-product-row span,
+.admin-empty,.admin-footer,.admin-footer span,.refund-intro p,.refund-details p,
+.refund-evidence p,.refund-evidence li,.refund-form-heading p,.refund-privacy{
+ color:#bfd2dc!important;
+}
+.cookie-actions .cookie-secondary,.admin-side-bottom button,.admin-side-bottom a,
+.admin-top-actions button,.admin-panel-head button,.admin-product-row>button,
+.admin-form-actions button,.admin-order select,.admin-ticket select,.admin-feedback select{
+ background:#07529a!important;border-color:#ffffff30!important;color:#fff!important;
+}
+.admin-sidebar{background:#0b2940!important;border-color:#ffffff24!important}
+.admin-shell,.admin-main{background:#071b2d!important;color:#f3f7f8!important}
+.admin-stats article{background:linear-gradient(135deg,#078a48,#07529a)!important}
+.admin-stats span,.admin-topbar small,.admin-brand b,.admin-brand span{color:#f4d52e!important}
+.admin-brand span{background:#078a48!important}
+.admin-notice{border-left-color:#f4d52e!important}
+.admin-primary,.admin-login-card button,.admin-login-card>a{background:#078a48!important;color:#fff!important}
+.login-mark,.admin-logo{background:#078a48!important;border-color:#f4d52e!important}
+.login-mark span,.login-card h1 em,.admin-login-card h1 em{color:#f4d52e!important}
+input,select,textarea,.login-card input,.admin-login-card input,.admin-product-form input,
+.admin-product-form textarea,.admin-ticket textarea,.refund-fields input,.refund-fields select,
+.refund-fields textarea,.customer-auth-form input{
+ background:#071b2d!important;color:#f3f7f8!important;border-color:#ffffff35!important;
+}
+input:focus,select:focus,textarea:focus{border-color:#f4d52e!important}
+.site-footer,footer{background:#061522!important;color:#b9cbd4!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
