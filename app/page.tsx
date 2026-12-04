@@ -182,7 +182,23 @@ export default function Home(){
     <button onClick={()=>go("loja")}>ACESSAR A LOJA ↗</button>
    </section>
   </>}
-  {tab==="loja"&&<section className="section tab-page"><div className="section-title"><small className="eyebrow">GINGA PES STORE / CATÁLOGO</small><h2>ESCOLHA SEU <em>PRODUTO</em></h2><p>Confira cuidadosamente a plataforma compatível e a disponibilidade antes de adicionar à sacola.</p><button className="cta" onClick={()=>go("sacola")}>🛍 VER SACOLA ({cart.length}) →</button></div><div className="product-grid">{storeProducts.map((p,index)=><article className={"product-card "+(!p.active?"unavailable":"")} key={p.id}><div className="product-art no-image-art"><span>{String(index+1).padStart(2,"0")} / {p.platform}</span>{p.image_url&&<img src={p.image_url} alt={p.name}/>}<i>{p.platform}</i>{!p.active&&<label className="art-chip">EM BREVE</label>}</div><div className="product-body"><small className={p.active?"green":"gold"}>{p.active?"NO CATÁLOGO · CHECKOUT NÃO ATIVO · "+p.platform:"LANÇAMENTO FUTURO"}</small><h3>{p.name}</h3><p>{p.description}</p><div className="price-row"><strong>{price(p.price_cents)}</strong><button disabled={!p.active} onClick={()=>add(p.id)}>{!p.active?"EM BREVE":cart.includes(p.id)?"ADICIONADO ✓":"ADICIONAR"}</button></div></div></article>)}</div>{cart.length>0&&<div className="cart-panel"><div><b>Produto adicionado à sacola ✓</b><span>{cart.length} item(ns) selecionado(s)</span></div><strong>Total: {price(Math.round(total*100))}</strong><button onClick={()=>go("sacola")}>ABRIR SACOLA →</button></div>}</section>}
+  {tab==="loja"&&<section className="gp-store-page">
+   <div className="gp-store-heading">
+    <div><span className="gp-store-eyebrow">GINGA PATCH / CATÁLOGO</span><h2>LOJA <em>GINGA</em></h2><p>Escolha seu conteúdo e confira os detalhes antes de adicionar à sacola.</p></div>
+    <button className="gp-store-cart" onClick={()=>go("sacola")}><span>▣</span> SACOLA <b>{cart.length}</b></button>
+   </div>
+   <div className="gp-store-toolbar"><div><span className="gp-store-dot"/> CATÁLOGO DISPONÍVEL</div><small>{storeProducts.length} PRODUTO(S)</small></div>
+   <div className="gp-store-grid">{storeProducts.map((p,index)=><article className={"gp-store-card "+(!p.active?"is-unavailable":"")} key={p.id}>
+    <div className="gp-store-image">{p.image_url?<img src={p.image_url} alt={p.name}/>:<div className="gp-store-placeholder"><span>GINGA PATCH</span><b>{String(index+1).padStart(2,"0")}</b><small>{p.platform}</small></div>}
+     <span className={"gp-store-status "+(p.active?"is-active":"")}>{p.active?"DISPONÍVEL":"EM BREVE"}</span>
+    </div>
+    <div className="gp-store-info"><div className="gp-store-meta"><span>{p.platform}</span><span>#{String(index+1).padStart(2,"0")}</span></div>
+     <h3>{p.name}</h3><p>{p.description}</p>
+     <div className="gp-store-buy"><div><small>PREÇO</small><strong>{price(p.price_cents)}</strong></div><button disabled={!p.active} onClick={()=>add(p.id)}>{!p.active?"INDISPONÍVEL":cart.includes(p.id)?"ADICIONADO ✓":"ADICIONAR +"}</button></div>
+    </div>
+   </article>)}</div>
+   {cart.length>0&&<div className="gp-store-cart-summary"><div><b>{cart.length} item(ns) na sacola</b><span>Total: {price(Math.round(total*100))}</span></div><button onClick={()=>go("sacola")}>REVISAR SACOLA ↗</button></div>}
+  </section>}
   {tab==="sacola"&&<section className="section tab-page cart-page"><small className="eyebrow">GINGA PES STORE / SEU PEDIDO</small><h2>SUA <em>SACOLA</em></h2><p className="lead">Revise os itens escolhidos antes de seguir para as informações de pagamento.</p>{cart.length===0?<div className="empty-cart"><span>🛍</span><h3>Sua sacola está vazia</h3><p>Explore a loja e adicione os produtos que deseja.</p><button className="cta" onClick={()=>go("loja")}>EXPLORAR PRODUTOS ↗</button></div>:<div className="cart-layout"><div className="cart-items">{cart.map(id=><article className="cart-item" key={id}><div className="cart-item-icon">⚽</div><div className="cart-item-info"><small>{productById(id)?.platform||"PRODUTO"}</small><h3>{productById(id)?.name||id}</h3><p>{productById(id)?.description||""}</p><button className="remove-item" onClick={()=>setCart(v=>v.filter(x=>x!==id))}>✕ REMOVER</button></div><strong>{price(productById(id)?.price_cents||0)}</strong></article>)}</div><aside className="cart-summary"><small>RESUMO DO PEDIDO</small><div><span>Itens</span><b>{cart.length}</b></div><div className="cart-total"><span>Total</span><strong>R$ {total.toFixed(2).replace(".",",")}</strong></div><p>O pagamento ainda não está habilitado. Nenhuma cobrança será realizada nesta etapa.</p><button className="checkout-btn" onClick={()=>go("suporte")}>CONTINUAR →</button><button className="continue-shopping" onClick={()=>go("loja")}>← CONTINUAR COMPRANDO</button></aside></div>}</section>}
   {tab==="login"&&<CustomerAuth/>}
   {tab==="feedback"&&<FeedbackCenter onLogin={()=>go("login")}/>}
