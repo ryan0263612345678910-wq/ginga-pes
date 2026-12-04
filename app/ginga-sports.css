@@ -960,3 +960,47 @@ body:before{height:5px!important;background:linear-gradient(110deg,var(--gp-yell
  .gp-promo>button{grid-column:1/-1!important;justify-self:start!important}
  .site-footer{padding:18px 12px!important}
 }
+
+
+/* GINGA PATCH 2K27 — catálogo da loja */
+.gp-store-page{min-height:72vh;padding:clamp(28px,5vw,64px) clamp(16px,5vw,72px) 56px;background:#07130e;color:#f4f5ef}
+.gp-store-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid #ffffff20}
+.gp-store-eyebrow{color:#f2cf36;font:800 9px/1.4 'Space Mono',monospace;letter-spacing:1.7px}
+.gp-store-heading h2{margin:12px 0 8px;color:#f7f7f1;font:900 clamp(38px,6vw,68px)/.9 'Archivo Black',Impact,sans-serif;letter-spacing:-2.5px}
+.gp-store-heading h2 em{color:#f2cf36;font-style:normal}
+.gp-store-heading p{max-width:520px;margin:0;color:#b9c9bd;font:13px/1.6 Inter,Arial,sans-serif}
+.gp-store-cart{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;border:1px solid #4d755c;border-radius:5px;background:#123b29;color:#f6f6ef;font:800 10px 'Space Mono',monospace;white-space:nowrap}
+.gp-store-cart span{color:#f2cf36;font-size:17px}.gp-store-cart b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f2cf36;color:#102419;font-size:10px}
+.gp-store-toolbar{display:flex;align-items:center;justify-content:space-between;padding:20px 0 14px;color:#dce8dc;font:800 9px 'Space Mono',monospace;letter-spacing:.8px}
+.gp-store-toolbar>div{display:flex;align-items:center;gap:9px}.gp-store-toolbar small{color:#8fa998;font-size:8px}
+.gp-store-dot{width:7px;height:7px;border-radius:50%;background:#43c47b;box-shadow:0 0 0 4px #43c47b20}
+.gp-store-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gp-store-card{min-width:0;overflow:hidden;border:1px solid #294b38;border-radius:9px;background:#10251a;transition:transform .2s,border-color .2s,box-shadow .2s}
+.gp-store-card:hover{transform:translateY(-4px);border-color:#d9bd35;box-shadow:0 15px 34px #0005}
+.gp-store-card.is-unavailable{opacity:.82}
+.gp-store-image{position:relative;height:190px;overflow:hidden;background:#0c2118}
+.gp-store-image>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.gp-store-card:hover .gp-store-image>img{transform:scale(1.035)}
+.gp-store-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,#174b32,#0c2419 62%,#174b66)}
+.gp-store-placeholder:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(130deg,transparent 0 34px,#ffffff0b 35px 37px)}
+.gp-store-placeholder>*{position:relative;z-index:1}.gp-store-placeholder span{color:#dce9dc;font:800 9px 'Space Mono',monospace;letter-spacing:2px}
+.gp-store-placeholder b{color:#f2cf36;font:italic 100px/.78 Impact,sans-serif;letter-spacing:-5px}
+.gp-store-placeholder small{color:#dce9dc;font:800 9px 'Space Mono',monospace;letter-spacing:1.5px}
+.gp-store-status{position:absolute;top:12px;left:12px;padding:7px 9px;border:1px solid #f2cf36;background:#f2cf36;color:#15271b;font:900 8px 'Space Mono',monospace;letter-spacing:.6px}
+.gp-store-status.is-active{border-color:#5bc487;background:#123b29;color:#8de0ae}
+.gp-store-info{padding:17px}
+.gp-store-meta{display:flex;justify-content:space-between;gap:10px;color:#e1c94b;font:800 8px 'Space Mono',monospace;letter-spacing:.7px;text-transform:uppercase}
+.gp-store-meta span:last-child{color:#7f9d89}
+.gp-store-info h3{min-height:42px;margin:12px 0 8px;color:#f5f6ef;font:800 17px/1.2 Inter,Arial,sans-serif;letter-spacing:-.3px}
+.gp-store-info>p{min-height:66px;margin:0;color:#b4c4b8;font:11px/1.6 Inter,Arial,sans-serif}
+.gp-store-buy{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:17px;padding-top:14px;border-top:1px solid #ffffff20}
+.gp-store-buy>div{display:flex;flex-direction:column;gap:5px}.gp-store-buy small{color:#91a998;font:800 8px 'Space Mono',monospace;letter-spacing:1px}
+.gp-store-buy strong{color:#f2cf36;font:900 20px Inter,Arial,sans-serif}
+.gp-store-buy button{min-height:38px;padding:0 13px;border:1px solid #f2cf36;border-radius:4px;background:#f2cf36;color:#102319;font:900 9px 'Space Mono',monospace;white-space:nowrap;transition:background .2s,color .2s}
+.gp-store-buy button:hover:not(:disabled){background:transparent;color:#f2cf36}.gp-store-buy button:disabled{border-color:#496252;background:#263d2e;color:#9aac9e;cursor:not-allowed}
+.gp-store-cart-summary{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px;padding:18px 20px;border:1px solid #56765e;border-radius:7px;background:#153a28}
+.gp-store-cart-summary>div{display:flex;flex-direction:column;gap:5px}.gp-store-cart-summary b{color:#f5f5ee;font-size:13px}.gp-store-cart-summary span{color:#f2cf36;font-size:12px}
+.gp-store-cart-summary button{min-height:38px;padding:0 15px;border:0;border-radius:4px;background:#f2cf36;color:#102319;font:900 9px 'Space Mono',monospace}
+@media(max-width:900px){.gp-store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gp-store-image{height:160px}}
+@media(max-width:560px){.gp-store-page{padding:26px 13px 38px}.gp-store-heading{align-items:flex-start;flex-direction:column;gap:17px;padding-bottom:20px}.gp-store-heading h2{font-size:43px}.gp-store-heading p{font-size:11px}.gp-store-cart{min-height:39px}.gp-store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gp-store-image{height:112px}.gp-store-placeholder{gap:3px}.gp-store-placeholder span{font-size:6px;letter-spacing:1px}.gp-store-placeholder b{font-size:66px}.gp-store-placeholder small{font-size:7px}.gp-store-status{top:6px;left:6px;padding:5px 6px;font-size:6px}.gp-store-info{padding:9px}.gp-store-meta{font-size:6px;letter-spacing:.3px}.gp-store-info h3{min-height:37px;margin:8px 0 6px;font-size:11px}.gp-store-info>p{min-height:68px;font-size:8px;line-height:1.45}.gp-store-buy{align-items:stretch;flex-direction:column;gap:8px;margin-top:10px;padding-top:9px}.gp-store-buy small{font-size:7px}.gp-store-buy strong{font-size:15px}.gp-store-buy button{width:100%;min-height:33px;padding:0 5px;font-size:7px}.gp-store-cart-summary{align-items:stretch;flex-direction:column;padding:14px}.gp-store-cart-summary button{width:100%}}
+@media(prefers-reduced-motion:reduce){.gp-store-card,.gp-store-image>img,.gp-store-buy button{transition:none}}
