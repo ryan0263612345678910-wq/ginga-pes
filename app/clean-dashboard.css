@@ -279,3 +279,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--dash-blue)!important;
   .sports-hero h1{font-size:29px!important}
   .sports-product-list,.product-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Área visual principal reservada para arte personalizada */
+.custom-image-hero{
+  min-height:clamp(220px,34vw,430px)!important;
+  margin:24px 26px 0!important;
+  padding:0!important;
+  overflow:hidden;
+  background:#fff!important;
+  border:1px solid var(--dash-line)!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+.custom-image-slot{
+  width:100%;
+  min-height:inherit;
+  height:100%;
+  background:#fff;
+}
+@media(max-width:900px){
+  .custom-image-hero{margin:17px 16px 0!important;min-height:clamp(190px,36vw,320px)!important}
+}
+@media(max-width:640px){
+  .custom-image-hero{width:calc(100% - 26px);margin:14px 13px 0!important;min-height:210px!important}
+}
