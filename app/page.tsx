@@ -79,23 +79,8 @@ const diskOptions=["Menos de 20 GB","20 GB","40 GB","50 GB","100 GB","150 GB","2
 function optionScore(options:{value:string;score:number}[],value:string){return options.find(o=>o.value===value)?.score??-1;}
 
 const tabs:{id:Tab;label:string;icon:string}[]=[
- {id:"inicio",label:"Início",icon:"home"},{id:"loja",label:"Loja",icon:"store"},{id:"downloads",label:"Downloads",icon:"download"},{id:"suporte",label:"Suporte",icon:"headset"},{id:"reembolso",label:"Reembolso",icon:"receipt"},{id:"feedback",label:"Feedback",icon:"message"}
+ {id:"inicio",label:"Início",icon:"⌂"},{id:"loja",label:"Loja",icon:"▣"},{id:"downloads",label:"Downloads",icon:"↓"},{id:"suporte",label:"Suporte",icon:"?"},{id:"reembolso",label:"Reembolso",icon:"↩"},{id:"feedback",label:"Feedback & sugestões",icon:"☆"}
 ];
-function NavIcon({name}:{name:string}){
- const common={fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round" as const,strokeLinejoin:"round" as const};
- let shape;
- switch(name){
-  case "home": shape=<><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>;break;
-  case "store": shape=<><path d="M3 9h18l-1.5-5h-15L3 9Z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/><path d="M3 9c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></>;break;
-  case "download": shape=<><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></>;break;
-  case "headset": shape=<><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 20c-1 1-3 1-5 1"/></>;break;
-  case "receipt": shape=<><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Z"/><path d="M8 8h8M8 12h8M8 16h5"/></>;break;
-  case "message": shape=<><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.5-3.8A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/><path d="M8 12h8M8 9h5"/></>;break;
-  case "arrow": shape=<><path d="M5 12h14m-6-6 6 6-6 6"/></>;break;
-  default: shape=<circle cx="12" cy="12" r="8"/>;
- }
- return <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...common}>{shape}</svg>;
-}
 function getGraphics(){try{const canvas=document.createElement("canvas");const gl=canvas.getContext("webgl") as WebGLRenderingContext|null;const ext=gl?.getExtension("WEBGL_debug_renderer_info");return ext&&gl?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"";}catch{return "";}}
 export default function Home(){
  const [tab,setTab]=useState<Tab>("inicio");
@@ -159,7 +144,7 @@ export default function Home(){
     <button className="login-shortcut" onClick={()=>go("login")}>ENTRAR ↗</button>
    </div>
   </header>
-  <nav className="tabbar br-tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><NavIcon name={t.icon}/>{t.label}{t.id==="loja"&&cart.length>0?<i>{cart.length}</i>:null}</button>)}</nav>
+  <nav className="tabbar br-tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><span>{t.icon}</span>{t.label}{t.id==="loja"&&cart.length>0?<i>{cart.length}</i>:null}</button>)}</nav>
   {tab==="inicio"&&<>
    <section className="sports-hero custom-image-hero" aria-label="Área principal para imagem personalizada">
     <div className="custom-image-slot" aria-label="Espaço reservado para imagem personalizada"/>
@@ -174,9 +159,9 @@ export default function Home(){
     </article>)}</div>
    </section>
    <section className="sports-links">
-    <button onClick={()=>go("downloads")}><NavIcon name="download"/><b>Downloads</b><small>Arquivos e instruções</small><i>↗</i></button>
-    <button onClick={()=>go("requisitos")}><NavIcon name="store"/><b>Requisitos</b><small>Verifique seu computador</small><i>↗</i></button>
-    <button onClick={()=>go("suporte")}><NavIcon name="headset"/><b>Suporte</b><small>Ajuda e contato</small><i>↗</i></button>
+    <button onClick={()=>go("downloads")}><span>01</span><b>Downloads</b><small>Arquivos e instruções</small><i>↗</i></button>
+    <button onClick={()=>go("requisitos")}><span>02</span><b>Requisitos</b><small>Verifique seu computador</small><i>↗</i></button>
+    <button onClick={()=>go("suporte")}><span>03</span><b>Suporte</b><small>Ajuda e contato</small><i>↗</i></button>
    </section>
   </>}
   {tab==="loja"&&<section className="section tab-page"><div className="section-title"><small className="eyebrow">GINGA PES STORE / CATÁLOGO</small><h2>ESCOLHA SEU <em>PRODUTO</em></h2><p>Confira cuidadosamente a plataforma compatível e a disponibilidade antes de adicionar à sacola.</p><button className="cta" onClick={()=>go("sacola")}>🛍 VER SACOLA ({cart.length}) →</button></div><div className="product-grid">{storeProducts.map((p,index)=><article className={"product-card "+(!p.active?"unavailable":"")} key={p.id}><div className="product-art no-image-art"><span>{String(index+1).padStart(2,"0")} / {p.platform}</span>{p.image_url&&<img src={p.image_url} alt={p.name}/>}<i>{p.platform}</i>{!p.active&&<label className="art-chip">EM BREVE</label>}</div><div className="product-body"><small className={p.active?"green":"gold"}>{p.active?"NO CATÁLOGO · CHECKOUT NÃO ATIVO · "+p.platform:"LANÇAMENTO FUTURO"}</small><h3>{p.name}</h3><p>{p.description}</p><div className="price-row"><strong>{price(p.price_cents)}</strong><button disabled={!p.active} onClick={()=>add(p.id)}>{!p.active?"EM BREVE":cart.includes(p.id)?"ADICIONADO ✓":"ADICIONAR"}</button></div></div></article>)}</div>{cart.length>0&&<div className="cart-panel"><div><b>Produto adicionado à sacola ✓</b><span>{cart.length} item(ns) selecionado(s)</span></div><strong>Total: {price(Math.round(total*100))}</strong><button onClick={()=>go("sacola")}>ABRIR SACOLA →</button></div>}</section>}
