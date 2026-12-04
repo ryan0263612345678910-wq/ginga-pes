@@ -595,3 +595,80 @@ label{color:var(--ko-white)!important}
 .site-footer a:hover,.site-footer button:hover{background:var(--ko-black)!important;color:var(--ko-orange)!important}
 .status-dot{background:var(--ko-blue)!important;box-shadow:0 0 12px #245DA8!important}
 ::selection{background:var(--ko-blue)!important;color:var(--ko-white)!important}
+
+
+/* GINGA PATCH 2K27 — correção global: remover estilos antigos vermelho/preto */
+:root{
+ --bg:#174A35!important;--panel:#20583F!important;--panel-2:#123B2B!important;
+ --blue:#245DA8!important;--blue-2:#245DA8!important;--muted:#D8E7C8!important;--white:#FFF6CF!important;
+ --gp-bg:#174A35!important;--gp-surface:#20583F!important;--gp-card:#20583F!important;--gp-card-2:#123B2B!important;
+ --gp-text:#FFF6CF!important;--gp-muted:#D8E7C8!important;--gp-red:#245DA8!important;--gp-red-soft:#F2C62E!important;
+}
+html,body,.store-shell{background:#174A35!important;color:#FFF6CF!important}
+body:before{background:linear-gradient(90deg,#F2C62E,#245DA8)!important}
+.br-header,.br-tabbar{background:#F2C62E!important;color:#174A35!important;border-color:#174A35!important}
+.br-brand,.br-brand-name,.br-brand-name b,.br-social{color:#174A35!important}
+.br-brand-mark{background:#174A35!important;color:#F2C62E!important}
+.br-tabbar .tab{color:#174A35!important}
+.br-tabbar .tab>span{color:#245DA8!important}
+.br-tabbar .tab.active{background:#245DA8!important;border-color:#245DA8!important;color:#FFF6CF!important}
+.br-tabbar .tab.active>span{color:#F2C62E!important}
+.login-shortcut,.cta,.sports-button,.checkout-btn,.analyze,.detect,.price-row button,.cart-panel button,.pix-panel button{
+ background:#245DA8!important;border-color:#245DA8!important;color:#FFF6CF!important;box-shadow:none!important
+}
+.login-shortcut:hover,.cta:hover,.sports-button:hover,.checkout-btn:hover,.analyze:hover,.detect:hover,.price-row button:hover,.cart-panel button:hover,.pix-panel button:hover{
+ background:#F2C62E!important;border-color:#F2C62E!important;color:#174A35!important
+}
+.section.tab-page,.section.tab-page.requirements,.section.tab-page.terms,.section.tab-page.cart-page{
+ background:#174A35!important;color:#FFF6CF!important;border-color:#F2C62E!important
+}
+.section.tab-page h2,.section.tab-page h3,.section.tab-page .section-title h2,.section.tab-page .product-body h3,
+.section.tab-page .cart-item h3,.section.tab-page .cart-summary strong,.section.tab-page .cart-summary b{
+ color:#FFF6CF!important
+}
+.section.tab-page .eyebrow,.section.tab-page .section-title .eyebrow,.section.tab-page h2 em,
+.section.tab-page .section-title h2 em,.section.tab-page .price-row strong,.section.tab-page .status-panel b,
+.section.tab-page .info-cards article>b,.section.tab-page .steps-grid article>b,.section.tab-page .faq-list summary,
+.section.tab-page .terms-list h3,.section.tab-page .refund-details b{
+ color:#F2C62E!important
+}
+.section.tab-page p,.section.tab-page li,.section.tab-page small,.section.tab-page label,
+.section.tab-page .lead,.section.tab-page .product-body p,.section.tab-page .cart-item p,
+.section.tab-page .cart-summary p,.section.tab-page .info-cards p,.section.tab-page .steps-grid p,
+.section.tab-page .faq-list p,.section.tab-page .terms-list p,.section.tab-page .support-note p{
+ color:#D8E7C8!important
+}
+.section.tab-page .product-card,.section.tab-page .product-body,.section.tab-page .cart-panel,
+.section.tab-page .pix-panel,.section.tab-page .status-panel,.section.tab-page .info-cards article,
+.section.tab-page .empty-cart,.section.tab-page .cart-summary,.section.tab-page .cart-item,
+.section.tab-page .spec-grid article,.section.tab-page .checker,.section.tab-page .install-info,
+.section.tab-page .terms-list article,.section.tab-page .refund-intro,.section.tab-page .refund-details article,
+.section.tab-page .refund-evidence,.section.tab-page .refund-form,.section.tab-page .support-note,
+.section.tab-page .info-card,.section.tab-page .support-chat-callout,.section.tab-page .faq-list details,
+.section.tab-page .steps-grid article,.section.tab-page .cart-items{
+ background:#20583F!important;border:1px solid #6A987A!important;color:#FFF6CF!important;box-shadow:none!important
+}
+.section.tab-page .product-art{background:#F2C62E!important;border-color:#245DA8!important}
+.section.tab-page .product-art>*{color:#174A35!important}
+.section.tab-page input,.section.tab-page select,.section.tab-page textarea,
+.customer-auth-form input,.admin-feedback-reply textarea{
+ background:#123B2B!important;border:1px solid #6A987A!important;color:#FFF6CF!important
+}
+.section.tab-page input:focus,.section.tab-page select:focus,.section.tab-page textarea:focus{
+ border-color:#245DA8!important;box-shadow:0 0 0 3px #245DA833!important
+}
+.site-footer,footer{background:#F2C62E!important;color:#174A35!important;border-color:#174A35!important}
+.site-footer a,.site-footer button,.footer-legal a,.footer-legal button{color:#174A35!important}
+.site-footer a:hover,.site-footer button:hover{background:#174A35!important;color:#F2C62E!important}
+.customer-auth-wrap,.customer-auth-intro,.customer-auth-card,.customer-account-info{color:#FFF6CF!important}
+.customer-auth-card,.customer-account-info{background:#20583F!important;border-color:#6A987A!important;box-shadow:none!important}
+.customer-auth-card h2,.customer-auth-card h2 em,.customer-profile-title,.customer-account-info b{color:#FFF6CF!important}
+.customer-auth-intro h2 em,.customer-auth-card .login-mark span,.customer-auth-card .continue-shopping,
+.customer-auth-form input:focus,.customer-oauth button:hover{color:#F2C62E!important;border-color:#245DA8!important}
+.customer-auth-card .login-mark{background:#123B2B!important;border-color:#245DA8!important;color:#F2C62E!important}
+.customer-auth-card .checkout-btn{background:#245DA8!important;border-color:#245DA8!important;color:#FFF6CF!important}
+.customer-oauth button{background:#174A35!important;border-color:#6A987A!important;color:#FFF6CF!important}
+.feedback-admin-response,.admin-feedback-reply{background:#123B2B!important;border-color:#245DA8!important}
+.feedback-admin-response>b,.feedback-admin-response{color:#FFF6CF!important}
+.status-dot{background:#245DA8!important;box-shadow:0 0 12px #245DA8!important}
+::selection{background:#245DA8!important;color:#FFF6CF!important}
