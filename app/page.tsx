@@ -146,23 +146,8 @@ export default function Home(){
   </header>
   <nav className="tabbar br-tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><span>{t.icon}</span>{t.label}{t.id==="loja"&&cart.length>0?<i>{cart.length}</i>:null}</button>)}</nav>
   {tab==="inicio"&&<>
-   <section className="sports-hero">
-    <div className="sports-hero-meta"><span>GINGA PATCH</span><span>CATÁLOGO 2K27</span></div>
-    <div className="sports-hero-main">
-     <div className="sports-hero-copy">
-      <p className="sports-eyebrow">PATCH PARA PES 2021 <i/> PC</p>
-      <h1>GINGA <span>PATCH</span><small>2K27</small></h1>
-      <p>Patch de personalização para PES 2021 no computador. Consulte os requisitos e a disponibilidade antes da compra.</p>
-      <div className="sports-actions"><button className="sports-button" onClick={()=>go("loja")}>Ver produtos <span>↗</span></button><button className="sports-text-button" onClick={()=>go("requisitos")}>Requisitos do PC</button></div>
-     </div>
-     <div className="sports-cover" aria-label="Identificação visual do Ginga PES Patch para PES 2021">
-      <div className="sports-cover-top"><span>GINGA PES</span><span>2027</span></div>
-      <div className="sports-cover-title">PATCH<small>2K27</small></div>
-      <div className="sports-cover-rule"/>
-      <div className="sports-cover-bottom"><b>PATCH</b><span>PC EDITION</span></div>
-     </div>
-    </div>
-    <div className="sports-hero-facts"><span>PLATAFORMA <b>PC</b></span><span>JOGO BASE <b>PES 2021</b></span><span>OPTION FILE <b>PRODUTO SEPARADO</b></span></div>
+   <section className="sports-hero custom-image-hero" aria-label="Área principal para imagem personalizada">
+    <div className="custom-image-slot" aria-label="Espaço reservado para imagem personalizada"/>
    </section>
    <section className="sports-catalog">
     <div className="sports-section-head"><div><span>LOJA</span><h2>Produtos</h2></div><button onClick={()=>go("loja")}>Ver catálogo completo <b>↗</b></button></div>
