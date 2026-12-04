@@ -146,37 +146,40 @@ export default function Home(){
   </header>
   <nav className="tabbar br-tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><span>{t.icon}</span>{t.label}{t.id==="loja"&&cart.length>0?<i>{cart.length}</i>:null}</button>)}</nav>
   {tab==="inicio"&&<>
-   <section className="sports-hero">
-    <div className="sports-hero-meta"><span>GINGA PATCH</span><span>CATÁLOGO 2K27</span></div>
-    <div className="sports-hero-main">
-     <div className="sports-hero-copy">
-      <p className="sports-eyebrow">PATCH PARA PES 2021 <i/> PC</p>
-      <h1>GINGA <span>PATCH</span><small>2K27</small></h1>
-      <p>Patch de personalização para PES 2021 no computador. Consulte os requisitos e a disponibilidade antes da compra.</p>
-      <div className="sports-actions"><button className="sports-button" onClick={()=>go("loja")}>Ver produtos <span>↗</span></button><button className="sports-text-button" onClick={()=>go("requisitos")}>Requisitos do PC</button></div>
-     </div>
-     <div className="sports-cover" aria-label="Identificação visual do Ginga PES Patch para PES 2021">
-      <div className="sports-cover-top"><span>GINGA PES</span><span>2027</span></div>
-      <div className="sports-cover-title">PATCH<small>2K27</small></div>
-      <div className="sports-cover-rule"/>
-      <div className="sports-cover-bottom"><b>PATCH</b><span>PC EDITION</span></div>
-     </div>
+   <section className="gp-home-hero">
+    <div className="gp-hero-copy">
+     <span className="gp-kicker"><i/> PATCH DE FUTEBOL · EDIÇÃO 2K27</span>
+     <h1>GINGA<br/><em>PATCH</em><b>2K27</b></h1>
+     <p>Personalização para PES 2021 no PC. Explore os produtos, confira a compatibilidade e acompanhe as novidades.</p>
+     <div className="gp-hero-actions"><button onClick={()=>go("loja")}>EXPLORAR A LOJA <span>↗</span></button><button className="gp-quiet-action" onClick={()=>go("requisitos")}>VER REQUISITOS</button></div>
+     <div className="gp-hero-note"><span>01</span> CONTEÚDO E INFORMAÇÕES DA LOJA EM UM SÓ LUGAR</div>
     </div>
-    <div className="sports-hero-facts"><span>PLATAFORMA <b>PC</b></span><span>JOGO BASE <b>PES 2021</b></span><span>OPTION FILE <b>PRODUTO SEPARADO</b></span></div>
+    <div className="gp-hero-art" aria-label="Arte gráfica Ginga Patch 2K27">
+     <div className="gp-art-lines"/><div className="gp-art-orbit"/>
+     <div className="gp-art-label">GINGA<br/>PES</div>
+     <div className="gp-art-number">27</div>
+     <div className="gp-art-stamp">2K<br/>27</div>
+     <div className="gp-art-bottom"><span>PC EDITION</span><b>BRASIL</b></div>
+    </div>
+    <div className="gp-hero-bottom"><span>PLATAFORMA <b>PC</b></span><span>JOGO BASE <b>PES 2021</b></span><span>STATUS <b>CONSULTE NA LOJA</b></span></div>
    </section>
-   <section className="sports-catalog">
-    <div className="sports-section-head"><div><span>LOJA</span><h2>Produtos</h2></div><button onClick={()=>go("loja")}>Ver catálogo completo <b>↗</b></button></div>
-    <div className="sports-product-list">{storeProducts.map((p,index)=><article className="sports-product-row" key={p.id}>
-     <span className="sports-product-number">{String(index+1).padStart(2,"0")}</span>
-     <div className="sports-product-info"><small>{p.platform}</small><h3>{p.name}</h3><p>{p.description}</p></div>
-     <div className="sports-product-status"><b>{p.active?"Disponível no catálogo":"Em desenvolvimento"}</b><span>{price(p.price_cents)}</span></div>
-     <button aria-label={"Ver "+p.name} onClick={()=>go("loja")}>↗</button>
+   <section className="gp-benefits">
+    <div><b>↯</b><span><strong>Informações claras</strong><small>Detalhes de cada produto</small></span></div>
+    <div><b>◇</b><span><strong>Compra consciente</strong><small>Confira requisitos antes</small></span></div>
+    <div><b>◉</b><span><strong>Suporte</strong><small>Ajuda e acompanhamento</small></span></div>
+    <div><b>↓</b><span><strong>Downloads</strong><small>Acesso quando liberado</small></span></div>
+   </section>
+   <section className="gp-featured">
+    <div className="gp-section-heading"><div><span>CATÁLOGO GINGA</span><h2>Produtos em destaque</h2></div><button onClick={()=>go("loja")}>VER TODOS <b>↗</b></button></div>
+    <div className="gp-product-grid">{storeProducts.slice(0,4).map((p,index)=><article className="gp-product-card" key={p.id}>
+     <div className="gp-product-visual">{p.image_url?<img src={p.image_url} alt={p.name}/>:<div className="gp-product-placeholder"><span>GINGA PATCH</span><b>{String(index+1).padStart(2,"0")}</b><small>{p.platform}</small></div>}{!p.active&&<i>EM BREVE</i>}</div>
+     <div className="gp-product-content"><small>{p.platform}</small><h3>{p.name}</h3><p>{p.description}</p><div className="gp-product-bottom"><strong>{price(p.price_cents)}</strong><button onClick={()=>go("loja")}>VER PRODUTO <span>↗</span></button></div></div>
     </article>)}</div>
    </section>
-   <section className="sports-links">
-    <button onClick={()=>go("downloads")}><span>01</span><b>Downloads</b><small>Arquivos e instruções</small><i>↗</i></button>
-    <button onClick={()=>go("requisitos")}><span>02</span><b>Requisitos</b><small>Verifique seu computador</small><i>↗</i></button>
-    <button onClick={()=>go("suporte")}><span>03</span><b>Suporte</b><small>Ajuda e contato</small><i>↗</i></button>
+   <section className="gp-promo">
+    <div className="gp-promo-mark">GP<span>27</span></div>
+    <div><small>GINGA PATCH 2K27</small><h2>Seu futebol.<br/><em>Do seu jeito.</em></h2><p>Confira as novidades e acompanhe a disponibilidade dos conteúdos.</p></div>
+    <button onClick={()=>go("loja")}>ACESSAR A LOJA ↗</button>
    </section>
   </>}
   {tab==="loja"&&<section className="section tab-page"><div className="section-title"><small className="eyebrow">GINGA PES STORE / CATÁLOGO</small><h2>ESCOLHA SEU <em>PRODUTO</em></h2><p>Confira cuidadosamente a plataforma compatível e a disponibilidade antes de adicionar à sacola.</p><button className="cta" onClick={()=>go("sacola")}>🛍 VER SACOLA ({cart.length}) →</button></div><div className="product-grid">{storeProducts.map((p,index)=><article className={"product-card "+(!p.active?"unavailable":"")} key={p.id}><div className="product-art no-image-art"><span>{String(index+1).padStart(2,"0")} / {p.platform}</span>{p.image_url&&<img src={p.image_url} alt={p.name}/>}<i>{p.platform}</i>{!p.active&&<label className="art-chip">EM BREVE</label>}</div><div className="product-body"><small className={p.active?"green":"gold"}>{p.active?"NO CATÁLOGO · CHECKOUT NÃO ATIVO · "+p.platform:"LANÇAMENTO FUTURO"}</small><h3>{p.name}</h3><p>{p.description}</p><div className="price-row"><strong>{price(p.price_cents)}</strong><button disabled={!p.active} onClick={()=>add(p.id)}>{!p.active?"EM BREVE":cart.includes(p.id)?"ADICIONADO ✓":"ADICIONAR"}</button></div></div></article>)}</div>{cart.length>0&&<div className="cart-panel"><div><b>Produto adicionado à sacola ✓</b><span>{cart.length} item(ns) selecionado(s)</span></div><strong>Total: {price(Math.round(total*100))}</strong><button onClick={()=>go("sacola")}>ABRIR SACOLA →</button></div>}</section>}
