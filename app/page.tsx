@@ -78,8 +78,26 @@ const osOptions=["Windows 7 64 bits","Windows 8.1 64 bits","Windows 10 32 bits",
 const diskOptions=["Menos de 20 GB","20 GB","40 GB","50 GB","100 GB","150 GB","200 GB","250 GB","500 GB ou mais"];
 function optionScore(options:{value:string;score:number}[],value:string){return options.find(o=>o.value===value)?.score??-1;}
 
+function MatchdayPitch(){return <svg viewBox="0 0 1280 430" preserveAspectRatio="xMidYMid slice" className="matchday-pitch">
+ <defs>
+  <pattern id="match-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0h28" fill="none" stroke="#a6d9cc" strokeOpacity=".14"/></pattern>
+  <pattern id="match-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#f5ffe8" opacity=".23"/></pattern>
+  <linearGradient id="match-fade"><stop stopColor="#0b2119"/><stop offset=".48" stopColor="#0b2119" stopOpacity=".86"/><stop offset="1" stopColor="#0b2119" stopOpacity="0"/></linearGradient>
+  <linearGradient id="match-ball" x2="1" y2="1"><stop stopColor="#ebf5e6"/><stop offset=".52" stopColor="#a6c4b6"/><stop offset="1" stopColor="#245da8"/></linearGradient>
+  <clipPath id="match-sphere"><circle cx="935" cy="213" r="118"/></clipPath>
+ </defs>
+ <rect width="1280" height="430" fill="url(#match-grid)"/>
+ <path d="M510 430L1070 0h155L665 430z" fill="#174a35"/><path d="M660 430L1220 0h94L754 430z" fill="#f2c62e"/><path d="M764 430L1324 0h218L982 430z" fill="#245da8"/><path d="M818 430L1378 0h37L855 430z" fill="#133e79"/>
+ <path d="M458 430L1018 0h17L475 430zM994 430l280-215v215z" fill="url(#match-dots)"/>
+ <g fill="none" stroke="#cfeee2" opacity=".38"><rect x="688" y="48" width="493" height="330" rx="4"/><path d="M935 48v330M688 124h76v178h-76m493-178h-76v178h76"/><circle cx="935" cy="213" r="146" strokeDasharray="3 7"/><circle cx="935" cy="213" r="165"/></g>
+ <g transform="rotate(-17 935 213)"><circle cx="935" cy="221" r="122" fill="#102f28" opacity=".45"/><circle cx="935" cy="213" r="118" fill="url(#match-ball)" stroke="#e2eee1" strokeWidth="2"/>
+  <g clipPath="url(#match-sphere)" fill="#153f36" stroke="#153f36" strokeLinejoin="round" strokeWidth="3"><path d="M935 170l44 29-17 51h-54l-17-51zM909 90h52l-6 29-20 17-20-17zM823 166l35-12 18 31-19 37-38-9zM1050 166l-38-12-18 31 19 37 38-9zM847 301l34-27 34 14 8 45h-52zM1023 301l-34-27-34 14-8 45h52z"/><path d="M935 136v34m-59 15 15 14m103-14-15 14m-71 51-27 24m81-24 27 24m-74-155-57 35m97-35 57 35m-155 68 24 52m132-52-24 52m-74 14h40" fill="none"/></g>
+ </g>
+ <rect width="1280" height="430" fill="url(#match-fade)"/>
+ </svg>}
+
 const tabs:{id:Tab;label:string;icon:string}[]=[
- {id:"inicio",label:"Início",icon:"⌂"},{id:"loja",label:"Loja",icon:"▣"},{id:"downloads",label:"Downloads",icon:"↓"},{id:"suporte",label:"Suporte",icon:"?"},{id:"reembolso",label:"Reembolso",icon:"↩"},{id:"feedback",label:"Feedback & sugestões",icon:"☆"}
+ {id:"inicio",label:"Início",icon:"⌂"},{id:"loja",label:"Loja",icon:"▣"},{id:"reembolso",label:"Reembolso",icon:"↻"},{id:"suporte",label:"Suporte",icon:"♧"},{id:"feedback",label:"Feedbacks",icon:"ⓘ"}
 ];
 function getGraphics(){try{const canvas=document.createElement("canvas");const gl=canvas.getContext("webgl") as WebGLRenderingContext|null;const ext=gl?.getExtension("WEBGL_debug_renderer_info");return ext&&gl?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"";}catch{return "";}}
 export default function Home(){
@@ -135,36 +153,42 @@ export default function Home(){
  async function submitRefund(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(refundBusy)return;setRefundBusy(true);setRefundResult("");try{const form=e.currentTarget;const fd=new FormData(form);const response=await fetch("/api/refund-request",{method:"POST",body:fd});const data=await response.json();if(!response.ok)throw new Error(data.error||"Não foi possível enviar a solicitação.");const saved=JSON.parse(localStorage.getItem("ginga_pes_refund_ids")||"[]");localStorage.setItem("ginga_pes_refund_ids",JSON.stringify([...new Set([...saved,data.id])].slice(-50)));form.reset();setRefundResult("Solicitação enviada com sucesso! Ela já está disponível na área de acompanhamento em Reembolso.");go("reembolso");}catch(err){setRefundResult(err instanceof Error?err.message:"Falha ao enviar. Tente novamente.");}finally{setRefundBusy(false);}}
  return <main id="conteudo-principal" className="store-shell"><a className="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <header className="br-header">
-   <button className="br-brand" onClick={()=>go("inicio")} aria-label="Ginga PES — início">
-    <span className="br-brand-mark">GP</span><span className="br-brand-name">GINGA <b>PATCH</b></span>
+   <button className="br-brand" onClick={()=>go("inicio")} aria-label="Ginga Patch 2K27 — início">
+    <span className="br-brand-mark">GP</span><span className="br-brand-name">GINGA <b>PATCH</b><em>2K27</em></span>
    </button>
-   <div className="br-header-center">PRODUTOS E SERVIÇOS</div>
+   <nav className="tabbar br-tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><span>{t.icon}</span>{t.label}</button>)}</nav>
    <div className="br-header-actions">
-    <a className="br-social" href="https://www.youtube.com/@Ginga_PES" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
-    <button className="login-shortcut" onClick={()=>go("login")}>ENTRAR ↗</button>
+    <button className="login-shortcut" aria-label="Minha conta" title="Minha conta" onClick={()=>go("login")}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20v-1.5a7.5 7.5 0 0 1 15 0V20z"/></svg></button>
    </div>
   </header>
-  <nav className="tabbar br-tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><span>{t.icon}</span>{t.label}{t.id==="loja"&&cart.length>0?<i>{cart.length}</i>:null}</button>)}</nav>
   {tab==="inicio"&&<>
-   <section className="sports-hero custom-image-hero" aria-label="Área principal para imagem personalizada">
-    <div className="custom-image-slot" aria-label="Espaço reservado para imagem personalizada"/>
+   <section className="gp-home-hero" aria-label="Ginga Patch 2K27">
+    <div className="gp-hero-art" aria-hidden="true"><MatchdayPitch/></div>
+    <div className="gp-hero-copy">
+     <p className="gp-kicker"><span/> EDIÇÃO 2027 · PES 2021</p>
+     <h1>GINGA PATCH<span>2K<span>27</span></span></h1>
+     <p>Uma nova temporada para o seu PES 2021.</p>
+     <div className="gp-hero-actions"><button className="gp-primary" onClick={()=>go("loja")}>Explorar a loja <b>→</b></button><button className="gp-quiet-action" onClick={()=>go("requisitos")}>Ver requisitos</button></div>
+    </div>
    </section>
-   <section className="sports-catalog">
-    <div className="sports-section-head"><div><span>LOJA</span><h2>Produtos</h2></div><button onClick={()=>go("loja")}>Ver catálogo completo <b>↗</b></button></div>
-    <div className="sports-product-list">{storeProducts.map((p,index)=><article className="sports-product-row" key={p.id}>
-     <span className="sports-product-number">{String(index+1).padStart(2,"0")}</span>
-     <div className="sports-product-info"><small>{p.platform}</small><h3>{p.name}</h3><p>{p.description}</p></div>
-     <div className="sports-product-status"><b>{p.active?"Disponível no catálogo":"Em desenvolvimento"}</b><span>{price(p.price_cents)}</span></div>
-     <button aria-label={"Ver "+p.name} onClick={()=>go("loja")}>↗</button>
+   <section className="gp-benefits" aria-label="Informações da loja">
+    <div><b className="benefit-icon">ϟ</b><span><strong>Downloads</strong><small>Confira a entrega de cada patch.</small></span><button onClick={()=>go("downloads")} aria-label="Abrir downloads"/></div>
+    <div><b className="benefit-icon">♢</b><span><strong>Compra consciente</strong><small>Verifique a compatibilidade.</small></span><button onClick={()=>go("requisitos")} aria-label="Verificar compatibilidade"/></div>
+    <div><b className="benefit-icon">♧</b><span><strong>Suporte</strong><small>Tire dúvidas antes de comprar.</small></span><button onClick={()=>go("suporte")} aria-label="Abrir suporte"/></div>
+    <div><b className="benefit-icon">ⓘ</b><span><strong>Informações claras</strong><small>Consulte os requisitos do produto.</small></span><button onClick={()=>go("requisitos")} aria-label="Consultar requisitos"/></div>
+   </section>
+   <section className="sports-catalog gp-featured">
+    <div className="gp-section-heading"><div><span>LOJA OFICIAL</span><h2>Produtos em destaque</h2></div><button onClick={()=>go("loja")}>Ver catálogo <b>→</b></button></div>
+    <div className="gp-product-grid">{storeProducts.map((p,index)=><article className="gp-product-card" key={p.id}>
+     <div className="gp-product-art"><span>{String(index+1).padStart(2,"0")} / {p.platform}</span><b>{p.active?"DISPONÍVEL":"EM BREVE"}</b></div>
+     <div className="gp-product-content"><small>{p.platform}</small><h3>{p.name}</h3><p>{p.description}</p>
+      <div className="gp-product-bottom"><strong>{price(p.price_cents)}</strong><button onClick={()=>go("loja")}>Ver produto <span>→</span></button></div>
+     </div>
     </article>)}</div>
    </section>
-   <section className="sports-links">
-    <button onClick={()=>go("downloads")}><span>01</span><b>Downloads</b><small>Arquivos e instruções</small><i>↗</i></button>
-    <button onClick={()=>go("requisitos")}><span>02</span><b>Requisitos</b><small>Verifique seu computador</small><i>↗</i></button>
-    <button onClick={()=>go("suporte")}><span>03</span><b>Suporte</b><small>Ajuda e contato</small><i>↗</i></button>
-   </section>
+   <aside className="gp-promo"><div><p>GINGA PATCH 2K27</p><h2>Viva a emoção do futebol</h2></div><button onClick={()=>go("loja")}>Acessar a loja <span>→</span></button></aside>
   </>}
-  {tab==="loja"&&<section className="section tab-page"><div className="section-title"><small className="eyebrow">GINGA PES STORE / CATÁLOGO</small><h2>ESCOLHA SEU <em>PRODUTO</em></h2><p>Confira cuidadosamente a plataforma compatível e a disponibilidade antes de adicionar à sacola.</p><button className="cta" onClick={()=>go("sacola")}>🛍 VER SACOLA ({cart.length}) →</button></div><div className="product-grid">{storeProducts.map((p,index)=><article className={"product-card "+(!p.active?"unavailable":"")} key={p.id}><div className="product-art no-image-art"><span>{String(index+1).padStart(2,"0")} / {p.platform}</span>{p.image_url&&<img src={p.image_url} alt={p.name}/>}<i>{p.platform}</i>{!p.active&&<label className="art-chip">EM BREVE</label>}</div><div className="product-body"><small className={p.active?"green":"gold"}>{p.active?"NO CATÁLOGO · CHECKOUT NÃO ATIVO · "+p.platform:"LANÇAMENTO FUTURO"}</small><h3>{p.name}</h3><p>{p.description}</p><div className="price-row"><strong>{price(p.price_cents)}</strong><button disabled={!p.active} onClick={()=>add(p.id)}>{!p.active?"EM BREVE":cart.includes(p.id)?"ADICIONADO ✓":"ADICIONAR"}</button></div></div></article>)}</div>{cart.length>0&&<div className="cart-panel"><div><b>Produto adicionado à sacola ✓</b><span>{cart.length} item(ns) selecionado(s)</span></div><strong>Total: {price(Math.round(total*100))}</strong><button onClick={()=>go("sacola")}>ABRIR SACOLA →</button></div>}</section>}
+  {tab==="loja"&&<section className="section tab-page"><div className="section-title"><small className="eyebrow">GINGA PES STORE / CATÁLOGO</small><h2>ESCOLHA SEU <em>PRODUTO</em></h2><p>Confira cuidadosamente a plataforma compatível e a disponibilidade antes de adicionar à sacola.</p><div className="gp-store-shortcuts"><button onClick={()=>go("sacola")}>Sacola ({cart.length})</button><button onClick={()=>go("downloads")}>Downloads</button><button onClick={()=>go("pagamento")}>Como pagar</button><button onClick={()=>go("requisitos")}>Requisitos</button><button onClick={()=>go("termos")}>Termos</button></div></div><div className="product-grid">{storeProducts.map((p,index)=><article className={"product-card "+(!p.active?"unavailable":"")} key={p.id}><div className="product-art no-image-art"><span>{String(index+1).padStart(2,"0")} / {p.platform}</span>{p.image_url&&<img src={p.image_url} alt={p.name}/>}<i>{p.platform}</i>{!p.active&&<label className="art-chip">EM BREVE</label>}</div><div className="product-body"><small className={p.active?"green":"gold"}>{p.active?"NO CATÁLOGO · CHECKOUT NÃO ATIVO · "+p.platform:"LANÇAMENTO FUTURO"}</small><h3>{p.name}</h3><p>{p.description}</p><div className="price-row"><strong>{price(p.price_cents)}</strong><button disabled={!p.active} onClick={()=>add(p.id)}>{!p.active?"EM BREVE":cart.includes(p.id)?"ADICIONADO ✓":"ADICIONAR"}</button></div></div></article>)}</div>{cart.length>0&&<div className="cart-panel"><div><b>Produto adicionado à sacola ✓</b><span>{cart.length} item(ns) selecionado(s)</span></div><strong>Total: {price(Math.round(total*100))}</strong><button onClick={()=>go("sacola")}>ABRIR SACOLA →</button></div>}</section>}
   {tab==="sacola"&&<section className="section tab-page cart-page"><small className="eyebrow">GINGA PES STORE / SEU PEDIDO</small><h2>SUA <em>SACOLA</em></h2><p className="lead">Revise os itens escolhidos antes de seguir para as informações de pagamento.</p>{cart.length===0?<div className="empty-cart"><span>🛍</span><h3>Sua sacola está vazia</h3><p>Explore a loja e adicione os produtos que deseja.</p><button className="cta" onClick={()=>go("loja")}>EXPLORAR PRODUTOS ↗</button></div>:<div className="cart-layout"><div className="cart-items">{cart.map(id=><article className="cart-item" key={id}><div className="cart-item-icon">⚽</div><div className="cart-item-info"><small>{productById(id)?.platform||"PRODUTO"}</small><h3>{productById(id)?.name||id}</h3><p>{productById(id)?.description||""}</p><button className="remove-item" onClick={()=>setCart(v=>v.filter(x=>x!==id))}>✕ REMOVER</button></div><strong>{price(productById(id)?.price_cents||0)}</strong></article>)}</div><aside className="cart-summary"><small>RESUMO DO PEDIDO</small><div><span>Itens</span><b>{cart.length}</b></div><div className="cart-total"><span>Total</span><strong>R$ {total.toFixed(2).replace(".",",")}</strong></div><p>O pagamento ainda não está habilitado. Nenhuma cobrança será realizada nesta etapa.</p><button className="checkout-btn" onClick={()=>go("suporte")}>CONTINUAR →</button><button className="continue-shopping" onClick={()=>go("loja")}>← CONTINUAR COMPRANDO</button></aside></div>}</section>}
   {tab==="login"&&<CustomerAuth/>}
   {tab==="feedback"&&<FeedbackCenter onLogin={()=>go("login")}/>}
