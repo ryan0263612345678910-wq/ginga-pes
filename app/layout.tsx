@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./ginga-redesign.css";
+import "./clean-dashboard.css";
 import CookieConsent from "@/components/cookie-consent";
 import SiteTheme from "@/components/site-theme";
 
