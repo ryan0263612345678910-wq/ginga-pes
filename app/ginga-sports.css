@@ -523,3 +523,75 @@ label{color:#fff!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* GINGA PATCH 2K27 — paleta amarelo / verde / azul */
+:root{
+ --ko-orange:#F2C62E;
+ --ko-black:#174A35;
+ --ko-white:#FFF6CF;
+ --ko-blue:#245DA8;
+ --sports-red:var(--ko-blue);
+ --sports-ink:var(--ko-black);
+ --sports-panel:#20583F;
+ --sports-line:#397456;
+ --sports-muted:#D8E7C8;
+ color-scheme:light;
+}
+html,body{background:var(--ko-orange)!important;color:var(--ko-black)!important}
+.store-shell{background:var(--ko-orange)!important;color:var(--ko-black)!important}
+.br-header{background:var(--ko-orange)!important;color:var(--ko-black)!important;border-color:var(--ko-black)!important}
+.br-brand,.br-brand-name,.br-brand-name b,.br-social{color:var(--ko-black)!important}
+.br-brand-mark{background:var(--ko-black)!important;color:var(--ko-orange)!important;border-color:var(--ko-black)!important}
+.login-shortcut{background:var(--ko-blue)!important;border-color:var(--ko-blue)!important;color:var(--ko-white)!important}
+.br-tabbar{background:var(--ko-black)!important;border-color:var(--ko-black)!important}
+.br-tabbar .tab{color:var(--ko-white)!important}
+.br-tabbar .tab>span{color:var(--ko-orange)!important}
+.br-tabbar .tab.active{background:var(--ko-blue)!important;color:var(--ko-white)!important}
+.br-tabbar .tab.active>span{color:var(--ko-white)!important}
+.sports-hero{background:var(--ko-orange)!important;color:var(--ko-black)!important;border-color:var(--ko-black)!important}
+.sports-hero-meta,.sports-eyebrow,.sports-hero h1,.sports-hero h1 small,.sports-hero-copy>p:not(.sports-eyebrow),.sports-hero-facts span,.sports-hero-facts b{color:var(--ko-black)!important}
+.sports-eyebrow i,.sports-cover-rule{background:var(--ko-blue)!important}
+.sports-hero h1 span{color:var(--ko-blue)!important}
+.sports-cover{background:linear-gradient(145deg,#20583F,#123B2B 70%,#174A35)!important;border-color:var(--ko-black)!important;color:var(--ko-white)!important}
+.sports-cover:after{border-color:var(--ko-blue)!important;box-shadow:0 0 0 20px #245DA822,0 0 0 40px #245DA812!important}
+.sports-cover-title,.sports-cover-top,.sports-cover-bottom,.sports-cover-bottom b{color:var(--ko-white)!important}
+.sports-cover-title small,.sports-cover-bottom span{color:#8FB7F0!important}
+.sports-hero-facts{border-color:var(--ko-black)!important}
+.sports-catalog,.sports-links,.section.tab-page,.home-overview,.home-summary,.home-steps,.requirements,.terms,.useful,.patch-section,.platform{
+ background:var(--ko-black)!important;color:var(--ko-white)!important
+}
+.sports-catalog:before,.sports-section-head>div>span,.sports-section-head>button b,.sports-product-number,.sports-product-info small,.sports-product-status span,.section.tab-page .eyebrow,.section.tab-page>small:first-child,.section.tab-page h2 em,.section.tab-page .section-title h2 em,.product-body>small,.price-row strong,.cart-panel b,.status-panel b,.info-cards b,.refund-details b,.terms-list h3,.faq-list summary,.support-chat-callout b{
+ color:var(--ko-blue)!important
+}
+.sports-section-head h2,.sports-section-head>button,.sports-product-info h3,.sports-links button,.section.tab-page h2,.section.tab-page .section-title h2,.product-card,.product-body h3{
+ color:var(--ko-white)!important
+}
+.sports-section-head>button{border-color:var(--ko-blue)!important}
+.sports-product-list,.sports-product-row,.sports-links button,.product-grid,.price-row{border-color:#D8E7C855!important}
+.sports-product-info p,.sports-product-status b,.sports-links button>small,.section.tab-page .lead,.section.tab-page p,.product-body p,.product-body li,.cart-panel span,.status-panel p,.info-cards p,.cart-item p,.cart-summary p,.refund-intro p,.refund-details p,.refund-evidence p,.refund-evidence li,.terms-list p,.faq-list p,.support-note p,.support-chat-callout p{
+ color:#D8E7D8!important
+}
+.sports-product-row>button{border-color:var(--ko-blue)!important;color:var(--ko-blue)!important}
+.sports-product-row>button:hover{background:var(--ko-blue)!important;color:var(--ko-white)!important}
+.sports-links button>span,.sports-links button>i{color:var(--ko-blue)!important}
+.product-card,.cart-panel,.pix-panel,.status-panel,.info-cards article,.empty-cart,.cart-summary,.cart-item,.spec-grid article,.checker,.install-info,.terms-list,.refund-intro,.refund-details article,.refund-evidence,.refund-form,.support-note,.info-card,.support-chat-callout,.faq-list details,.steps-grid article{
+ background:#20583F!important;border-color:#477D5F!important;color:var(--ko-white)!important
+}
+.product-art{background:var(--ko-orange)!important;border-color:var(--ko-blue)!important;color:var(--ko-black)!important}
+.product-art>span,.product-art>i,.product-art>b{color:var(--ko-black)!important}
+.price-row button,.cart-panel button,.pix-panel button,.analyze,.checkout-btn,.sports-button,.detect{
+ background:var(--ko-blue)!important;border-color:var(--ko-blue)!important;color:var(--ko-white)!important
+}
+.price-row button:hover,.cart-panel button:hover,.pix-panel button:hover,.analyze:hover,.checkout-btn:hover,.detect:hover,.sports-button:hover{
+ background:var(--ko-orange)!important;border-color:var(--ko-orange)!important;color:var(--ko-black)!important
+}
+.sports-text-button,.text-link{color:#8FB7F0!important}
+input,select,textarea{background:#123B2B!important;border-color:#6A987A!important;color:var(--ko-white)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--ko-blue)!important;box-shadow:0 0 0 3px #245DA833!important}
+label{color:var(--ko-white)!important}
+.site-footer,footer{background:var(--ko-orange)!important;border-color:var(--ko-black)!important;color:var(--ko-black)!important}
+.site-footer a,.site-footer button,.footer-legal button{color:var(--ko-black)!important}
+.site-footer a:hover,.site-footer button:hover{background:var(--ko-black)!important;color:var(--ko-orange)!important}
+.status-dot{background:var(--ko-blue)!important;box-shadow:0 0 12px #245DA8!important}
+::selection{background:var(--ko-blue)!important;color:var(--ko-white)!important}
