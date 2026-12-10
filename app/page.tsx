@@ -9,6 +9,7 @@ import FeedbackCenter from "@/components/feedback-center";
 type Tab = "inicio" | "loja" | "sacola" | "login" | "downloads" | "pagamento" | "suporte" | "reembolso" | "requisitos" | "termos" | "acompanhar" | "feedback";
 type Specs = { cpu:string; gpu:string; ram:string; windows:string; disk:string };
 type StoreProduct = {id:string;name:string;description:string;price_cents:number;image_url:string;platform:string;active:boolean};
+type ContentPost = {id:string;title:string;slug:string;summary:string;content:string;kind:string;image_url:string;link_url:string;published_at:string};
 const fallbackProducts:StoreProduct[]=[{id:"bundle",name:"Ginga PES Patch para PES 2021 (PC)",description:"Patch de personalização para PES 2021 no PC. Não inclui cópia do jogo base; utilize uma cópia legítima. A venda e a entrega serão liberadas somente após confirmação de disponibilidade e direitos necessários.",price_cents:5000,image_url:"",platform:"PC",active:true},{id:"remote",name:"Instalação remota",description:"Serviço ainda indisponível para contratação. Escopo, agenda e preço serão publicados somente quando confirmados.",price_cents:0,image_url:"",platform:"PC",active:false},{id:"option-file",name:"Option File · PC, PS4 e PS5",description:"Produto separado, planejado para PC, PlayStation 4 e PlayStation 5. Ainda indisponível.",price_cents:3000,image_url:"",platform:"PC · PS4 · PS5",active:false}];
 const price=(c:number)=>"R$ "+(c/100).toFixed(2).replace(".",",");
 const initial:Specs={cpu:"",gpu:"",ram:"",windows:"",disk:""};
@@ -125,7 +126,8 @@ export default function Home(){
  const [cart,setCart]=useState<string[]>([]);
  const [storeProducts,setStoreProducts]=useState<StoreProduct[]>(fallbackProducts);
  const [siteImages,setSiteImages]=useState<Record<string,string>>({});
- useEffect(()=>{fetch("/api/products",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(Array.isArray(d.products)&&d.products.length)setStoreProducts(d.products);}).catch(()=>{});fetch("/api/site-images",{cache:"no-store"}).then(r=>r.json()).then(d=>setSiteImages(d.images||{})).catch(()=>{});},[]);
+ const [posts,setPosts]=useState<ContentPost[]>([]);
+ useEffect(()=>{fetch("/api/products",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(Array.isArray(d.products)&&d.products.length)setStoreProducts(d.products);}).catch(()=>{});fetch("/api/site-images",{cache:"no-store"}).then(r=>r.json()).then(d=>setSiteImages(d.images||{})).catch(()=>{});fetch("/api/content",{cache:"no-store"}).then(r=>r.json()).then(d=>setPosts(Array.isArray(d.posts)?d.posts:[])).catch(()=>{});},[]);
  const [specs,setSpecs]=useState<Specs>(initial);
  const [detected,setDetected]=useState(false);
  const [result,setResult]=useState("");
@@ -154,7 +156,7 @@ export default function Home(){
  return <main id="conteudo-principal" className="store-shell"><a className="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <header className="br-header">
    <button className="br-brand" onClick={()=>go("inicio")} aria-label="Ginga Patch 2K27 — início">
-    <span className="br-brand-mark">GP</span><span className="br-brand-name">GINGA <b>PATCH</b><em>2K27</em></span>
+    {siteImages.logo?<img className="br-brand-logo" src={siteImages.logo} alt="Ginga Patch 2K27"/>:<span className="br-brand-name">GINGA <b>PATCH</b><em>2K27</em></span>}
    </button>
    <nav className="tabbar br-tabbar" aria-label="Navegação principal">{tabs.map(t=><button key={t.id} className={(tab===t.id||(t.id==="loja"&&tab==="sacola"))?"tab active":"tab"} onClick={()=>go(t.id)}><span>{t.icon}</span>{t.label}</button>)}</nav>
    <div className="br-header-actions">
@@ -165,9 +167,10 @@ export default function Home(){
    <section className="gp-home-hero" aria-label="Ginga Patch 2K27">
     <div className="gp-hero-art" aria-hidden="true"><MatchdayPitch/></div>
     <div className="gp-hero-copy">
-     <p className="gp-kicker"><span/> EDIÇÃO 2027 · PES 2021</p>
+     <p className="gp-kicker"><span/> FUTEBOL BRASILEIRO · TEMPORADA 2K27</p>
+     {siteImages.logo&&<img className="gp-hero-logo" src={siteImages.logo} alt="Escudo oficial Ginga Patch 2K27"/>}
      <h1>GINGA PATCH<span>2K<span>27</span></span></h1>
-     <p>Uma nova temporada para o seu PES 2021.</p>
+     <p>O melhor patch do PES com o Brasil ainda mais real!</p>
      <div className="gp-hero-actions"><button className="gp-primary" onClick={()=>go("loja")}>Explorar a loja <b>→</b></button><button className="gp-quiet-action" onClick={()=>go("requisitos")}>Ver requisitos</button></div>
     </div>
    </section>
@@ -186,7 +189,8 @@ export default function Home(){
      </div>
     </article>)}</div>
    </section>
-   <aside className="gp-promo"><div><p>GINGA PATCH 2K27</p><h2>Viva a emoção do futebol</h2></div><button onClick={()=>go("loja")}>Acessar a loja <span>→</span></button></aside>
+   <section className="gp-news"><div className="gp-section-heading"><div><span>GIRO GINGA</span><h2>Novidades e atualizações</h2></div></div>{posts.length?<div className="gp-news-grid">{posts.slice(0,3).map(post=><article className="gp-news-card" key={post.id}>{post.image_url&&<img src={post.image_url} alt=""/>}<div><small>{post.kind==="announcement"?"ANÚNCIO":post.kind==="update"?"ATUALIZAÇÃO DO PATCH":"NOVIDADE"} · {new Date(post.published_at).toLocaleDateString("pt-BR")}</small><h3>{post.title}</h3><p>{post.summary||post.content.slice(0,180)}</p>{post.link_url&&<a href={post.link_url} target="_blank" rel="noopener noreferrer">SAIBA MAIS ↗</a>}</div></article>)}</div>:<p className="gp-news-empty">As novidades do Ginga Patch 2K27 aparecerão aqui.</p>}</section>
+   <aside className="gp-promo"><div><p>GINGA PATCH 2K27</p><h2>O futebol brasileiro em destaque</h2></div><button onClick={()=>go("loja")}>Ver produtos <span>→</span></button></aside>
   </>}
   {tab==="loja"&&<section className="section tab-page"><div className="section-title"><small className="eyebrow">GINGA PES STORE / CATÁLOGO</small><h2>ESCOLHA SEU <em>PRODUTO</em></h2><p>Confira cuidadosamente a plataforma compatível e a disponibilidade antes de adicionar à sacola.</p><div className="gp-store-shortcuts"><button onClick={()=>go("sacola")}>Sacola ({cart.length})</button><button onClick={()=>go("downloads")}>Downloads</button><button onClick={()=>go("pagamento")}>Como pagar</button><button onClick={()=>go("requisitos")}>Requisitos</button><button onClick={()=>go("termos")}>Termos</button></div></div><div className="product-grid">{storeProducts.map((p,index)=><article className={"product-card "+(!p.active?"unavailable":"")} key={p.id}><div className="product-art no-image-art"><span>{String(index+1).padStart(2,"0")} / {p.platform}</span>{p.image_url&&<img src={p.image_url} alt={p.name}/>}<i>{p.platform}</i>{!p.active&&<label className="art-chip">EM BREVE</label>}</div><div className="product-body"><small className={p.active?"green":"gold"}>{p.active?"NO CATÁLOGO · CHECKOUT NÃO ATIVO · "+p.platform:"LANÇAMENTO FUTURO"}</small><h3>{p.name}</h3><p>{p.description}</p><div className="price-row"><strong>{price(p.price_cents)}</strong><button disabled={!p.active} onClick={()=>add(p.id)}>{!p.active?"EM BREVE":cart.includes(p.id)?"ADICIONADO ✓":"ADICIONAR"}</button></div></div></article>)}</div>{cart.length>0&&<div className="cart-panel"><div><b>Produto adicionado à sacola ✓</b><span>{cart.length} item(ns) selecionado(s)</span></div><strong>Total: {price(Math.round(total*100))}</strong><button onClick={()=>go("sacola")}>ABRIR SACOLA →</button></div>}</section>}
   {tab==="sacola"&&<section className="section tab-page cart-page"><small className="eyebrow">GINGA PES STORE / SEU PEDIDO</small><h2>SUA <em>SACOLA</em></h2><p className="lead">Revise os itens escolhidos antes de seguir para as informações de pagamento.</p>{cart.length===0?<div className="empty-cart"><span>🛍</span><h3>Sua sacola está vazia</h3><p>Explore a loja e adicione os produtos que deseja.</p><button className="cta" onClick={()=>go("loja")}>EXPLORAR PRODUTOS ↗</button></div>:<div className="cart-layout"><div className="cart-items">{cart.map(id=><article className="cart-item" key={id}><div className="cart-item-icon">⚽</div><div className="cart-item-info"><small>{productById(id)?.platform||"PRODUTO"}</small><h3>{productById(id)?.name||id}</h3><p>{productById(id)?.description||""}</p><button className="remove-item" onClick={()=>setCart(v=>v.filter(x=>x!==id))}>✕ REMOVER</button></div><strong>{price(productById(id)?.price_cents||0)}</strong></article>)}</div><aside className="cart-summary"><small>RESUMO DO PEDIDO</small><div><span>Itens</span><b>{cart.length}</b></div><div className="cart-total"><span>Total</span><strong>R$ {total.toFixed(2).replace(".",",")}</strong></div><p>O pagamento ainda não está habilitado. Nenhuma cobrança será realizada nesta etapa.</p><button className="checkout-btn" onClick={()=>go("suporte")}>CONTINUAR →</button><button className="continue-shopping" onClick={()=>go("loja")}>← CONTINUAR COMPRANDO</button></aside></div>}</section>}
