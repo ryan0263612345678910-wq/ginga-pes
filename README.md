@@ -49,3 +49,24 @@ Ginga PES é um projeto independente. Use somente arquivos e marcas que você te
 - A sessão administrativa é protegida por cookie HttpOnly e expira em 8 horas.
 
 O painel oferece edição de catálogo (incluindo URL da imagem), visualização e atualização manual de status de pedidos, gestão de chamados e moderação de feedbacks. A confirmação automática de pagamentos exige integração com um gateway e webhook; o checkout público e os formulários de abertura de chamados/feedback ainda precisam ser conectados antes de receberem dados reais. As alterações no catálogo são salvas no Supabase; a sincronização automática com a vitrine pública ainda é uma etapa separada.
+
+## Ginga Patch 2K27 — recursos novos
+
+- A página inicial exibe automaticamente as publicações com status **published** cadastradas no gerenciador.
+- Gerenciador protegido: `/admin/conteudo` (também acessível pelo painel `/admin`).
+- A área **Pedidos** exige login do cliente e consulta os pedidos vinculados ao e-mail autenticado.
+- A equipe pode liberar um link HTTPS de entrega em Painel > Pagamentos; o cliente só verá o link quando o pedido estiver com pagamento confirmado.
+- O gerenciador de conteúdo usa o bucket público `site-images` já criado pelo esquema administrativo.
+
+### SQL adicional obrigatório
+
+No SQL Editor do Supabase, execute uma vez, nesta ordem:
+
+1. `supabase/content-manager.sql`
+2. `supabase/customer-orders-downloads.sql`
+
+Não execute arquivos de migração se as mesmas colunas/tabelas já tiverem sido criadas manualmente. As variáveis existentes `ADMIN_PASSWORD` e `ADMIN_SESSION_SECRET` devem ser preservadas. Não publique `SUPABASE_SERVICE_ROLE_KEY` no navegador ou no GitHub.
+
+### Marca e logotipo
+
+Depois do deploy, entre em `/admin` > **Imagens do site** e envie o escudo oficial no slot **Logo**. A página inicial passa a usar essa imagem no cabeçalho e no destaque principal. Não foram adicionadas fotografias de jogadores.
