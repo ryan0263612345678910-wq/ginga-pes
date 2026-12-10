@@ -69,6 +69,11 @@ export async function POST(request: NextRequest) {
     } else if (body.action === "order_status") {
       if (!["pending","confirmed","refunded","cancelled"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
       const { error } = await supabase.from("store_orders").update({ payment_status: body.status, updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
+    } else if (body.action === "order_delivery") {
+      const url = String(body.download_url || "").trim().slice(0,1200);
+      if (url && !/^https:\/\//i.test(url)) return NextResponse.json({ error: "O link de download deve começar com https://." }, { status: 400 });
+      const { error } = await supabase.from("store_orders").update({ download_url: url, download_released_at: url ? new Date().toISOString() : null, updated_at: new Date().toISOString() }).eq("id", body.id);
+      if (error) throw error;
     } else if (body.action === "ticket_status") {
       if (!["open","in_progress","resolved"].includes(body.status)) return NextResponse.json({ error: "Status inválido." }, { status: 400 });
       const { error } = await supabase.from("support_tickets").update({ status: body.status, admin_note: String(body.admin_note || "").slice(0,2000), updated_at: new Date().toISOString() }).eq("id", body.id); if (error) throw error;
