@@ -184,7 +184,7 @@ export default function Home(){
    <section className="sports-catalog gp-featured">
     <div className="gp-section-heading"><div><span>LOJA OFICIAL</span><h2>Produtos em destaque</h2></div><button onClick={()=>go("loja")}>Ver catálogo <b>→</b></button></div>
     <div className="gp-product-grid">{storeProducts.map((p,index)=><article className="gp-product-card" key={p.id}>
-     <div className="gp-product-art"><span>{String(index+1).padStart(2,"0")} / {p.platform}</span><b>{p.active?"DISPONÍVEL":"EM BREVE"}</b></div>
+     <div className={"gp-product-art "+(p.image_url?"has-product-image":"")}>{p.image_url&&<img src={p.image_url} alt={p.name}/>}<span>{String(index+1).padStart(2,"0")} / {p.platform}</span><b>{p.active?"DISPONÍVEL":"EM BREVE"}</b></div>
      <div className="gp-product-content"><small>{p.platform}</small><h3>{p.name}</h3><p>{p.description}</p>
       <div className="gp-product-bottom"><strong>{price(p.price_cents)}</strong><button onClick={()=>go("loja")}>Ver produto <span>→</span></button></div>
      </div>
