@@ -16,3 +16,19 @@ html,body{background:#061b12!important;color:#fff}
 .gp-news-card p,.gp-news-empty{color:#c2d4c7;font-size:13px;line-height:1.6}
 .gp-news-card a{display:inline-block;margin-top:8px;color:#f5d21f;font-size:11px;font-weight:900;text-decoration:none}
 @media(max-width:700px){.gp-news{width:calc(100% - 28px)}.gp-news-grid{grid-template-columns:1fr}.gp-news-card>img{height:175px}.br-brand-logo{width:44px;height:44px}.gp-hero-logo{width:115px}}
+
+.content-admin-shortcut{display:inline-flex!important;align-items:center;justify-content:center;text-decoration:none!important;color:#f5d21f!important;border:1px solid #315b40!important;border-radius:6px!important}
+.content-admin-shortcut:hover{background:#0e3020!important;color:#fff!important}
+.customer-order{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:14px 0;padding:18px;border:1px solid #315b40;border-radius:8px;background:#0e3020}
+.customer-order small{color:#f5d21f;font-size:10px;font-weight:900;letter-spacing:1px}
+.customer-order h3{margin:6px 0;color:#fff;font-size:18px}
+.customer-order p{margin:0 0 8px;color:#c2d4c7;font-size:12px}
+.customer-order>div>b{color:#f5d21f;font-size:12px}
+.customer-order>strong{color:#fff}
+.customer-order>a,.orders-download-pending{grid-column:1/-1;justify-self:start;padding:10px 13px;border-radius:5px;background:#f5d21f;color:#102219;font-size:11px;font-weight:900;text-decoration:none}
+.orders-download-pending{background:#163d29;color:#d1e0d5}
+.orders-email{color:#f5d21f;font-size:13px}
+.admin-delivery-edit{display:flex;gap:6px;min-width:240px;max-width:440px}
+.admin-delivery-edit input{min-width:0;width:100%;padding:8px;border:1px solid #315b40;border-radius:4px;background:#071d14;color:#fff;font-size:11px}
+.admin-delivery-edit button{padding:7px 9px;border:1px solid #f5d21f;border-radius:4px;background:#f5d21f;color:#102219;font-size:9px;font-weight:900;white-space:nowrap}
+@media(max-width:640px){.customer-order{grid-template-columns:1fr}.customer-order>strong{justify-self:start}.admin-delivery-edit{min-width:0;width:100%;flex-direction:column}}
