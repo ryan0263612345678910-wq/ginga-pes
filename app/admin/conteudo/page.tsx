@@ -1,4 +1,5 @@
 "use client";
+import "../../content-admin.css";
 import { useCallback, useEffect, useState } from "react";
 
 type Post={id:string;title:string;slug:string;summary:string;content:string;kind:"news"|"announcement"|"update";status:"draft"|"published";image_url:string;link_url:string;published_at:string;};
