@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092318">
+  <meta name="description" content="Ginga Patch para PES 20.">
+  <title>Ginga Patch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+<style>
+.account-avatar-area{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;padding:15px;border:1px solid rgba(242,211,35,.22);border-radius:15px;background:linear-gradient(145deg,rgba(18,65,42,.72),rgba(3,18,10,.72));}
+.account-avatar-preview{grid-row:1 / span 2;width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--yellow);background:#17452f;box-shadow:0 0 18px rgba(242,211,35,.12);}
+.account-avatar-area label{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--yellow);align-self:end;}
+.account-avatar-area input{width:100%;min-width:0;font:11px 'DM Sans';color:#dce7df;}
+.account-avatar-area input::file-selector-button{margin:0 8px 0 0;padding:9px 11px;border:1px solid rgba(242,211,35,.45);border-radius:8px;background:rgba(242,211,35,.1);color:#f2d323;font:700 10px 'DM Sans';cursor:pointer;transition:background .2s,border-color .2s;}
+.account-avatar-area input::file-selector-button:hover{background:rgba(242,211,35,.2);border-color:#f2d323;}
+.account-avatar-area .secondary{grid-column:2;justify-self:start;min-height:36px;padding:0 17px;border:0;border-radius:9px;background:var(--yellow);color:#092318;font:900 10px 'DM Sans';letter-spacing:.08em;box-shadow:0 5px 16px rgba(242,211,35,.13);cursor:pointer;transition:transform .2s,filter .2s;}
+.account-avatar-area .secondary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.account-avatar-status{grid-column:1 / -1;min-height:16px;margin:0;color:#d8e8b0;font-size:11px;line-height:1.5;}
+.account-avatar-area button:disabled{opacity:.6;cursor:wait;transform:none;}
+@media(max-width:420px){.account-avatar-area{grid-template-columns:64px minmax(0,1fr);gap:10px;padding:12px}.account-avatar-preview{width:64px;height:64px}.account-avatar-area input{font-size:10px}.account-avatar-area input::file-selector-button{padding:8px 9px}}
+</style></head>
+<body>
+  <main>
+    <section class="hero home-hero" id="inicio">
+      <div class="home-actions">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="home-menu">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="login-open" type="button" aria-haspopup="dialog" aria-controls="login-modal">LOGIN <span>↗</span></button>
+        <nav class="home-menu" id="home-menu" aria-label="Menu principal" hidden>
+          <a class="home-menu-item" href="#inicio"><img src="https://cdn-icons-png.flaticon.com/512/240/240324.png" alt=""><span>Tela Inicial</span></a>
+          <a class="home-menu-item" href="feedbacks.html"><span>⭐</span><span>Feedbacks</span></a>
+        </nav>
+      </div>
+      <div class="home-brand">
+        <img class="home-logo" src="https://i.imgur.com/i5Jg0rr.png" alt="Logo Ginga Patch">
+        <div class="home-wordmark"><span class="ginga-word">GINGA</span><span class="patch-word">patch</span></div>
+      </div>
+      <div class="home-products-link" id="produtos"><span>PRODUTOS</span><b>GINGA PATCH</b><small>O melhor patch de PES 20.</small><i>↓</i></div>
+      <div class="shop-grid" id="shop-grid"><p class="shop-empty">Carregando produtos...</p></div>
+      <div class="home-copyright">© 2026 Ginga Patch — Todos os direitos reservados.</div>
+      <div class="home-socials" aria-label="Redes sociais">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>INSTAGRAM</span></a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#092318"/></svg><span>YOUTUBE</span></a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.1a4.1 4.1 0 1 1-3-3.95V7.1a7.1 7.1 0 1 0 6 7V9.4c1.5 1.05 3.2 1.6 5 1.6V7.8c-3.1 0-5-1.8-5-4.8z" fill="currentColor"/></svg><span>TIKTOK</span></a>
+      </div>
+    </section>
+  </main>
+  <div class="login-backdrop" id="login-modal" aria-hidden="true">
+    <section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="login-close" type="button" aria-label="Fechar">×</button>
+      <div class="login-modal-brand"><img src="https://i.imgur.com/i5Jg0rr.png" alt=""><span>GINGA <b>PATCH</b></span></div>
+      <p class="login-kicker">ÁREA DO CLIENTE</p>
+      <h2 id="login-title">Bem-vindo de volta.</h2>
+      <p class="login-description">Entre na sua conta para acessar seus produtos.</p>
+      <div class="account-panel" id="account-panel" hidden>
+        <p class="login-description">Você já está conectado à sua conta.</p>
+        <div class="account-avatar-area">
+          <img id="account-avatar-preview" class="account-avatar-preview" alt="Sua foto de perfil">
+          <label for="account-avatar-file">FOTO DE PERFIL</label>
+          <input id="account-avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
+          <button type="button" class="secondary" id="save-account-avatar">SALVAR FOTO</button>
+          <p class="account-avatar-status" id="account-avatar-status" role="status"></p>
+        </div>
+        <button type="button" id="switch-account">ALTERNAR CONTA <span>↗</span></button>
+      </div>
+      <form class="login-form" id="login-form">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" placeholder="seu@email.com" autocomplete="email" required>
+        <label for="login-password">Senha</label>
+        <input id="login-password" type="password" placeholder="Sua senha" autocomplete="current-password" minlength="6" required>
+        <div class="signup-confirm" id="signup-confirm" hidden>
+          <label for="login-password-confirm">Confirmar senha</label>
+          <input id="login-password-confirm" type="password" placeholder="Digite a senha novamente" autocomplete="new-password" minlength="6">
+        </div>
+        <button type="submit" id="login-submit">ENTRAR <span>↗</span></button>
+      </form>
+      <p class="login-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+      <p class="login-note" id="login-note">Ainda não tem uma conta? <button type="button" id="signup-toggle">Criar conta</button></p>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const loginModal = document.getElementById("login-modal");
+    const loginOpen = document.querySelector(".login-open");
+    const menuToggle = document.getElementById("menu-toggle");
+    const homeMenu = document.getElementById("home-menu");
+    function closeHomeMenu() {
+      homeMenu.hidden = true;
+      menuToggle.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menu");
+    }
+    menuToggle.addEventListener("click", () => {
+      const opening = homeMenu.hidden;
+      homeMenu.hidden = !opening;
+      menuToggle.classList.toggle("is-open", opening);
+      menuToggle.setAttribute("aria-expanded", String(opening));
+      menuToggle.setAttribute("aria-label", opening ? "Fechar menu" : "Abrir menu");
+    });
+    homeMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeHomeMenu));
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".home-actions")) closeHomeMenu();
+    });
+    const loginClose = document.querySelector(".login-close");
+    const loginEmail = document.getElementById("login-email");
+    const loginForm = document.getElementById("login-form");
+    const loginPassword = document.getElementById("login-password");
+    const passwordConfirm = document.getElementById("login-password-confirm");
+    const confirmWrap = document.getElementById("signup-confirm");
+    const submitButton = document.getElementById("login-submit");
+    const signupToggle = document.getElementById("signup-toggle");
+    const loginNote = document.getElementById("login-note");
+    const feedback = document.getElementById("login-feedback");
+    const accountPanel = document.getElementById("account-panel");
+    const switchAccountButton = document.getElementById("switch-account");
+    const accountAvatarFile = document.getElementById("account-avatar-file");
+    const accountAvatarPreview = document.getElementById("account-avatar-preview");
+    const saveAccountAvatar = document.getElementById("save-account-avatar");
+    const accountAvatarStatus = document.getElementById("account-avatar-status");
+    const defaultAccountAvatar = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="48" fill="#17452f"/><circle cx="48" cy="36" r="17" fill="#f2d323"/><path d="M17 88c3-20 15-30 31-30s28 10 31 30" fill="#f2d323"/></svg>');
+    function renderAccountAvatar(session) { accountAvatarPreview.src = session?.user?.user_metadata?.avatar_url || defaultAccountAvatar; }
+    accountAvatarFile.addEventListener("change", () => {
+      const file = accountAvatarFile.files?.[0];
+      if (!file) return;
+      if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 3 * 1024 * 1024) {
+        accountAvatarFile.value = ""; accountAvatarStatus.textContent = "Escolha JPG, PNG ou WEBP de até 3 MB."; return;
+      }
+      accountAvatarPreview.src = URL.createObjectURL(file);
+      accountAvatarStatus.textContent = "Prévia da foto. Clique em SALVAR FOTO.";
+    });
+    saveAccountAvatar.addEventListener("click", async () => {
+      const file = accountAvatarFile.files?.[0];
+      if (!supabaseClient || !currentSession) { accountAvatarStatus.textContent = "Entre na sua conta primeiro."; return; }
+      if (!file) { accountAvatarStatus.textContent = "Escolha uma imagem primeiro."; return; }
+      saveAccountAvatar.disabled = true; accountAvatarStatus.textContent = "Salvando foto...";
+      try {
+        const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+        const path = currentSession.user.id + "/" + crypto.randomUUID() + "." + ext;
+        const uploaded = await supabaseClient.storage.from("feedback-avatars").upload(path,file,{contentType:file.type,upsert:false});
+        if (uploaded.error) throw uploaded.error;
+        const url = supabaseClient.storage.from("feedback-avatars").getPublicUrl(path).data.publicUrl;
+        const updated = await supabaseClient.auth.updateUser({data:{avatar_url:url}});
+        if (updated.error) throw updated.error;
+        currentSession = {...currentSession,user:updated.data.user};
+        renderAccountAvatar(currentSession); accountAvatarFile.value = "";
+        accountAvatarStatus.textContent = "Foto de perfil atualizada!";
+      } catch (error) { accountAvatarStatus.textContent = error.message || "Não foi possível salvar a foto."; }
+      finally { saveAccountAvatar.disabled = false; }
+    });
+    let authMode = "login";
+    let currentSession = null;
+    let supabaseClient = null;
+    function setFeedback(message, error = false) {
+      feedback.textContent = message;
+      feedback.classList.toggle("is-error", error);
+    }
+    function setAuthMode(mode) {
+      authMode = mode;
+      const signup = mode === "signup";
+      document.getElementById("login-title").textContent = signup ? "Crie sua conta." : "Bem-vindo de volta.";
+      document.querySelector(".login-description").textContent = signup ? "Cadastre-se para acessar seus produtos." : "Entre na sua conta para acessar seus produtos.";
+      submitButton.innerHTML = signup ? "CRIAR CONTA <span>↗</span>" : "ENTRAR <span>↗</span>";
+      loginPassword.autocomplete = signup ? "new-password" : "current-password";
+      confirmWrap.hidden = !signup;
+      passwordConfirm.required = signup;
+      loginNote.innerHTML = signup
+        ? 'Já tem uma conta? <button type="button" id="signup-toggle">Fazer login</button>'
+        : 'Ainda não tem uma conta? <button type="button" id="signup-toggle">Criar conta</button>';
+      document.getElementById("signup-toggle").addEventListener("click", () => setAuthMode(signup ? "login" : "signup"));
+      setFeedback("");
+    }
+    function renderAccountState(session) {
+      currentSession = session;
+      const loggedIn = Boolean(session);
+      loginOpen.innerHTML = loggedIn ? 'MINHA CONTA <span>↗</span>' : 'LOGIN <span>↗</span>';
+      accountPanel.hidden = !loggedIn;
+      renderAccountAvatar(session);
+      accountAvatarStatus.textContent = "";
+      loginForm.hidden = loggedIn;
+      loginNote.hidden = loggedIn;
+      document.querySelector(".login-kicker").textContent = loggedIn ? "CONTA CONECTADA" : "ÁREA DO CLIENTE";
+      document.getElementById("login-title").textContent = loggedIn ? "Você já está conectado." : "Bem-vindo de volta.";
+      document.querySelector(".login-description").textContent = loggedIn ? "Sua sessão está ativa." : "Entre na sua conta para acessar seus produtos.";
+      if (loggedIn) setFeedback("");
+    }
+    function openLogin() {
+      loginModal.classList.add("is-open");
+      loginModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("login-is-open");
+      window.setTimeout(() => {
+        if (currentSession) switchAccountButton.focus();
+        else loginEmail.focus();
+      }, 350);
+    }
+    function closeLogin() {
+      loginModal.classList.remove("is-open");
+      loginModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("login-is-open");
+      loginOpen.focus();
+    }
+    loginOpen.addEventListener("click", openLogin);
+    loginClose.addEventListener("click", closeLogin);
+    loginModal.addEventListener("click", (event) => { if (event.target === loginModal) closeLogin(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closeHomeMenu(); if (loginModal.classList.contains("is-open")) closeLogin(); } });
+    signupToggle.addEventListener("click", () => setAuthMode("signup"));
+    switchAccountButton.addEventListener("click", async () => {
+      if (!supabaseClient) return setFeedback("Serviço de autenticação indisponível.", true);
+      switchAccountButton.disabled = true;
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        renderAccountState(null);
+        setAuthMode("login");
+        loginEmail.value = "";
+        loginPassword.value = "";
+        openLogin();
+        window.setTimeout(() => loginEmail.focus(), 350);
+      } catch (error) {
+        setFeedback(error.message || "Não foi possível alternar a conta.", true);
+      } finally {
+        switchAccountButton.disabled = false;
+      }
+    });
+
+    async function initializeAuth() {
+      try {
+        const response = await fetch("/api/supabase-config", { cache: "no-store" });
+        if (!response.ok) throw new Error("Não foi possível carregar a configuração de autenticação.");
+        const config = await response.json();
+        if (!config.url || !config.anonKey || !window.supabase?.createClient) throw new Error("A autenticação ainda não está configurada corretamente.");
+        supabaseClient = window.supabase.createClient(config.url, config.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+          renderAccountState(session);
+        });
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        renderAccountState(session);
+      } catch (error) {
+        submitButton.disabled = true;
+        setFeedback(error.message, true);
+      }
+    }
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!supabaseClient) return setFeedback("Serviço de cadastro indisponível no momento.", true);
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+      if (authMode === "signup" && password !== passwordConfirm.value) return setFeedback("As senhas não coincidem.", true);
+      submitButton.disabled = true;
+      setFeedback(authMode === "signup" ? "Criando sua conta..." : "Entrando...");
+      try {
+        const result = authMode === "signup"
+          ? await supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } })
+          : await supabaseClient.auth.signInWithPassword({ email, password });
+        if (result.error) throw result.error;
+        if (authMode === "signup" && !result.data.session) {
+          setFeedback("Cadastro iniciado! Confira sua caixa de entrada e confirme seu e-mail para ativar a conta.");
+        } else {
+          setFeedback(authMode === "signup" ? "Conta criada e login realizado com sucesso!" : "Login realizado com sucesso!");
+          loginForm.reset();
+          window.setTimeout(closeLogin, 1400);
+        }
+      } catch (error) {
+        const known = {
+          "Invalid login credentials": "E-mail ou senha incorretos.",
+          "User already registered": "Este e-mail já possui uma conta. Faça login.",
+          "Password should be at least 6 characters": "A senha precisa ter pelo menos 6 caracteres."
+        };
+        setFeedback(known[error.message] || error.message || "Não foi possível concluir. Tente novamente.", true);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+    initializeAuth();
+
+    // Loja: carrega automaticamente os produtos ativos cadastrados no painel /admin.
+    async function loadShopProducts() {
+      const grid = document.getElementById("shop-grid");
+      try {
+        const response = await fetch("/api/supabase-config", { cache: "no-store" });
+        if (!response.ok) throw new Error("Não foi possível conectar à loja.");
+        const config = await response.json();
+        const shopClient = window.supabase.createClient(config.url, config.anonKey);
+        const { data, error } = await shopClient.from("products").select("id,name,description,content,price,image_url").eq("active", true).order("created_at", { ascending: false });
+        if (error) throw error;
+        if (!data || !data.length) { grid.innerHTML = '<p class="shop-empty">Novos produtos em breve. Fique ligado!</p>'; return; }
+        grid.replaceChildren(...data.map(product => {
+          const card = document.createElement("article"); card.className = "shop-card";
+          const image = document.createElement("img"); image.className = "shop-card-image"; image.src = product.image_url; image.alt = product.name; image.loading = "lazy";
+          const body = document.createElement("div"); body.className = "shop-card-body";
+          const title = document.createElement("h3"); title.textContent = product.name;
+          const description = document.createElement("p"); description.className = "shop-description"; description.textContent = product.description || "";
+          const details = document.createElement("div"); details.className = "shop-detail";
+          const priceIcon = document.createElement("img"); priceIcon.src = "https://static.vecteezy.com/system/resources/previews/019/857/830/non_2x/banknote-bank-and-note-money-and-bank-free-png.png"; priceIcon.alt = "";
+          const priceText = document.createElement("span"); priceText.textContent = Number(product.price || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+          const priceRow = document.createElement("div"); priceRow.className = "shop-detail-row"; priceRow.append(priceIcon, priceText);
+          const contentIcon = document.createElement("img"); contentIcon.src = "https://cdn-icons-png.flaticon.com/512/1388/1388394.png"; contentIcon.alt = "";
+          const contentLink = document.createElement("a");
+          contentLink.textContent = "Conteúdos";
+          contentLink.href = "#";
+          contentLink.target = "_blank";
+          contentLink.rel = "noopener noreferrer";
+          contentLink.setAttribute("aria-label", "Visualizar conteúdo de " + product.name + " em nova guia");
+          contentLink.style.color = "inherit";
+          contentLink.style.textDecoration = "none";
+          contentLink.addEventListener("click", (event) => {
+            event.preventDefault();
+            const value = String(product.content || "").trim();
+            if (!value) return;
+            if (/^https?:\/\//i.test(value)) {
+              window.open(value, "_blank", "noopener,noreferrer");
+              return;
+            }
+            const safeTitle = String(product.name || "Conteúdo").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+            const safeContent = value.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+            const page = "<!doctype html><html lang='pt-BR'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + safeTitle + " — Conteúdos</title><body style='margin:0;padding:32px;background:linear-gradient(180deg,rgba(3,18,10,.48),rgba(3,18,10,.58)),url(https://cdn.discordapp.com/attachments/1337481859197571173/1581795508991824042/file_000000000190820ea1af34819920caef.png?ex=6b20695d&is=6b1f17dd&hm=5beb98080325affbf870f32d456bc39d7c503de02997e259b1dab326e9349f14) center/cover fixed no-repeat;color:#f7f7ef;font:16px/1.7 Arial,sans-serif'><main style='max-width:850px;margin:auto'><h1 style='color:#f2d323'>" + safeTitle + "</h1><section style='white-space:pre-wrap;overflow-wrap:anywhere'>" + safeContent + "</section></main></body></html>";
+            const blobUrl = URL.createObjectURL(new Blob([page], {type:"text/html;charset=utf-8"}));
+            const tab = window.open(blobUrl, "_blank", "noopener,noreferrer");
+            if (!tab) URL.revokeObjectURL(blobUrl);
+          });
+          const contentRow = document.createElement("div"); contentRow.className = "shop-detail-row"; contentRow.style.cursor = "pointer"; contentRow.append(contentIcon, contentLink);
+          details.append(priceRow, contentRow);
+          const buyButton = document.createElement("button");
+          buyButton.type = "button"; buyButton.className = "shop-buy-button"; buyButton.textContent = "COMPRAR";
+          buyButton.addEventListener("click", () => {
+            openLogin();
+            if (currentSession) setFeedback("A finalização da compra ainda não está configurada nesta loja.", true);
+            else setFeedback("Entre na sua conta para continuar.");
+          });
+          body.append(title, description, details, buyButton); card.append(image, body); return card;
+        }));
+      } catch (error) { grid.innerHTML = '<p class="shop-empty">Não foi possível carregar os produtos agora.</p>'; console.error("Ginga Store:", error); }
+    }
+    loadShopProducts();
+
+
+    // Revela os elementos ao entrar na tela e reverte ao sair, tanto ao descer quanto ao subir.
+    const revealItems = document.querySelectorAll(".home-brand, .home-products-link, .home-copyright, .home-socials");
+    revealItems.forEach((item, index) => { item.classList.add("scroll-reveal", `reveal-${index + 1}`, "intro-animate"); item.addEventListener("animationend", () => item.classList.remove("intro-animate"), { once: true }); });
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting));
+    }, { threshold: 0.15 });
+    revealItems.forEach((item) => revealObserver.observe(item));
+  </script>
+  <a class="gmail-float" href="mailto:suporte.gingapes@gmail.com?subject=Suporte%20Ginga%20Patch" aria-label="Enviar e-mail para o suporte Ginga Patch" title="Falar com o suporte pelo Gmail">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M5 9.2 16 18l11-8.8M5 9.5v13M27 9.5v13" fill="none" stroke="#092318" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</body>
+</html>

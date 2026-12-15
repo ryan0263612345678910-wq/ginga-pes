@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092318"><title>Administração | Ginga Patch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#092318;--panel:#103724;--yellow:#f2d323;--white:#f7f7ef;--muted:#b6c5ba;--line:#ffffff20}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}.top{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.1em}.brand img{width:38px;height:38px;object-fit:contain}.brand b{color:var(--yellow)}.top a,.top button{color:var(--yellow);background:transparent;border:1px solid #f2d32380;padding:10px 14px;font-size:11px;font-weight:800;letter-spacing:.08em;text-decoration:none;cursor:pointer}.wrap{width:min(1100px,90%);margin:52px auto}.eyebrow{color:var(--yellow);font-size:10px;font-weight:800;letter-spacing:.2em}h1{font:900 clamp(42px,7vw,66px)/.95 'Barlow Condensed';margin:12px 0 30px}.panel{background:var(--panel);border:1px solid var(--line);padding:26px;margin:24px 0;border-radius:12px}.panel h2{font:800 27px 'Barlow Condensed';margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:11px;font-weight:700;color:#dce7df}input,textarea{width:100%;padding:13px;border:1px solid #ffffff30;border-radius:7px;background:#071b11;color:white;font:13px 'DM Sans';outline:none}input:focus,textarea:focus{border-color:var(--yellow)}textarea{min-height:90px;resize:vertical}.primary{border:0;border-radius:7px;background:var(--yellow);color:var(--bg);font-weight:900;font-size:11px;letter-spacing:.1em;padding:14px 18px;cursor:pointer}.secondary,.danger{border:1px solid #ffffff35;background:transparent;color:white;border-radius:6px;padding:9px 12px;font-size:10px;font-weight:800;cursor:pointer}.danger{border-color:#e77b70;color:#ffaaa3}.actions{display:flex;gap:8px;flex-wrap:wrap}.status{font-size:12px;color:#d8e8b0;min-height:18px;margin:12px 0}.status.error{color:#ffaaa3}.product{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.product img{width:76px;height:66px;object-fit:cover;border-radius:6px;background:#071b11}.product h3{font-size:14px;margin:0 0 5px}.product p{font-size:11px;color:var(--muted);margin:0 0 5px;line-height:1.5}.tag{font-size:9px;color:var(--yellow);font-weight:800;letter-spacing:.08em}.empty{font-size:12px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:650px){.top{padding:0 5%;height:66px}.wrap{margin:34px auto}.panel{padding:18px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.product{grid-template-columns:58px 1fr}.product img{width:58px;height:58px}.product .actions{grid-column:1/-1}.product .actions button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><img src="https://i.imgur.com/i5Jg0rr.png" alt=""><span>GINGA <b>PATCH</b> / ADMIN</span></div><div class="actions"><a href="/">SITE</a><button id="logout">SAIR</button></div></header>
+<main class="wrap" id="admin-app" hidden>
+<div class="eyebrow">PAINEL DE CONTROLE</div><h1>ADMINISTRAÇÃO</h1>
+<section class="panel"><h2 id="form-title">Adicionar produto</h2>
+<form id="product-form"><input id="product-id" type="hidden">
+<div class="grid">
+<div class="field"><label for="name">Nome do produto</label><input id="name" maxlength="100" required></div>
+<div class="field"><label for="price">Preço (R$)</label><input id="price" type="number" min="0" step="0.01" required></div>
+<div class="field full"><label for="description">Descrição</label><textarea id="description" maxlength="1000"></textarea></div><div class="field full"><label for="content">Conteúdo do produto</label><textarea id="content" maxlength="1000" placeholder="Ex.: Patch completo, atualizações, modo carreira..."></textarea></div>
+<div class="field full"><label for="image">URL da imagem</label><input id="image" type="url" placeholder="https://..." required></div>
+</div><div class="actions" style="margin-top:16px"><button class="primary" id="save" type="submit">SALVAR PRODUTO</button><button class="secondary" id="cancel" type="button" hidden>Cancelar edição</button></div>
+<p class="status" id="form-status" role="status"></p></form></section>
+<section class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Chamados de suporte</h2><button class="secondary" id="refresh-tickets" type="button">ATUALIZAR</button></div><p class="status" id="tickets-status" role="status"></p><div id="tickets"><p class="empty">Carregando chamados...</p></div></section>
+<section class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Feedbacks recebidos</h2><button class="secondary" id="refresh-feedbacks" type="button">ATUALIZAR</button></div><p class="status" id="feedbacks-status" role="status"></p><div id="feedbacks-admin"><p class="empty">Carregando feedbacks...</p></div></section>
+<section class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Confirmar compras</h2><button class="secondary" id="refresh-buyers" type="button">ATUALIZAR</button></div><p class="empty">Informe o e-mail usado na conta do cliente após confirmar o pagamento. Esse e-mail poderá enviar feedbacks.</p><form id="buyer-form" class="grid"><div class="field full"><label for="buyer-email">E-mail da conta do cliente</label><input id="buyer-email" type="email" placeholder="cliente@email.com" required></div><div class="field full"><button class="primary" type="submit" id="buyer-save">CONFIRMAR COMPRA</button></div></form><p class="status" id="buyers-status" role="status"></p><div id="buyers-list"><p class="empty">Carregando compradores...</p></div></section>
+<section class="panel"><h2>Produtos cadastrados</h2><div id="products"><p class="empty">Carregando produtos...</p></div></section>
+</main>
+<main class="wrap" id="access-message"><div class="eyebrow">GINGA PATCH</div><h1>VERIFICANDO ACESSO...</h1><p class="status" id="access-status">Aguarde enquanto validamos sua conta.</p><a href="/" style="color:var(--yellow);font-size:12px">Voltar ao site</a></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=id=>document.getElementById(id);let client=null;
+function message(el,text,error=false){$(el).textContent=text;$(el).classList.toggle('error',error)}
+function resetForm(){$('product-form').reset();$('product-id').value='';$('form-title').textContent='Adicionar produto';$('save').textContent='SALVAR PRODUTO';$('cancel').hidden=true;message('form-status','')}
+function money(value){return Number(value||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+async function loadTickets(){
+ const box=$('tickets');message('tickets-status','Carregando chamados...');
+ const {data,error}=await client.from('support_tickets').select('*').order('created_at',{ascending:false});
+ if(error){box.textContent='Não foi possível carregar chamados: '+error.message;message('tickets-status','Verifique se a tabela support_tickets foi criada no Supabase.',true);return}
+ if(!data.length){box.innerHTML='<p class="empty">Nenhum chamado recebido ainda.</p>';message('tickets-status','');return}
+ message('tickets-status',data.length+' chamado(s) encontrado(s).');
+ box.replaceChildren(...data.map(t=>{
+  const card=document.createElement('article');card.className='panel';card.style.margin='14px 0';card.style.padding='18px';
+  const head=document.createElement('div');head.className='actions';head.style.justifyContent='space-between';
+  const title=document.createElement('strong');title.textContent=t.subject;
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=(t.status==='resolved'?'RESOLVIDO':'PENDENTE')+' · '+new Date(t.created_at).toLocaleString('pt-BR');
+  head.append(title,tag);
+  const who=document.createElement('p');who.className='empty';who.textContent=t.name+' · '+t.email;
+  const msg=document.createElement('p');msg.style.cssText='font-size:13px;line-height:1.7;white-space:pre-wrap';msg.textContent=t.message;
+  const label=document.createElement('label');label.textContent='Resposta ao cliente';label.style.display='block';label.style.margin='14px 0 7px';
+  const reply=document.createElement('textarea');reply.value=t.admin_reply||'';reply.placeholder='Escreva sua resposta...';reply.style.minHeight='100px';
+  const actions=document.createElement('div');actions.className='actions';actions.style.marginTop='12px';
+  const save=document.createElement('button');save.className='primary';save.textContent='SALVAR RESPOSTA';
+  save.onclick=async()=>{save.disabled=true;const {error}=await client.from('support_tickets').update({admin_reply:reply.value.trim(),status:'pending'}).eq('id',t.id);save.disabled=false;if(error){alert('Não foi possível salvar: '+error.message);return}loadTickets()};
+  const resolve=document.createElement('button');resolve.className='secondary';resolve.textContent=t.status==='resolved'?'REABRIR CHAMADO':'MARCAR RESOLVIDO';
+  resolve.onclick=async()=>{const {error}=await client.from('support_tickets').update({status:t.status==='resolved'?'pending':'resolved'}).eq('id',t.id);if(error)alert('Erro: '+error.message);else loadTickets()};
+  actions.append(save,resolve);card.append(head,who,msg,label,reply,actions);return card
+ }));
+}
+async function loadFeedbacks(){
+ const box=$('feedbacks-admin');message('feedbacks-status','Carregando feedbacks...');
+ const {data,error}=await client.from('feedbacks').select('*').order('created_at',{ascending:false});
+ if(error){box.textContent='Não foi possível carregar: '+error.message;message('feedbacks-status','Verifique a tabela feedbacks e as políticas do Supabase.',true);return}
+ if(!data.length){box.innerHTML='<p class="empty">Nenhum feedback recebido ainda.</p>';message('feedbacks-status','');return}
+ message('feedbacks-status',data.length+' feedback(s).');
+ box.replaceChildren(...data.map(f=>{
+  const card=document.createElement('article');card.className='panel';card.style.margin='14px 0';card.style.padding='18px';
+  const title=document.createElement('strong');title.textContent=f.name+' · '+new Date(f.created_at).toLocaleString('pt-BR');
+  const msg=document.createElement('p');msg.style.cssText='font-size:13px;line-height:1.7;white-space:pre-wrap';msg.textContent=f.message;
+  const label=document.createElement('label');label.textContent='Minha resposta';label.style.display='block';label.style.margin='14px 0 7px';
+  const reply=document.createElement('textarea');reply.value=f.admin_reply||'';reply.placeholder='Escreva sua resposta pública...';
+  const actions=document.createElement('div');actions.className='actions';actions.style.marginTop='12px';
+  const save=document.createElement('button');save.className='primary';save.textContent='PUBLICAR RESPOSTA';
+  save.onclick=async()=>{save.disabled=true;const {error}=await client.from('feedbacks').update({admin_reply:reply.value.trim(),published:true}).eq('id',f.id);save.disabled=false;if(error){alert('Não foi possível salvar: '+error.message);return}loadFeedbacks()};
+  const publish=document.createElement('button');publish.className='secondary';publish.textContent=f.published?'OCULTAR DO SITE':'PUBLICAR FEEDBACK';
+  publish.onclick=async()=>{const {error}=await client.from('feedbacks').update({published:!f.published}).eq('id',f.id);if(error)alert('Erro: '+error.message);else loadFeedbacks()};
+  const state=document.createElement('span');state.className='tag';state.textContent=f.published?'PUBLICADO':'AGUARDANDO PUBLICAÇÃO';
+  actions.append(save,publish,state);card.append(title,msg,label,reply,actions);return card
+ }));
+}
+$('refresh-feedbacks').onclick=loadFeedbacks;
+async function loadVerifiedBuyers(){const box=$('buyers-list');const {data,error}=await client.from('verified_buyers').select('email,created_at').order('created_at',{ascending:false});if(error){box.textContent='Não foi possível carregar compradores: '+error.message;return}if(!data.length){box.innerHTML='<p class="empty">Nenhuma compra confirmada ainda.</p>';return}box.replaceChildren(...data.map(b=>{const row=document.createElement('div');row.className='product';const info=document.createElement('div');info.style.gridColumn='1/3';const email=document.createElement('strong');email.textContent=b.email;const date=document.createElement('p');date.className='empty';date.textContent='Confirmada em '+new Date(b.created_at).toLocaleString('pt-BR');info.append(email,date);const remove=document.createElement('button');remove.className='danger';remove.textContent='REMOVER';remove.onclick=async()=>{if(!confirm('Remover a confirmação de '+b.email+'?'))return;const {error}=await client.from('verified_buyers').delete().eq('email',b.email);if(error)alert('Erro: '+error.message);else loadVerifiedBuyers()};row.append(info,remove);return row}))}
+$('buyer-form').addEventListener('submit',async e=>{e.preventDefault();const email=$('buyer-email').value.trim().toLowerCase();$('buyer-save').disabled=true;message('buyers-status','Registrando compra confirmada...');const {error}=await client.from('verified_buyers').upsert({email},{onConflict:'email'});$('buyer-save').disabled=false;if(error){message('buyers-status','Não foi possível confirmar: '+error.message,true);return}$('buyer-form').reset();message('buyers-status','Compra confirmada. O cliente já pode enviar feedback.');await loadVerifiedBuyers()});
+$('refresh-buyers').onclick=loadVerifiedBuyers;
+async function loadProducts(){const {data,error}=await client.from('products').select('*').order('created_at',{ascending:false});if(error){$('products').textContent='Não foi possível carregar: '+error.message;return}if(!data.length){$('products').innerHTML='<p class="empty">Nenhum produto cadastrado ainda.</p>';return}
+$('products').replaceChildren(...data.map(p=>{const card=document.createElement('article');card.className='product';const img=document.createElement('img');img.src=p.image_url;img.alt='';img.onerror=()=>img.style.visibility='hidden';const info=document.createElement('div');const title=document.createElement('h3');title.textContent=p.name;const desc=document.createElement('p');desc.textContent=p.description||'Sem descrição';const meta=document.createElement('span');meta.className='tag';meta.textContent=money(p.price)+' · '+(p.active?'ATIVO':'INATIVO');info.append(title,desc,meta);const actions=document.createElement('div');actions.className='actions';const edit=document.createElement('button');edit.className='secondary';edit.textContent='EDITAR';edit.onclick=()=>{ $('product-id').value=p.id;$('name').value=p.name;$('price').value=p.price;$('description').value=p.description||'';$('content').value=p.content||'';$('image').value=p.image_url;$('form-title').textContent='Editar produto';$('save').textContent='SALVAR ALTERAÇÕES';$('cancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'})};const toggle=document.createElement('button');toggle.className='secondary';toggle.textContent=p.active?'DESATIVAR':'ATIVAR';toggle.onclick=async()=>{const {error}=await client.from('products').update({active:!p.active}).eq('id',p.id);if(error)alert('Erro: '+error.message);else loadProducts()};const del=document.createElement('button');del.className='danger';del.textContent='EXCLUIR';del.onclick=async()=>{if(!confirm('Excluir '+p.name+'?'))return;const {error}=await client.from('products').delete().eq('id',p.id);if(error)alert('Erro: '+error.message);else loadProducts()};actions.append(edit,toggle,del);card.append(img,info,actions);return card}))}
+$('cancel').onclick=resetForm;
+$('refresh-tickets').onclick=loadTickets;
+$('product-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('product-id').value;const item={name:$('name').value.trim(),description:$('description').value.trim(),content:$('content').value.trim(),price:Number($('price').value),image_url:$('image').value.trim()};$('save').disabled=true;message('form-status',id?'Salvando alterações...':'Adicionando produto...');const result=id?await client.from('products').update(item).eq('id',id):await client.from('products').insert(item);$('save').disabled=false;if(result.error){message('form-status','Não foi possível salvar: '+result.error.message,true);return}message('form-status','Produto salvo com sucesso!');resetForm();await loadProducts()});
+$('logout').onclick=async()=>{await client.auth.signOut();location.href='/'};
+(async()=>{try{const r=await fetch('/api/supabase-config',{cache:'no-store'});if(!r.ok)throw Error('Configuração do Supabase indisponível.');const cfg=await r.json();client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});const {data:{session}}=await client.auth.getSession();if(!session){message('access-status','Entre com sua conta para acessar o painel.');location.href='/';return}if(session.user.app_metadata?.role!=='admin'){message('access-status','Acesso negado. Esta conta não tem permissão de administrador.',true);return} $('access-message').hidden=true;$('admin-app').hidden=false;await loadProducts();await loadTickets();await loadFeedbacks();await loadVerifiedBuyers()}catch(e){message('access-status',e.message,true)}})();
+</script>
+</body></html>

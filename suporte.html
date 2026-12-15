@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092318">
+  <meta name="description" content="Central de suporte Ginga Patch.">
+  <title>Suporte | Ginga Patch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .support-page{min-height:100svh;padding:30px clamp(22px,8vw,110px) 70px;background:linear-gradient(180deg,rgba(3,18,10,.48),rgba(3,18,10,.58)),url("https://cdn.discordapp.com/attachments/1337481859197571173/1581795508991824042/file_000000000190820ea1af34819920caef.png?ex=6b20695d&is=6b1f17dd&hm=5beb98080325affbf870f32d456bc39d7c503de02997e259b1dab326e9349f14") center/cover no-repeat}
+    .support-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .support-brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.1em}
+    .support-brand img{width:42px;height:42px;object-fit:contain}
+    .support-brand span{color:var(--yellow)}
+    .support-back{color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:.1em}
+    .support-content{width:min(100%,720px);margin:clamp(65px,12vh,115px) auto 0}
+    .support-kicker{color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:.22em}
+    .support-content h1{font-size:clamp(54px,9vw,88px);margin:14px 0}
+    .support-lead{max-width:520px;color:var(--muted);font-size:14px;line-height:1.8}
+    .support-card{margin-top:34px;padding:clamp(22px,5vw,36px);border:1px solid #f2d32345;border-radius:15px;background:rgba(7,29,18,.82);box-shadow:0 20px 55px #0003}
+    .support-card label{display:block;margin:16px 0 8px;font-size:12px;font-weight:700}
+    .support-card input,.support-card select,.support-card textarea{width:100%;padding:14px;border:1px solid #ffffff30;border-radius:8px;background:#061b11;color:white;font:13px 'DM Sans';outline:none}
+    .support-card textarea{min-height:145px;resize:vertical}
+    .support-card input:focus,.support-card select:focus,.support-card textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 3px #f2d32320}
+    .support-submit{width:100%;justify-content:space-between;margin-top:22px;border-radius:8px}
+    .support-future{margin:16px 0 0;color:#9aada0;font-size:11px;line-height:1.7;text-align:center}
+    @media(max-width:600px){.support-page{padding:22px 7% 55px}.support-brand{font-size:12px}.support-brand img{width:35px;height:35px}.support-content{margin-top:70px}}
+  </style>
+</head>
+<body>
+  <main class="support-page">
+    <header class="support-top">
+      <a class="support-brand" href="index.html"><img src="https://i.imgur.com/i5Jg0rr.png" alt=""><b>GINGA <span>PATCH</span></b></a>
+      <a class="support-back" href="index.html">← TELA INICIAL</a>
+    </header>
+    <section class="support-content">
+      <p class="support-kicker">GINGA PATCH • ATENDIMENTO</p>
+      <h1>Como podemos <span>ajudar?</span></h1>
+      <p class="support-lead">Envie sua solicitação para a equipe Ginga Patch. Nossa equipe receberá sua mensagem pelo painel administrativo.</p>
+      <form class="support-card" id="support-form">
+        <label for="support-name">Seu nome</label>
+        <input id="support-name" name="name" type="text" placeholder="Como podemos chamar você?" required>
+        <label for="support-email">E-mail</label>
+        <input id="support-email" name="email" type="email" placeholder="seu@email.com" required>
+        <label for="support-subject">Assunto</label>
+        <select id="support-subject" name="subject" required>
+          <option value="" selected disabled>Selecione o assunto</option>
+          <option>Problema com instalação</option>
+          <option>Pagamento ou pedido</option>
+          <option>Dúvida sobre o patch</option>
+          <option>Outro assunto</option>
+        </select>
+        <label for="support-message">Como podemos ajudar?</label>
+        <textarea id="support-message" name="message" placeholder="Descreva sua dúvida ou problema..." required></textarea>
+        <button class="button support-submit" type="submit">ENVIAR SOLICITAÇÃO <span>↗</span></button>
+        <p class="support-future" id="support-status">Seus dados serão enviados com segurança para nossa equipe. Não envie senhas ou informações bancárias.</p>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const form=document.getElementById('support-form'), statusText=document.getElementById('support-status');
+    let supabaseClient;
+    (async()=>{
+      try{
+        const response=await fetch('/api/supabase-config',{cache:'no-store'});
+        if(!response.ok)throw new Error('Não foi possível conectar ao suporte agora.');
+        const config=await response.json();
+        supabaseClient=window.supabase.createClient(config.url,config.anonKey);
+      }catch(error){statusText.textContent=error.message}
+    })();
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if(!supabaseClient){statusText.textContent='Aguarde a conexão com o suporte e tente novamente.';return}
+      const button=form.querySelector('button[type="submit"]');button.disabled=true;statusText.textContent='Enviando sua solicitação...';
+      const ticket={name:document.getElementById('support-name').value.trim(),email:document.getElementById('support-email').value.trim(),subject:document.getElementById('support-subject').value,message:document.getElementById('support-message').value.trim()};
+      const {error}=await supabaseClient.from('support_tickets').insert(ticket);
+      button.disabled=false;
+      if(error){statusText.textContent='Não foi possível enviar. Tente novamente mais tarde.';return}
+      form.reset();statusText.textContent='Solicitação enviada! Nossa equipe poderá visualizar sua mensagem pelo painel administrativo.';
+    });
+  </script>
+  <a class="gmail-float" href="mailto:suporte.gingapes@gmail.com?subject=Suporte%20Ginga%20Patch" aria-label="Enviar e-mail para o suporte Ginga Patch" title="Falar com o suporte pelo Gmail">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M5 9.2 16 18l11-8.8" fill="none" stroke="#092318" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 9.5v13M27 9.5v13" fill="none" stroke="#092318" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M5 9.5 16 18l11-8.5" fill="none" stroke="#092318" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
+</body>
+</html>
